@@ -1,0 +1,6 @@
+/research/
+/examples/*.html
+__pycache__/
+*.py[cod]
+.env
+.env.*
