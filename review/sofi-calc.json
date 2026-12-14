@@ -1,0 +1,18 @@
+[
+  {"id":"revenue_yoy_pct","op":"growth","values":["734.125","615.404"]},
+  {"id":"revenue_qoq_pct","op":"growth","values":["734.125","697.121"]},
+  {"id":"net_interest_yoy_pct","op":"growth","values":["470.169","389.641"]},
+  {"id":"margin_yoy_pp","op":"difference","values":["5.91","6.02"]},
+  {"id":"margin_qoq_pp","op":"difference","values":["5.91","5.57"]},
+  {"id":"net_revenue_increase","op":"difference","values":["734.125","615.404"]},
+  {"id":"expense_increase","op":"difference","values":["667.324","552.154"]},
+  {"id":"marketing_increase","op":"difference","values":["229.261","174.705"]},
+  {"id":"provision_savings","op":"difference","values":["12.092","6.877"]},
+  {"id":"pretax_increase","op":"difference","values":["59.924","51.158"]},
+  {"id":"tax_exclusions","op":"sum","values":["258.401","13.042"]},
+  {"id":"adjusted_net_income","op":"sum","values":["332.473","-258.401","-13.042"]},
+  {"id":"adjusted_growth_pct","op":"growth","values":["61.030","47.913"]},
+  {"id":"gaap_increase","op":"difference","values":["332.473","47.913"]},
+  {"id":"tax_share_of_increase_pct","op":"percent","values":["271.443","284.560"]},
+  {"id":"charge_off_qoq_pp","op":"difference","values":["3.37","3.52"]}
+]

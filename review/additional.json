@@ -1,0 +1,80 @@
+[
+  {
+    "term": "Inventory cycle",
+    "aliases": [
+      "inventory cycle"
+    ],
+    "short": "Customers build up stocks, then cut orders while they use what they already have.",
+    "detail": "A supplier’s sales can fall even if demand for the finished product stays steady.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Segment operating margin",
+    "aliases": [
+      "segment operating margin"
+    ],
+    "short": "Profit assigned to one business unit divided by its revenue, expressed as a percentage.",
+    "detail": "Shared costs may be excluded, so the group margin can be much lower.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Consolidated results",
+    "aliases": [
+      "consolidated"
+    ],
+    "short": "Results for a parent company and the businesses it controls, presented as one group.",
+    "detail": "Transactions within the group are removed to avoid counting them twice.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Debt maturity",
+    "aliases": [
+      "debt maturity"
+    ],
+    "short": "The date when a borrower must repay the remaining amount of a debt.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Noncash adjustments",
+    "aliases": [
+      "noncash adjustments",
+      "noncash expense"
+    ],
+    "short": "Items that change reported profit without an equivalent current cash payment or receipt.",
+    "detail": "For example, depreciation reduces reported profit after equipment has been purchased.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Credit default",
+    "aliases": [
+      "defaults",
+      "default rate"
+    ],
+    "short": "Failure to meet the terms of a loan, such as missing required payments.",
+    "detail": "The number of missed payments that triggers default varies by agreement.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Loan servicing",
+    "aliases": [
+      "servicing costs",
+      "loan servicing"
+    ],
+    "short": "Collecting repayments, maintaining loan records and handling overdue accounts.",
+    "detail": "A company may continue servicing a loan after selling it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Annualised rate",
+    "aliases": [
+      "annualised",
+      "annualized"
+    ],
+    "short": "A shorter period’s rate expressed on a yearly basis.",
+    "detail": "The actual full-year outcome can differ if conditions change.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm"
+  }
+]

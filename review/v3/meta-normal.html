@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>Meta Platforms</title>
+  <style>:root {
+  color-scheme: dark;
+  --paper: #15181b;
+  --surface: #1e2422;
+  --identity: #214238;
+  --accent: #7fc8a3;
+  --gold: #c8a96b;
+  --ink: #e8e3d9;
+  --muted: #a8ada7;
+  --rule: #38413e;
+  --stripe: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --tint: color-mix(in srgb, var(--identity) 58%, var(--surface));
+  --table-head: color-mix(in srgb, var(--identity) 36%, var(--surface));
+  --rule-strong: color-mix(in srgb, var(--accent) 24%, var(--rule));
+  --series-0: var(--accent);
+  --series-1: color-mix(in srgb, var(--accent) 68%, var(--identity));
+  --series-2: var(--muted);
+  --series-3: color-mix(in srgb, var(--muted) 58%, var(--surface));
+  --series-4: color-mix(in srgb, var(--accent) 44%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --page: 76rem;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --bar-columns: minmax(5rem, 13rem) minmax(2rem, 1fr) minmax(4.5rem, max-content);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; padding: .2rem .5rem; background: var(--surface); }
+
+.masthead {
+  padding: clamp(2rem, 4.5vw, 3.25rem) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.85rem;
+  background: var(--identity);
+  border-top: 3px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead h1 {
+  font: normal clamp(2rem, 5vw, 3.45rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 1.05rem;
+  max-width: 27ch;
+}
+.masthead p { max-width: 78ch; margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }
+.masthead p:first-of-type { max-width: 94ch; }
+.masthead strong { font-weight: 620; }
+
+.layout { max-width: var(--page); margin: auto; padding: 2rem var(--gutter) 4.5rem; }
+.with-toc { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 3rem; }
+nav {
+  align-self: start;
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  padding: .6rem .35rem .4rem;
+  border-top: 2px solid var(--rule-strong);
+  font-size: .87rem;
+}
+nav h2 { margin: 0 0 .6rem; font: 650 .91rem/1.5 system-ui, sans-serif; }
+nav ul, .chart ul, .flow { list-style: none; padding: 0; margin: 0; }
+nav .level-2 { margin-top: .38rem; font-weight: 650; }
+nav .level-3 { padding-left: .75rem; }
+nav a { display: block; padding: .2rem .35rem; text-decoration: none; color: var(--muted); line-height: 1.32; }
+nav .level-2 a { color: var(--ink); }
+nav a:hover { text-decoration: underline; }
+
+main { min-width: 0; }
+main h2 {
+  border-top: 1px solid var(--rule);
+  margin: 2.85rem 0 1rem;
+  padding-top: 1rem;
+  font: normal clamp(1.6rem, 3vw, 2.35rem)/1.15 var(--serif);
+  color: var(--accent);
+}
+main > h2:first-child { margin-top: 0; }
+h3 { margin: 1.65rem 0 .45rem; font-size: 1.13rem; line-height: 1.35; }
+h2, h3, h4, h5, h6, [id^="reference-"] { scroll-margin-top: 1.25rem; }
+h2:target, h3:target { color: var(--accent); }
+main p, main > ul, main > ol:not(.flow) { max-width: 80ch; }
+p { margin: .46rem 0 .93rem; }
+strong { font-weight: 650; }
+main ul, main ol { padding-left: 1.4rem; }
+main li { margin-bottom: .58rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+main > .reading-note, .reading-note {
+  padding: .58rem .8rem;
+  border-left: 2px solid var(--rule-strong);
+  background: var(--tint);
+}
+
+.overview { margin: .95rem 0 1.45rem; }
+.overview > p { color: var(--muted); font-size: .84rem; margin: 0 0 .44rem; }
+.overview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 0;
+  background: var(--surface);
+}
+.overview dl > div { border-left: 1px solid var(--rule); padding: .75rem .85rem; }
+.overview dl > div:first-child { border-left: 0; }
+.overview dt { font-size: .83rem; font-weight: 600; color: var(--muted); }
+.overview dd { margin: .1rem 0 0; color: var(--gold); font-size: clamp(1.35rem, 2.7vw, 2rem); font-weight: 670; line-height: 1.12; letter-spacing: -.027em; }
+
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .92rem; background: var(--surface); }
+table, .overview dd, .chart { font-variant-numeric: tabular-nums; }
+caption { padding: 0 0 .42rem; text-align: left; color: var(--muted); font-size: .8rem; font-weight: 650; }
+th, td { padding: .6rem .72rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+thead th { background: var(--table-head); border-top: 1px solid var(--rule-strong); font-weight: 670; line-height: 1.3; }
+tbody th { font-weight: 600; min-width: 8rem; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.right { text-align: right; }
+.center { text-align: center; }
+td.right, td.center { white-space: nowrap; }
+td.latest, th.latest { background: var(--tint); font-weight: 700; }
+thead .latest { border-top: 2px solid var(--accent); }
+thead small { display: block; margin-top: .15rem; font-size: .69rem; color: var(--accent); }
+.table-group th {
+  background: var(--stripe);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .78rem;
+  padding-block: .31rem;
+}
+.forecast thead th { border-top-style: dashed; }
+.forecast td.right { white-space: normal; }
+
+.lesson {
+  margin: 1rem 0;
+  padding: .8rem clamp(.8rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.lesson summary { cursor: pointer; color: var(--gold); font-size: 1.08rem; font-weight: 680; }
+.lesson summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body { padding-top: .65rem; }
+.lesson-body > :last-child { margin-bottom: 0; }
+.lesson .reading-note { background: var(--surface); }
+.lesson .reading-note strong:first-child, .lesson .bar-value { color: var(--gold); }
+.lesson .table-wrap { max-width: 49rem; }
+.chart {
+  margin: 1rem 0 1.25rem;
+  padding: .86rem 1rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.chart figcaption { display: grid; margin-bottom: .65rem; line-height: 1.4; }
+.chart figcaption span, .chart-note { color: var(--muted); font-size: .81rem; }
+.chart-note { margin: .66rem 0 0; }
+.bar-chart li, .chart-scale { display: grid; grid-template-columns: var(--bar-columns); align-items: center; gap: .65rem; }
+.bar-chart li { margin: .33rem 0; font-size: .85rem; }
+.chart-scale { color: var(--muted); font-size: .72rem; }
+.chart-scale > span { grid-area: 1 / 2; justify-self: start; }
+.chart-scale > :last-child { justify-self: end; }
+.bar-track { position: relative; height: .67rem; background: var(--table-head); }
+.bar-track::before { content: ""; position: absolute; left: var(--zero); height: 100%; border-left: 1px solid var(--rule-strong); }
+.bar { position: absolute; height: 100%; background: var(--series-0); }
+.bar.change { background: var(--series-1); }
+.bar.zero { min-width: 2px; }
+.bar-value { text-align: right; font-weight: 650; }
+.stacked-track { display: flex; height: 1.05rem; overflow: hidden; }
+.swatch { background: var(--swatch); }
+.chart .chart-legend { display: grid; gap: 0 .9rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin-top: .55rem; }
+.chart-legend li { display: flex; align-items: baseline; gap: .38rem; font-size: .84rem; margin: 0; padding: .28rem 0; }
+.chart-legend li strong { margin-left: auto; white-space: nowrap; }
+.chart-legend .swatch { display: inline-block; width: .58rem; height: .58rem; flex-shrink: 0; }
+.donut { display: flex; align-items: center; gap: .8rem 1.25rem; flex-wrap: wrap; }
+.donut-track {
+  flex: 0 0 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 47%, transparent 48%), conic-gradient(var(--segments));
+}
+.donut .chart-legend { flex: 1 1 15rem; }
+.line-chart { display: grid; grid-template-columns: max-content 1fr; height: 7.5rem; padding: .55rem .65rem .4rem 0; gap: .75rem; }
+.line-chart > div:last-child { position: relative; border-block: 1px solid var(--rule); }
+.line-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.line-segment { position: absolute; inset-block: 0; background: var(--series-1); clip-path: polygon(0 var(--from), 100% var(--to), 100% calc(var(--to) + 2px), 0 calc(var(--from) + 2px)); }
+.line-dot { position: absolute; transform: translate(-50%, -50%); width: .45rem; height: .45rem; z-index: 1; background: var(--series-0); border-radius: 50%; }
+
+.flow {
+  display: flex;
+  gap: .55rem 1.55rem;
+  margin: .8rem 0 1rem;
+}
+.flow li { position: relative; min-width: 0; margin: 0; padding: .39rem .6rem; border-top: 1px solid var(--rule-strong); background: var(--tint); font-size: .83rem; font-weight: 600; overflow-wrap: anywhere; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -1.2rem; color: var(--muted); }
+.citation { font-size: .73em; line-height: 0; white-space: nowrap; }
+.citation a { display: inline-block; min-width: 1.1em; padding: 0 .15em; color: var(--accent); text-align: center; text-decoration: none; font-weight: 720; line-height: 1.35; }
+.citation a:hover { text-decoration: underline; }
+.table-sources { margin-top: -.48rem; color: var(--muted); font-size: .82rem; }
+.references ol { margin: 0; padding-left: 1.7rem; }
+.references li { padding: .26rem .4rem; margin: .1rem 0; font-size: .88rem; }
+.references li:target { background: var(--tint); outline: 1px solid var(--rule-strong); }
+.references li p { color: var(--muted); margin: .1rem 0 0; font-size: .79rem; }
+.source-domain { color: var(--muted); margin-left: .6rem; font-size: .77rem; overflow-wrap: anywhere; }
+
+@media (max-width: 54rem) {
+  .with-toc { display: block; }
+  nav { position: static; max-height: none; margin-bottom: 1.6rem; }
+  nav ul { columns: 2 10rem; }
+  nav li { break-inside: avoid; }
+  .flow { display: grid; }
+  .flow li + li::before { content: "\2193"; left: .48rem; top: -.86rem; }
+  .flow li { padding-left: 1.65rem; }
+}
+@media screen and (max-width: 45rem) {
+  .reported tr > th:first-child:not([scope="rowgroup"]) {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .reported tbody th[scope="row"] { background: var(--surface); }
+  .reported .table-group span, .reported caption span { position: sticky; left: .65rem; }
+}
+@media (max-width: 33rem) {
+  :root { --bar-columns: minmax(4.5rem, 8rem) minmax(1.25rem, 1fr) minmax(3.5rem, auto); }
+  .overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview dl > div:nth-child(odd) { border-left: 0; }
+  .overview dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .chart { padding-inline: .72rem; }
+  .bar-chart li, .chart-scale { gap: .35rem; }
+}
+
+@page { margin: 16mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fbfcfa;
+    --identity: #fff;
+    --ink: #252825;
+    --muted: #4d554e;
+    --accent: #3c5746;
+    --gold: #735b2f;
+    --rule: #d4d9d5;
+    font-size: 10pt;
+  }
+  .masthead { padding: 0 0 .75rem; border-top: 0; }
+  .masthead h1 { font-size: 24pt; max-width: none; }
+  nav, .skip { display: none; }
+  .layout, .with-toc { display: block; padding: .85rem 0 0; }
+  main p, main ul, main ol { max-width: none; }
+  main h2 { margin-top: 1.8rem; }
+  h2, h3, h4, summary, caption, .table-group { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: .35rem; }
+  td.right, td.center { white-space: normal; }
+  thead { display: table-header-group; }
+  tr, .chart, .overview, .flow, .references li { break-inside: avoid; }
+  .chart, .overview, .latest { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { content-visibility: visible !important; }
+}
+
+body:has(#business-overview:target) nav a[href="#business-overview"],
+body:has(#financial-performance:target) nav a[href="#financial-performance"],
+body:has(#worked-examples:target) nav a[href="#worked-examples"],
+body:has(#where-the-extra-cash-went:target) nav a[href="#where-the-extra-cash-went"],
+body:has(#the-durability-of-metas-margin-gains:target) nav a[href="#the-durability-of-metas-margin-gains"],
+body:has(#guidance-and-expectations:target) nav a[href="#guidance-and-expectations"],
+body:has(#scenarios:target) nav a[href="#scenarios"],
+body:has(#bull-case:target) nav a[href="#bull-case"],
+body:has(#bear-case:target) nav a[href="#bear-case"],
+body:has(#signals-to-monitor:target) nav a[href="#signals-to-monitor"],
+body:has(#reference-index:target) nav a[href="#reference-index"] { background: var(--tint); color: var(--accent); }</style>
+</head>
+<body>
+  <a class="skip" href="#report-content">Skip to report</a>
+  <header class="masthead">
+    <h1>Meta Platforms</h1>
+    <p><strong>Normal</strong> · Historical earnings update · Quarter ended 31 December 2024 · Released 29 January 2025 · Reviewed 13 December 2026</p>
+<p>Operating income grew 42.6% year over year. Free cash flow also rose year over year, yet fell $2,370m from Q3 as investment accelerated. <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 results and cash reconciliation" title="Source 1. Q4 results and cash reconciliation">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 cash flows" title="Source 2. Q3 cash flows">2</a></sup></p>
+  </header>
+  <div class="layout with-toc">
+    <nav aria-label="Contents"><h2>Contents</h2><ul><li class="level-2"><a href="#business-overview">Business overview</a></li><li class="level-2"><a href="#financial-performance">Financial performance</a></li><li class="level-2"><a href="#worked-examples">Worked examples</a></li><li class="level-3"><a href="#where-the-extra-cash-went">Where the extra cash went</a></li><li class="level-3"><a href="#the-durability-of-metas-margin-gains">The durability of Meta’s margin gains</a></li><li class="level-2"><a href="#guidance-and-expectations">Guidance and expectations</a></li><li class="level-2"><a href="#scenarios">Scenarios</a></li><li class="level-3"><a href="#bull-case">Bull case</a></li><li class="level-3"><a href="#bear-case">Bear case</a></li><li class="level-2"><a href="#signals-to-monitor">Signals to monitor</a></li><li class="level-2"><a href="#reference-index">Source index</a></li></ul></nav>
+    <main id="report-content">
+      <h2 id="business-overview">Business overview</h2>
+<p>Advertisers paid Meta $46,783m in Q4 to reach users across its apps. More ads and higher prices both helped. Reality Labs, which develops hardware and immersive products, recorded a $4,967m operating loss. The advertising business must fund both that effort and a growing infrastructure budget. <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 operational highlights and segment results" title="Source 1. Q4 operational highlights and segment results">1</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. 10-K, Item 1" title="Source 3. 10-K, Item 1">3</a></sup></p>
+<h2 id="financial-performance">Financial performance</h2>
+<div class="overview"><p>Q4 2024 · USD millions except margin</p><dl aria-label="Financial overview"><div><dt>Revenue</dt><dd>48,385</dd></div><div><dt>Operating margin</dt><dd>48.29%</dd></div><div><dt>Operating cash flow</dt><dd>27,988</dd></div><div><dt>Free cash flow</dt><dd>13,152</dd></div></dl></div><div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions</th><th scope="col" class="right">Q4 2023</th><th scope="col" class="right">Q3 2024</th><th scope="col" class="right latest">Q4 2024<small>Latest</small></th></tr></thead><tbody><tr class="table-group"><th scope="rowgroup" colspan="4"><span>Earnings</span></th></tr><tr><th scope="row">Revenue</th><td class="right">40,111</td><td class="right">40,589</td><td class="right latest">48,385</td></tr><tr><th scope="row">Costs and expenses</th><td class="right">23,727</td><td class="right">23,239</td><td class="right latest">25,020</td></tr><tr><th scope="row">Operating income</th><td class="right">16,384</td><td class="right">17,350</td><td class="right latest">23,365</td></tr><tr><th scope="row">Operating margin</th><td class="right">40.85%</td><td class="right">42.75%</td><td class="right latest">48.29%</td></tr><tr><th scope="row">Net income</th><td class="right">14,017</td><td class="right">15,688</td><td class="right latest">20,838</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="4"><span>Cash and investment</span></th></tr><tr><th scope="row">Operating cash flow</th><td class="right">19,404</td><td class="right">24,724</td><td class="right latest">27,988</td></tr><tr><th scope="row">Equipment and property purchases</th><td class="right">7,592</td><td class="right">8,258</td><td class="right latest">14,425</td></tr><tr><th scope="row">Lease principal</th><td class="right">307</td><td class="right">944</td><td class="right latest">411</td></tr><tr><th scope="row">Free cash flow</th><td class="right">11,505</td><td class="right">15,522</td><td class="right latest">13,152</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Cash remaining after investment</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>Q4 2023</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:74.12060%"></span></span><span class="bar-value">11,505</span></li><li><span>Q3 2024</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">15,522</span></li><li><span>Q4 2024</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:84.73135%"></span></span><span class="bar-value">13,152</span></li></ul></div><p class="chart-note">Selected quarters. Meta deducts finance lease principal. Q3 labels property purchases net of proceeds.</p></figure>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 income statement and non-GAAP FCF reconciliation" title="Source 1. Q4 income statement and non-GAAP FCF reconciliation">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 statements and reconciliation" title="Source 2. Q3 statements and reconciliation">2</a></sup></p>
+<p>GAAP earnings, calculated margins and company-defined non-GAAP free cash flow. Outflows are positive amounts deducted. Q3 labels property purchases net of proceeds. Revenue grew 20.6% year over year and 19.2% sequentially. Holiday advertising makes the annual comparison more useful. Meta reported 6% more impressions and a 14% rise in average ad price year over year. <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 highlights" title="Source 1. Q4 highlights">1</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. 10-K, Item 7, seasonality" title="Source 3. 10-K, Item 7, seasonality">3</a></sup></p>
+<p class="reading-note"><strong>Takeaway.</strong> Operating income rose $6,981m year over year despite $1,663m more R&amp;D expense. A $1,550m reduction in accrued legal losses contributed about 3.20 percentage points to Q4 margin relative to leaving the estimate unchanged. Extrapolating the entire margin gain would overstate the evidence for sustained cost efficiency. <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 expense commentary and income statement" title="Source 1. Q4 expense commentary and income statement">1</a></sup></p>
+<p>Meta closed with $77.81bn in cash, equivalents and marketable securities against $28.83bn long-term debt. That gives it room to invest. Returns on incremental capacity remain unproven. <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 balance sheet highlights" title="Source 1. Q4 balance sheet highlights">1</a></sup></p>
+<h2 id="worked-examples">Worked examples</h2>
+<h3 id="where-the-extra-cash-went">Where the extra cash went</h3>
+<p>Operating cash inflow improved $3,264m sequentially. Property purchases and lease principal together rose $5,634m, more than absorbing that gain. Lease-inclusive capex rose from $9,202m to $14,836m, explaining the decline in free cash flow despite higher operating cash. It tells us little yet about what those assets will earn. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 reconciliation" title="Source 2. Q3 reconciliation">2</a></sup> <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 reconciliation" title="Source 1. Q4 reconciliation">1</a></sup></p>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Q3 to Q4 bridge</th><th scope="col" class="right">USD millions</th></tr></thead><tbody><tr><th scope="row">Q3 free cash flow</th><td class="right">15,522</td></tr><tr><th scope="row">More operating cash</th><td class="right">+3,264</td></tr><tr><th scope="row">Higher investment</th><td class="right">-5,634</td></tr><tr><th scope="row">Q4 free cash flow</th><td class="right">13,152</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Why cash left over fell</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>Q3 free cash flow</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:82.62536%"></span></span><span class="bar-value">15,522</span></li><li><span>More operating cash</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:82.62536%;width:17.37464%"></span></span><span class="bar-value">+3,264</span></li><li><span>Higher investment</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:70.00958%;width:29.99042%"></span></span><span class="bar-value">-5,634</span></li><li><span>Q4 free cash flow</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:70.00958%"></span></span><span class="bar-value">13,152</span></li></ul></div></figure>
+<h3 id="the-durability-of-metas-margin-gains">The durability of Meta’s margin gains</h3>
+<p>The operating margin rose 7.44 percentage points year over year. Of every $100 of Q4 revenue, $51.71 went to operating costs and expenses and $48.29 remained before non-operating items and tax. From 2025, Meta estimated $2.9bn less annual depreciation on existing assets from extending certain useful lives to 5.5 years. This change can lift reported margins without a matching cash saving. <sup class="citation"><a href="#reference-3" aria-label="Source 3. 10-K, property and equipment accounting policy" title="Source 3. 10-K, property and equipment accounting policy">3</a></sup> <sup class="citation"><a href="#reference-1" aria-label="Source 1. Q4 income statement" title="Source 1. Q4 income statement">1</a></sup></p>
+<h2 id="guidance-and-expectations">Guidance and expectations</h2>
+<p>Q4 revenue exceeded the prior $45–48bn management range by $385m at the upper end. The outlook below is historical. No comparable pre-release analyst snapshot was verified. <sup class="citation"><a href="#reference-2" aria-label="Source 2. October outlook" title="Source 2. October outlook">2</a></sup> <sup class="citation"><a href="#reference-1" aria-label="Source 1. January CFO outlook" title="Source 1. January CFO outlook">1</a></sup></p>
+<div class="table-wrap forecast" role="region" aria-label="Forecasts and estimates" tabindex="0"><table><caption><span>Forecasts and estimates</span></caption><thead><tr><th scope="col" class="left">Management outlook</th><th scope="col" class="right">USD billions</th></tr></thead><tbody><tr><th scope="row">Q1 2025 revenue</th><td class="right">39.5–41.8</td></tr><tr><th scope="row">FY 2025 expenses</th><td class="right">114–119</td></tr><tr><th scope="row">FY 2025 capital expenditures</th><td class="right">60–65</td></tr></tbody></table></div>
+<p>Management assumed roughly three percentage points of currency pressure on Q1 growth and expected infrastructure to drive expense growth. Its capex plans covered core services and generative AI. Assigning all spending to one product would distort the return assessment. <sup class="citation"><a href="#reference-1" aria-label="Source 1. CFO outlook" title="Source 1. CFO outlook">1</a></sup></p>
+<h2 id="scenarios">Scenarios</h2>
+<h3 id="bull-case">Bull case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Better ad matching</li><li>Advertisers pay more</li><li>Operating cash funds expansion</li></ol>
+<p>Pricing gains could support the investment programme if advertisers see better returns and engagement holds. A change in geographic mix could also lift the average price, so price alone is weak evidence.</p>
+<h3 id="bear-case">Bear case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Capacity arrives early</li><li>Utilisation lags</li><li>Cash returns weaken</li></ol>
+<p>If demand lags capacity, operating costs could rise before revenue catches up. Longer asset lives could temporarily soften the earnings impact. <sup class="citation"><a href="#reference-3" aria-label="Source 3. 10-K, Items 1A and 7" title="Source 3. 10-K, Items 1A and 7">3</a></sup></p>
+<h2 id="signals-to-monitor">Signals to monitor</h2>
+<ul><li><strong>Advertising demand.</strong> Stable audience growth and sustained ad prices after the holidays would support the durability of Q4 gains.</li><li><strong>Cash returns.</strong> If lease-inclusive capex continues to outpace operating cash growth, free cash flow could weaken even as longer asset lives lift reported margins.</li><li><strong>Investment flexibility.</strong> Persistent Reality Labs losses would absorb a larger share of available profit if Family of Apps growth slowed.</li></ul>
+      <section class="references" aria-labelledby="reference-index"><h2 id="reference-index">Source index</h2><ol><li id="reference-1" tabindex="-1"><a href="https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx">Q4 results and cash reconciliation</a><span class="source-domain">investor.atmeta.com</span><p>Q4 operational highlights and segment results · Q4 income statement and non-GAAP FCF reconciliation · Q4 highlights · Q4 expense commentary and income statement · Q4 balance sheet highlights · Q4 reconciliation · Q4 income statement · January CFO outlook · CFO outlook</p></li><li id="reference-2" tabindex="-1"><a href="https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Third-Quarter-2024-Results/default.aspx">Q3 cash flows</a><span class="source-domain">investor.atmeta.com</span><p>Q3 statements and reconciliation · Q3 reconciliation · October outlook</p></li><li id="reference-3" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm">10-K, Item 1</a><span class="source-domain">www.sec.gov</span><p>10-K, Item 7, seasonality · 10-K, property and equipment accounting policy · 10-K, Items 1A and 7</p></li></ol></section>
+    </main>
+  </div>
+</body>
+</html>

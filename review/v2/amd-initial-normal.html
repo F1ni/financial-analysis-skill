@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>Advanced Micro Devices</title>
+  <style>:root {
+  color-scheme: dark;
+  --paper: #15181b;
+  --surface: #1e2422;
+  --identity: #214238;
+  --accent: #7fc8a3;
+  --gold: #c8a96b;
+  --ink: #e8e3d9;
+  --muted: #a8ada7;
+  --rule: #38413e;
+  --stripe: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --tint: color-mix(in srgb, var(--identity) 58%, var(--surface));
+  --table-head: color-mix(in srgb, var(--identity) 36%, var(--surface));
+  --rule-strong: color-mix(in srgb, var(--accent) 24%, var(--rule));
+  --series-0: var(--accent);
+  --series-1: color-mix(in srgb, var(--accent) 68%, var(--identity));
+  --series-2: var(--muted);
+  --series-3: color-mix(in srgb, var(--muted) 58%, var(--surface));
+  --series-4: color-mix(in srgb, var(--accent) 44%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --page: 76rem;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --bar-columns: minmax(5rem, 13rem) minmax(2rem, 1fr) minmax(4.5rem, max-content);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; padding: .2rem .5rem; background: var(--surface); }
+
+.masthead {
+  padding: clamp(2rem, 4.5vw, 3.25rem) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.85rem;
+  background: var(--identity);
+  border-top: 3px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead h1 {
+  font: normal clamp(2rem, 5vw, 3.45rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 1.05rem;
+  max-width: 27ch;
+}
+.masthead p { max-width: 78ch; margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }
+.masthead p:first-of-type { max-width: 94ch; }
+.masthead strong { font-weight: 620; }
+
+.layout { max-width: var(--page); margin: auto; padding: 2rem var(--gutter) 4.5rem; }
+.with-toc { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 3rem; }
+nav {
+  align-self: start;
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  padding: .6rem .35rem .4rem;
+  border-top: 2px solid var(--rule-strong);
+  font-size: .87rem;
+}
+nav h2 { margin: 0 0 .6rem; font: 650 .91rem/1.5 system-ui, sans-serif; }
+nav ul, .chart ul, .flow { list-style: none; padding: 0; margin: 0; }
+nav .level-2 { margin-top: .38rem; font-weight: 650; }
+nav .level-3 { padding-left: .75rem; }
+nav a { display: block; padding: .2rem .35rem; text-decoration: none; color: var(--muted); line-height: 1.32; }
+nav .level-2 a { color: var(--ink); }
+nav a:hover { text-decoration: underline; }
+
+main { min-width: 0; }
+main h2 {
+  border-top: 1px solid var(--rule);
+  margin: 2.85rem 0 1rem;
+  padding-top: 1rem;
+  font: normal clamp(1.6rem, 3vw, 2.35rem)/1.15 var(--serif);
+  color: var(--accent);
+}
+main > h2:first-child { margin-top: 0; }
+h3 { margin: 1.65rem 0 .45rem; font-size: 1.13rem; line-height: 1.35; }
+h2, h3, h4, h5, h6, [id^="reference-"] { scroll-margin-top: 1.25rem; }
+h2:target, h3:target { color: var(--accent); }
+main p, main > ul, main > ol:not(.flow) { max-width: 80ch; }
+p { margin: .46rem 0 .93rem; }
+strong { font-weight: 650; }
+main ul, main ol { padding-left: 1.4rem; }
+main li { margin-bottom: .58rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+main > .reading-note, .reading-note {
+  padding: .58rem .8rem;
+  border-left: 2px solid var(--rule-strong);
+  background: var(--tint);
+}
+
+.overview { margin: .95rem 0 1.45rem; }
+.overview > p { color: var(--muted); font-size: .84rem; margin: 0 0 .44rem; }
+.overview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 0;
+  background: var(--surface);
+}
+.overview dl > div { border-left: 1px solid var(--rule); padding: .75rem .85rem; }
+.overview dl > div:first-child { border-left: 0; }
+.overview dt { font-size: .83rem; font-weight: 600; color: var(--muted); }
+.overview dd { margin: .1rem 0 0; color: var(--gold); font-size: clamp(1.35rem, 2.7vw, 2rem); font-weight: 670; line-height: 1.12; letter-spacing: -.027em; }
+
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .92rem; background: var(--surface); }
+table, .overview dd, .chart { font-variant-numeric: tabular-nums; }
+caption { padding: 0 0 .42rem; text-align: left; color: var(--muted); font-size: .8rem; font-weight: 650; }
+th, td { padding: .6rem .72rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+thead th { background: var(--table-head); border-top: 1px solid var(--rule-strong); font-weight: 670; line-height: 1.3; }
+tbody th { font-weight: 600; min-width: 8rem; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.right { text-align: right; }
+.center { text-align: center; }
+td.right, td.center { white-space: nowrap; }
+td.latest, th.latest { background: var(--tint); font-weight: 700; }
+thead .latest { border-top: 2px solid var(--accent); }
+thead small { display: block; margin-top: .15rem; font-size: .69rem; color: var(--accent); }
+.table-group th {
+  background: var(--stripe);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .78rem;
+  padding-block: .31rem;
+}
+.forecast thead th { border-top-style: dashed; }
+.forecast td.right { white-space: normal; }
+
+.lesson {
+  margin: 1rem 0;
+  padding: .8rem clamp(.8rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.lesson summary { cursor: pointer; color: var(--gold); font-size: 1.08rem; font-weight: 680; }
+.lesson summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body { padding-top: .65rem; }
+.lesson-body > :last-child { margin-bottom: 0; }
+.lesson .reading-note { background: var(--surface); }
+.lesson .reading-note strong:first-child, .lesson .bar-value { color: var(--gold); }
+.lesson .table-wrap { max-width: 49rem; }
+.chart {
+  margin: 1rem 0 1.25rem;
+  padding: .86rem 1rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.chart figcaption { display: grid; margin-bottom: .65rem; line-height: 1.4; }
+.chart figcaption span, .chart-note { color: var(--muted); font-size: .81rem; }
+.chart-note { margin: .66rem 0 0; }
+.bar-chart li, .chart-scale { display: grid; grid-template-columns: var(--bar-columns); align-items: center; gap: .65rem; }
+.bar-chart li { margin: .33rem 0; font-size: .85rem; }
+.chart-scale { color: var(--muted); font-size: .72rem; }
+.chart-scale > span { grid-area: 1 / 2; justify-self: start; }
+.chart-scale > :last-child { justify-self: end; }
+.bar-track { position: relative; height: .67rem; background: var(--table-head); }
+.bar-track::before { content: ""; position: absolute; left: var(--zero); height: 100%; border-left: 1px solid var(--rule-strong); }
+.bar { position: absolute; height: 100%; background: var(--series-0); }
+.bar.change { background: var(--series-1); }
+.bar.zero { min-width: 2px; }
+.bar-value { text-align: right; font-weight: 650; }
+.stacked-track { display: flex; height: 1.05rem; overflow: hidden; }
+.swatch { background: var(--swatch); }
+.chart .chart-legend { display: grid; gap: 0 .9rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin-top: .55rem; }
+.chart-legend li { display: flex; align-items: baseline; gap: .38rem; font-size: .84rem; margin: 0; padding: .28rem 0; }
+.chart-legend li strong { margin-left: auto; white-space: nowrap; }
+.chart-legend .swatch { display: inline-block; width: .58rem; height: .58rem; flex-shrink: 0; }
+.donut { display: flex; align-items: center; gap: .8rem 1.25rem; flex-wrap: wrap; }
+.donut-track {
+  flex: 0 0 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 47%, transparent 48%), conic-gradient(var(--segments));
+}
+.donut .chart-legend { flex: 1 1 15rem; }
+.line-chart { display: grid; grid-template-columns: max-content 1fr; height: 7.5rem; padding: .55rem .65rem .4rem 0; gap: .75rem; }
+.line-chart > div:last-child { position: relative; border-block: 1px solid var(--rule); }
+.line-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.line-segment { position: absolute; inset-block: 0; background: var(--series-1); clip-path: polygon(0 var(--from), 100% var(--to), 100% calc(var(--to) + 2px), 0 calc(var(--from) + 2px)); }
+.line-dot { position: absolute; transform: translate(-50%, -50%); width: .45rem; height: .45rem; z-index: 1; background: var(--series-0); border-radius: 50%; }
+
+.flow {
+  display: flex;
+  gap: .55rem 1.55rem;
+  margin: .8rem 0 1rem;
+}
+.flow li { position: relative; min-width: 0; margin: 0; padding: .39rem .6rem; border-top: 1px solid var(--rule-strong); background: var(--tint); font-size: .83rem; font-weight: 600; overflow-wrap: anywhere; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -1.2rem; color: var(--muted); }
+.citation { font-size: .73em; line-height: 0; white-space: nowrap; }
+.citation a { display: inline-block; min-width: 1.1em; padding: 0 .15em; color: var(--accent); text-align: center; text-decoration: none; font-weight: 720; line-height: 1.35; }
+.citation a:hover { text-decoration: underline; }
+.table-sources { margin-top: -.48rem; color: var(--muted); font-size: .82rem; }
+.references ol { margin: 0; padding-left: 1.7rem; }
+.references li { padding: .26rem .4rem; margin: .1rem 0; font-size: .88rem; }
+.references li:target { background: var(--tint); outline: 1px solid var(--rule-strong); }
+.references li p { color: var(--muted); margin: .1rem 0 0; font-size: .79rem; }
+.source-domain { color: var(--muted); margin-left: .6rem; font-size: .77rem; overflow-wrap: anywhere; }
+
+@media (max-width: 54rem) {
+  .with-toc { display: block; }
+  nav { position: static; max-height: none; margin-bottom: 1.6rem; }
+  nav ul { columns: 2 10rem; }
+  nav li { break-inside: avoid; }
+  .flow { display: grid; }
+  .flow li + li::before { content: "\2193"; left: .48rem; top: -.86rem; }
+  .flow li { padding-left: 1.65rem; }
+}
+@media screen and (max-width: 45rem) {
+  .reported tr > th:first-child:not([scope="rowgroup"]) {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .reported tbody th[scope="row"] { background: var(--surface); }
+  .reported .table-group span, .reported caption span { position: sticky; left: .65rem; }
+}
+@media (max-width: 33rem) {
+  :root { --bar-columns: minmax(4.5rem, 8rem) minmax(1.25rem, 1fr) minmax(3.5rem, auto); }
+  .overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview dl > div:nth-child(odd) { border-left: 0; }
+  .overview dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .chart { padding-inline: .72rem; }
+  .bar-chart li, .chart-scale { gap: .35rem; }
+}
+
+@page { margin: 16mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fbfcfa;
+    --identity: #fff;
+    --ink: #252825;
+    --muted: #4d554e;
+    --accent: #3c5746;
+    --gold: #735b2f;
+    --rule: #d4d9d5;
+    font-size: 10pt;
+  }
+  .masthead { padding: 0 0 .75rem; border-top: 0; }
+  .masthead h1 { font-size: 24pt; max-width: none; }
+  nav, .skip { display: none; }
+  .layout, .with-toc { display: block; padding: .85rem 0 0; }
+  main p, main ul, main ol { max-width: none; }
+  main h2 { margin-top: 1.8rem; }
+  h2, h3, h4, summary, caption, .table-group { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: .35rem; }
+  td.right, td.center { white-space: normal; }
+  thead { display: table-header-group; }
+  tr, .chart, .overview, .flow, .references li { break-inside: avoid; }
+  .chart, .overview, .latest { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { content-visibility: visible !important; }
+}
+
+body:has(#business-overview:target) nav a[href="#business-overview"],
+body:has(#four-markets-with-different-buying-decisions:target) nav a[href="#four-markets-with-different-buying-decisions"],
+body:has(#from-design-to-a-paid-order:target) nav a[href="#from-design-to-a-paid-order"],
+body:has(#which-businesses-generated-the-profit:target) nav a[href="#which-businesses-generated-the-profit"],
+body:has(#competitive-advantages-and-their-limits:target) nav a[href="#competitive-advantages-and-their-limits"],
+body:has(#what-could-change-the-economics:target) nav a[href="#what-could-change-the-economics"],
+body:has(#financial-performance:target) nav a[href="#financial-performance"],
+body:has(#which-products-carried-the-quarter:target) nav a[href="#which-products-carried-the-quarter"],
+body:has(#did-the-quarter-reflect-the-full-year:target) nav a[href="#did-the-quarter-reflect-the-full-year"],
+body:has(#how-much-of-the-cash-improvement-could-recur:target) nav a[href="#how-much-of-the-cash-improvement-could-recur"],
+body:has(#what-did-shareholders-retain:target) nav a[href="#what-did-shareholders-retain"],
+body:has(#how-much-flexibility-did-amd-have:target) nav a[href="#how-much-flexibility-did-amd-have"],
+body:has(#worked-examples:target) nav a[href="#worked-examples"],
+body:has(#what-amd-excludes-from-operating-profit:target) nav a[href="#what-amd-excludes-from-operating-profit"],
+body:has(#can-inventory-support-future-growth:target) nav a[href="#can-inventory-support-future-growth"],
+body:has(#guidance-and-expectations:target) nav a[href="#guidance-and-expectations"],
+body:has(#scenarios:target) nav a[href="#scenarios"],
+body:has(#bull-case:target) nav a[href="#bull-case"],
+body:has(#bear-case:target) nav a[href="#bear-case"],
+body:has(#signals-to-monitor:target) nav a[href="#signals-to-monitor"],
+body:has(#reference-index:target) nav a[href="#reference-index"] { background: var(--tint); color: var(--accent); }</style>
+</head>
+<body>
+  <a class="skip" href="#report-content">Skip to report</a>
+  <header class="masthead">
+    <h1>Advanced Micro Devices</h1>
+    <p><strong>Normal</strong> Â· Initial company research Â· FY and Q4 ended 28 December 2024 Â· Results released 4 February 2025 Â· Historical review dated 13 December 2026</p>
+  </header>
+  <div class="layout with-toc">
+    <nav aria-label="Contents"><h2>Contents</h2><ul><li class="level-2"><a href="#business-overview">Business overview</a></li><li class="level-3"><a href="#four-markets-with-different-buying-decisions">Four markets with different buying decisions</a></li><li class="level-3"><a href="#from-design-to-a-paid-order">From design to a paid order</a></li><li class="level-3"><a href="#which-businesses-generated-the-profit">Which businesses generated the profit?</a></li><li class="level-3"><a href="#competitive-advantages-and-their-limits">Competitive advantages and their limits</a></li><li class="level-3"><a href="#what-could-change-the-economics">What could change the economics?</a></li><li class="level-2"><a href="#financial-performance">Financial performance</a></li><li class="level-3"><a href="#which-products-carried-the-quarter">Which products carried the quarter?</a></li><li class="level-3"><a href="#did-the-quarter-reflect-the-full-year">Did the quarter reflect the full year?</a></li><li class="level-3"><a href="#how-much-of-the-cash-improvement-could-recur">How much of the cash improvement could recur?</a></li><li class="level-3"><a href="#what-did-shareholders-retain">What did shareholders retain?</a></li><li class="level-3"><a href="#how-much-flexibility-did-amd-have">How much flexibility did AMD have?</a></li><li class="level-2"><a href="#worked-examples">Worked examples</a></li><li class="level-3"><a href="#what-amd-excludes-from-operating-profit">What AMD excludes from operating profit</a></li><li class="level-3"><a href="#can-inventory-support-future-growth">Can inventory support future growth?</a></li><li class="level-2"><a href="#guidance-and-expectations">Guidance and expectations</a></li><li class="level-2"><a href="#scenarios">Scenarios</a></li><li class="level-3"><a href="#bull-case">Bull case</a></li><li class="level-3"><a href="#bear-case">Bear case</a></li><li class="level-2"><a href="#signals-to-monitor">Signals to monitor</a></li><li class="level-2"><a href="#reference-index">Source index</a></li></ul></nav>
+    <main id="report-content">
+      <h2 id="business-overview">Business overview</h2>
+<p>AMD designs the chips that run computers. A business renting computing time from a cloud provider, a family buying a games console and a factory installing a camera to spot defects could all end up using AMD hardware. The company usually gets paid by the organisation building or supplying the equipment. The end user may never buy directly from AMD. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2024 10-K, Item 1, products and customers" title="Source 1. FY2024 10-K, Item 1, products and customers">1</a></sup></p>
+<p>That distinction matters for growth. A cloud provider can earn more by keeping existing servers busy. AMD benefits when it sells additional chips, wins a larger share of the next installation or earns more per unit. In 2024, rapid growth in servers and PCs coincided with falling sales in games consoles and embedded equipment. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, results by segment" title="Source 1. 10-K, Item 7, results by segment">1</a></sup></p>
+<h3 id="four-markets-with-different-buying-decisions">Four markets with different buying decisions</h3>
+<p><strong>Data Center.</strong> EPYC CPUs handle general tasks such as running databases. Instinct GPUs perform many calculations at once.</p>
+<p>As AI accelerators, they help customers train a model on examples and run it to produce answers, a process called inference. A cloud operator cares about how many useful jobs a server can complete for the cost of the hardware, power and software work.</p>
+<p>AMD’s ROCm software helps developers run those jobs on its chips. Management reported over $5bn in FY2024 Instinct sales. The broader segment also includes server processors and networking products. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, Data Center products and strategy" title="Source 1. 10-K, Item 1, Data Center products and strategy">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. FY2024 release, CEO commentary" title="Source 2. FY2024 release, CEO commentary">2</a></sup></p>
+<p><strong>Client.</strong> PC manufacturers choose Ryzen processors for laptops and desktops. A notebook designer must balance speed, battery life and price. Some Ryzen chips also run AI tasks locally, allowing a user to process work on the device. AMD and Dell announced plans for Ryzen processors in Dell’s commercial PC range. That design win gives AMD a route to business buyers. Sales still depend on which models customers choose and how many machines Dell builds. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, Client products" title="Source 1. 10-K, Item 1, Client products">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 release, Dell announcement" title="Source 2. Q4 release, Dell announcement">2</a></sup></p>
+<p><strong>Gaming.</strong> Radeon graphics cards draw the images in PC games. For consoles, AMD works with customers on semi-custom chips that combine processing and graphics for a specific device, including Sony’s PlayStation 5 and Microsoft’s Xbox Series X and S. A successful design can stay in production for years, but fewer consoles built can reduce chip orders even while existing owners spend more on games. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, Gaming and semi-custom products" title="Source 1. 10-K, Item 1, Gaming and semi-custom products">1</a></sup></p>
+<p><strong>Embedded.</strong> Equipment manufacturers build AMD processors into products such as industrial systems, cars and medical devices. An FPGA lets engineers configure chip circuitry for a particular job, such as processing a camera’s image stream. Reliability, long periods of continuous operation and engineering support can matter more than peak speed. If customers already hold extra stock, they can keep building equipment while cutting new chip orders. AMD attributed much of the 2024 decline to this inventory cycle. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Items 1 and 7, Embedded products and results" title="Source 1. 10-K, Items 1 and 7, Embedded products and results">1</a></sup></p>
+<h3 id="from-design-to-a-paid-order">From design to a paid order</h3>
+<p>AMD follows a fabless model. Its engineers design the processors and supporting software. A foundry such as TSMC makes the circuits on silicon wafers. Partners assemble, package and test the chips before they reach equipment makers or distributors. AMD can use advanced factories without building them itself. It depends on suppliers for capacity and manufacturing yield, the proportion of usable chips produced. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, manufacturing arrangements and Item 1A, supplier risks" title="Source 1. 10-K, Item 1, manufacturing arrangements and Item 1A, supplier risks">1</a></sup></p>
+<ol class="flow" aria-label="Causal sequence"><li>AMD designs a processor</li><li>Foundry manufactures it</li><li>Partners package and test</li><li>Customer builds a system</li></ol>
+<p><strong>Where sales enter the accounts.</strong> For standard products, AMD generally records revenue when control passes on shipment under the contract. Estimates of returns, rebates and distributor price protection reduce reported sales. A distributor can receive chips well before a shopper buys the PC. For eligible custom orders with no alternative use, no cancellation right and an enforceable right to payment, AMD records revenue as production progresses. Some customers also pay separate design fees. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, customers and Note 2, revenue recognition" title="Source 1. 10-K, Item 1, customers and Note 2, revenue recognition">1</a></sup></p>
+<p><strong>Where cash is at risk.</strong> At year end AMD had about $5bn of unconditional purchase commitments, including $4.5bn for FY2025. These covered manufacturing inputs and technology licences. Securing supply early helps meet launches, but a demand shortfall could leave excess stock or costs that are hard to reduce. These commitments are purchases AMD has agreed to make. They provide no assurance of sales to its customers. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, contractual obligations and Note 17" title="Source 1. 10-K, Item 7, contractual obligations and Note 17">1</a></sup></p>
+<h3 id="which-businesses-generated-the-profit">Which businesses generated the profit?</h3>
+<p>Both fiscal years covered 52 weeks. Sales and operating income below are in USD millions. Margins use FY2024 operating income divided by the corresponding sales. The four operating segments exclude expenses and credits that AMD records centrally in All Other. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Notes 2 and 4, fiscal year and segment reporting" title="Source 1. 10-K, Notes 2 and 4, fiscal year and segment reporting">1</a></sup></p>
+<div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">Business</th><th scope="col" class="right">FY23 sales</th><th scope="col" class="right">FY24 sales</th><th scope="col" class="right">FY23 operating income</th><th scope="col" class="right">FY24 operating income</th><th scope="col" class="right">FY24 margin</th></tr></thead><tbody><tr><th scope="row">Data Center</th><td class="right">6,496</td><td class="right">12,579</td><td class="right">1,267</td><td class="right">3,482</td><td class="right">27.68%</td></tr><tr><th scope="row">Client</th><td class="right">4,651</td><td class="right">7,054</td><td class="right">-46</td><td class="right">897</td><td class="right">12.72%</td></tr><tr><th scope="row">Gaming</th><td class="right">6,212</td><td class="right">2,595</td><td class="right">971</td><td class="right">290</td><td class="right">11.18%</td></tr><tr><th scope="row">Embedded</th><td class="right">5,321</td><td class="right">3,557</td><td class="right">2,628</td><td class="right">1,421</td><td class="right">39.95%</td></tr><tr><th scope="row">All Other</th><td class="right">—</td><td class="right">—</td><td class="right">-4,419</td><td class="right">-4,190</td><td class="right">—</td></tr><tr><th scope="row">AMD total</th><td class="right">22,680</td><td class="right">25,785</td><td class="right">401</td><td class="right">1,900</td><td class="right">7.37%</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Where AMD earned its revenue</strong><span>FY2024 · USD millions</span></figcaption><div class="composition donut"><div class="donut-track" style="--segments:var(--series-0) 0.000000% 48.784177%, var(--series-1) 48.784177% 76.141167%, var(--series-2) 76.141167% 86.205158%, var(--series-3) 86.205158% 100.000000%" aria-hidden="true"></div><ul class="chart-legend"><li><i class="swatch" style="--swatch:var(--series-0)" aria-hidden="true"></i><span>Data Center</span><strong>12,579</strong></li><li><i class="swatch" style="--swatch:var(--series-1)" aria-hidden="true"></i><span>Client</span><strong>7,054</strong></li><li><i class="swatch" style="--swatch:var(--series-2)" aria-hidden="true"></i><span>Gaming</span><strong>2,595</strong></li><li><i class="swatch" style="--swatch:var(--series-3)" aria-hidden="true"></i><span>Embedded</span><strong>3,557</strong></li></ul></div><p class="chart-note">All Other contains unallocated items and has no separate revenue.</p></figure>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, segment results and Note 4, All Other reconciliation" title="Source 1. 10-K, Item 7, segment results and Note 4, All Other reconciliation">1</a></sup></p>
+<p><strong>Growth depended on two businesses.</strong> Data Center’s share of sales climbed from 28.64% to 48.78%. AMD attributed the increase to Instinct and EPYC. In Client, unit shipments grew 34% and average selling price rose 13%. Together Data Center and Client added $8,486m of sales. The Gaming and Embedded declines erased $5,381m of that gain, leaving $3,105m in net growth. The product mix also helped group gross margin, although lower Embedded sales worked against it. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, segment and gross margin commentary" title="Source 1. 10-K, Item 7, segment and gross margin commentary">1</a></sup></p>
+<p><strong>Embedded made an outsized contribution.</strong> Embedded generated more operating income than Client despite much lower sales. A recovery could contribute meaningfully to profit, although the FY2024 segment operating margin of 39.95% cannot be assumed on every extra sale. AMD does not allocate assets by segment, so this table cannot establish which business earns the best return on its investment. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Note 4, management reporting" title="Source 1. 10-K, Note 4, management reporting">1</a></sup></p>
+<p><strong>Why the totals differ.</strong> The four segments generated $6,090m in operating income before All Other. The $4,190m net cost included $2,394m of amortisation of acquired intangible assets and $1,407m of stock-based compensation. Acquisition and other costs, restructuring and an inventory loss added $186m, $186m and $65m respectively, offset by a $48m licensing gain. That left $1,900m of consolidated GAAP operating income. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Note 4, All Other" title="Source 1. 10-K, Note 4, All Other">1</a></sup></p>
+<h3 id="competitive-advantages-and-their-limits">Competitive advantages and their limits</h3>
+<p><strong>Servers and PCs.</strong> Intel competes directly with EPYC and Ryzen. Processors based on Arm designs give customers another option. AMD’s ability to offer both processors and accelerators, with engineering support to make them work together, could reduce integration work. Buyers can still change suppliers at the next redesign. Repeat orders across successive product generations would be stronger evidence of an enduring advantage than a single launch. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, competition and customer support" title="Source 1. 10-K, Item 1, competition and customer support">1</a></sup></p>
+<p><strong>AI and graphics.</strong> NVIDIA competes through hardware and an established software ecosystem. Moving an existing application to AMD can require engineering time, testing and retraining. Those switching costs can outweigh a lower chip price. AMD’s open ROCm tools and the acquisition of Silo AI address that obstacle. IBM’s announced plans to deploy Instinct chips indicate interest, but they do not establish sustained usage, order size or future margins. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Items 1 and 1A, strategy and NVIDIA competition" title="Source 1. 10-K, Items 1 and 1A, strategy and NVIDIA competition">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 release, IBM and ROCm" title="Source 2. Q4 release, IBM and ROCm">2</a></sup></p>
+<p><strong>Embedded and consoles.</strong> A customer that has tested a chip inside an industrial system or designed a console around it may hesitate to replace it mid-cycle. At the next design decision, Lattice and Intel compete in programmable chips, while a dedicated chip can compete for a stable, high-volume application. In consoles, dependence on the manufacturer’s product cycle can weaken AMD’s negotiating position even after it wins the design. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Items 1 and 1A, competition and reliance on key customers" title="Source 1. 10-K, Items 1 and 1A, competition and reliance on key customers">1</a></sup></p>
+<h3 id="what-could-change-the-economics">What could change the economics?</h3>
+<ul><li><strong>Faster deployment.</strong> At the FY2024 filing date, AMD had agreed to buy ZT Systems to help customers install complete groups of servers more quickly. Closing was still subject to conditions. The test would be whether engineering expertise translates into more repeat installations without disproportionate support costs. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1, strategy" title="Source 1. 10-K, Item 1, strategy">1</a></sup></li><li><strong>Customer concentration.</strong> One Gaming customer fell from 18% of group sales in FY2023 to below 10% in FY2024. AMD still described dependence on a small set of buyers. A shift away from one customer can coincide with new exposure to the spending plans of large cloud operators. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Note 4, major customer and Item 1A" title="Source 1. 10-K, Note 4, major customer and Item 1A">1</a></sup></li><li><strong>Market access.</strong> Customers billed in China, including Hong Kong, represented $6,231m of FY2024 sales. Billing location does not identify final use or the amount exposed to export controls. Tighter rules could restrict shipments of some advanced products, so treating that full sum as revenue at risk would be misleading. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Note 4, geographic sales and Item 1A, export controls" title="Source 1. 10-K, Note 4, geographic sales and Item 1A, export controls">1</a></sup></li></ul>
+<p class="reading-note"><strong>Takeaway.</strong> The key question heading into the next quarter was whether customers would keep ordering enough server products to cover the engineering effort and supply commitments. The next checks are Data Center profit relative to sales, PC pricing alongside units, and signs that equipment makers are buying chips again after working through inventory.</p>
+<h2 id="financial-performance">Financial performance</h2>
+<div class="overview"><p>Q4 2024 · USD millions except margins</p><dl aria-label="Financial overview"><div><dt>Revenue</dt><dd>7,658</dd></div><div><dt>Operating margin</dt><dd>11.37%</dd></div><div><dt>Net income</dt><dd>482</dd></div><div><dt>Free cash flow</dt><dd>1,091</dd></div></dl></div><div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions</th><th scope="col" class="right">Q4 2023</th><th scope="col" class="right">Q3 2024</th><th scope="col" class="right latest">Q4 2024<small>Latest</small></th></tr></thead><tbody><tr class="table-group"><th scope="rowgroup" colspan="4"><span>Consolidated GAAP</span></th></tr><tr><th scope="row">Revenue</th><td class="right">6,168</td><td class="right">6,819</td><td class="right latest">7,658</td></tr><tr><th scope="row">Gross profit</th><td class="right">2,911</td><td class="right">3,419</td><td class="right latest">3,882</td></tr><tr><th scope="row">Gross margin</th><td class="right">47%</td><td class="right">50%</td><td class="right latest">51%</td></tr><tr><th scope="row">Operating expenses</th><td class="right">2,575</td><td class="right">2,709</td><td class="right latest">3,022</td></tr><tr><th scope="row">Licensing gain</th><td class="right">6</td><td class="right">14</td><td class="right latest">11</td></tr><tr><th scope="row">Operating income</th><td class="right">342</td><td class="right">724</td><td class="right latest">871</td></tr><tr><th scope="row">Operating margin</th><td class="right">5.54%</td><td class="right">10.62%</td><td class="right latest">11.37%</td></tr><tr><th scope="row">Income tax expense (benefit)</th><td class="right">-297</td><td class="right">-27</td><td class="right latest">419</td></tr><tr><th scope="row">Net income</th><td class="right">667</td><td class="right">771</td><td class="right latest">482</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="4"><span>Company non-GAAP</span></th></tr><tr><th scope="row">Adjusted operating income</th><td class="right">1,412</td><td class="right">1,715</td><td class="right latest">2,026</td></tr><tr><th scope="row">Free cash flow</th><td class="right">242</td><td class="right">496</td><td class="right latest">1,091</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="4"><span>Period end</span></th></tr><tr><th scope="row">Cash and short-term investments</th><td class="right">5,773</td><td class="right">4,544</td><td class="right latest">5,132</td></tr></tbody></table></div>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 GAAP highlights, reconciliations and selected corporate data" title="Source 2. Q4 GAAP highlights, reconciliations and selected corporate data">2</a></sup></p>
+<p>Quarter ends were 30 December 2023, 28 September 2024 and 28 December 2024. Operating margins use the disclosed dollar amounts. AMD rounds both recent quarters to 11%, masking a modest sequential improvement. Gross margins use AMD’s rounded figures.</p>
+<h3 id="which-products-carried-the-quarter">Which products carried the quarter?</h3>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Segment sales, USD millions</th><th scope="col" class="right">Q4 2023</th><th scope="col" class="right">Q3 2024</th><th scope="col" class="right">Q4 2024</th></tr></thead><tbody><tr><th scope="row">Data Center</th><td class="right">2,282</td><td class="right">3,549</td><td class="right">3,859</td></tr><tr><th scope="row">Client</th><td class="right">1,461</td><td class="right">1,881</td><td class="right">2,313</td></tr><tr><th scope="row">Gaming</th><td class="right">1,368</td><td class="right">462</td><td class="right">563</td></tr><tr><th scope="row">Embedded</th><td class="right">1,057</td><td class="right">927</td><td class="right">923</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Sales mix at year end</strong><span>USD millions · Q4 2024</span></figcaption><div class="composition stacked"><div class="stacked-track" aria-hidden="true"><i class="swatch" style="--swatch:var(--series-0);width:50.391747%"></i><i class="swatch" style="--swatch:var(--series-1);width:30.203709%"></i><i class="swatch" style="--swatch:var(--series-2);width:7.351789%"></i><i class="swatch" style="--swatch:var(--series-3);width:12.052755%"></i></div><ul class="chart-legend"><li><i class="swatch" style="--swatch:var(--series-0)" aria-hidden="true"></i><span>Data Center</span><strong>3,859</strong></li><li><i class="swatch" style="--swatch:var(--series-1)" aria-hidden="true"></i><span>Client</span><strong>2,313</strong></li><li><i class="swatch" style="--swatch:var(--series-2)" aria-hidden="true"></i><span>Gaming</span><strong>563</strong></li><li><i class="swatch" style="--swatch:var(--series-3)" aria-hidden="true"></i><span>Embedded</span><strong>923</strong></li></ul></div></figure>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 reportable segments and business highlights" title="Source 2. Q4 reportable segments and business highlights">2</a></sup></p>
+<p>Sales increased 24.2% year over year and 12.3% sequentially. Data Center added $1,577m against $1,490m group growth year over year. Ryzen demand lifted Client, while weaker semi-custom sales hit Gaming and mixed end demand weighed on Embedded. A strong server quarter can obscure weakness elsewhere. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 business highlights" title="Source 2. Q4 business highlights">2</a></sup></p>
+<p class="reading-note"><strong>Takeaway.</strong> A $971m gross profit gain covered $447m higher operating expenses, including $201m more R&amp;D and a $186m restructuring charge. Licensing gains added another $5m year over year. Below operating income, tax moved from a $297m benefit to a $419m expense. The net profit decline therefore gives a poor reading of product demand. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 statements of operations" title="Source 2. Q4 statements of operations">2</a></sup></p>
+<p>Operating cash reached $1,299m versus $381m a year earlier. Receivables contributed $96m after absorbing $379m, while inventory absorbed $362m. After $208m in property purchases, free cash flow reached $1,091m. Collections can shift across quarters. Year-end inventory rose to $5,734m from $4,351m and long-term debt stood at $1,721m. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 cash flows and balance sheets" title="Source 2. Q4 cash flows and balance sheets">2</a></sup></p>
+<h3 id="did-the-quarter-reflect-the-full-year">Did the quarter reflect the full year?</h3>
+<p>AMD&#x27;s annual sales rose 14% while operating income grew 374% from a low base. The stronger product mix mattered, but part of the profit improvement came from a decline in the accounting cost of past acquisitions. Both years covered 52 weeks, ending 30 December 2023 and 28 December 2024. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Annual results, GAAP comparison" title="Source 2. Annual results, GAAP comparison">2</a></sup> <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7 and fiscal year policy" title="Source 1. 10-K, Item 7 and fiscal year policy">1</a></sup></p>
+<div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions except margins and per-share data</th><th scope="col" class="right">FY 2023</th><th scope="col" class="right latest">FY 2024<small>Latest</small></th></tr></thead><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>GAAP results and calculated operating margin</span></th></tr><tr><th scope="row">Revenue</th><td class="right">22,680</td><td class="right latest">25,785</td></tr><tr><th scope="row">Gross profit</th><td class="right">10,460</td><td class="right latest">12,725</td></tr><tr><th scope="row">Gross margin, rounded</th><td class="right">46%</td><td class="right latest">49%</td></tr><tr><th scope="row">Research and development</th><td class="right">5,872</td><td class="right latest">6,456</td></tr><tr><th scope="row">Operating income</th><td class="right">401</td><td class="right latest">1,900</td></tr><tr><th scope="row">Operating margin</th><td class="right">1.77%</td><td class="right latest">7.37%</td></tr><tr><th scope="row">Income tax expense (benefit)</th><td class="right">-346</td><td class="right latest">381</td></tr><tr><th scope="row">Net income</th><td class="right">854</td><td class="right latest">1,641</td></tr><tr><th scope="row">Diluted earnings per share</th><td class="right">$0.53</td><td class="right latest">$1.00</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>Cash generation</span></th></tr><tr><th scope="row">Operating cash flow</th><td class="right">1,667</td><td class="right latest">3,041</td></tr><tr><th scope="row">Property and equipment purchases</th><td class="right">-546</td><td class="right latest">-636</td></tr><tr><th scope="row">Free cash flow, non-GAAP</th><td class="right">1,121</td><td class="right latest">2,405</td></tr></tbody></table></div>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, consolidated statements of operations and cash flows" title="Source 1. 10-K, consolidated statements of operations and cash flows">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Annual results, free cash flow reconciliation" title="Source 2. Annual results, free cash flow reconciliation">2</a></sup></p>
+<p><strong>Profit drivers.</strong> Gross profit rose $2,265m. AMD attributed the margin gain to more Data Center and Client sales and less exposure to Gaming, partly offset by the decline in Embedded. Hiring for AI contributed to $584m more research spending. Across cost of sales and operating expenses, amortisation of acquired intangibles fell $417m as some assets reached the end of their accounting lives. That reduction helped the $1,499m increase in operating income and is already included in the reported figures. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, gross margin and expenses" title="Source 1. 10-K, Item 7, gross margin and expenses">1</a></sup></p>
+<p><strong>Tax effects.</strong> For the year, tax expense swung against AMD by $727m. Management cited higher pretax income and a $373m tax effect from integrating operations within the group. The GAAP effective tax rate reached 19% after a negative 68% in 2023. AMD used a standardised 13% for its FY 2024 adjusted results. Projecting either year&#x27;s GAAP rate mechanically could distort a forecast. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, income taxes" title="Source 1. 10-K, income taxes">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Annual results, non-GAAP tax policy" title="Source 2. Annual results, non-GAAP tax policy">2</a></sup></p>
+<h3 id="how-much-of-the-cash-improvement-could-recur">How much of the cash improvement could recur?</h3>
+<p>Operating cash flow improved $1,374m. Changes in operating assets and liabilities absorbed $2,098m after using $3,049m a year earlier. The smaller drain explains most of the improvement. The following bridge compares the annual cash flow statements. Each middle row shows how much that component changed from FY 2023 to FY 2024. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, consolidated statements of cash flows, operating activities" title="Source 1. 10-K, consolidated statements of cash flows, operating activities">1</a></sup></p>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Change in operating cash flow</th><th scope="col" class="right">USD millions</th></tr></thead><tbody><tr><th scope="row">FY 2023 operating cash</th><td class="right">1,667</td></tr><tr><th scope="row">Higher net income</th><td class="right">+787</td></tr><tr><th scope="row">Lower noncash adjustments</th><td class="right">-364</td></tr><tr><th scope="row">Smaller drain from operating balances</th><td class="right">+951</td></tr><tr><th scope="row">FY 2024 operating cash</th><td class="right">3,041</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>What lifted annual operating cash flow?</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>FY 2023 operating cash</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:54.81749%"></span></span><span class="bar-value">1,667</span></li><li><span>Higher net income</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:54.81749%;width:25.87964%"></span></span><span class="bar-value">+787</span></li><li><span>Lower noncash adjustments</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:68.72739%;width:11.96975%"></span></span><span class="bar-value">-364</span></li><li><span>Smaller drain from operating balances</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:68.72739%;width:31.27261%"></span></span><span class="bar-value">+951</span></li><li><span>FY 2024 operating cash</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">3,041</span></li></ul></div></figure>
+<p>Accounts receivable absorbed $1,865m and inventory absorbed $1,458m in FY 2024. AMD attributed these movements to a strong final month of sales and preparations for new chips. The offset included a $1,104m favourable swing in accrued and other liabilities, from a $221m outflow to an $883m inflow. Payments could reverse part of that benefit. Check subsequent collections and supplier payments before assuming another year of similar cash growth. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, operating activities and Item 8, cash flows" title="Source 1. 10-K, Item 7, operating activities and Item 8, cash flows">1</a></sup></p>
+<p>Q4 generated 45.4% of annual free cash flow. AMD deducts property and equipment purchases from operating cash flow. Its calculation leaves out the $548m spent on acquisitions after allowing for cash acquired, so the full amount was never a measure of cash available after every investment. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Annual results, selected corporate data, footnote 3" title="Source 2. Annual results, selected corporate data, footnote 3">2</a></sup> <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, investing activities" title="Source 1. 10-K, investing activities">1</a></sup></p>
+<h3 id="what-did-shareholders-retain">What did shareholders retain?</h3>
+<p>AMD spent $862m buying back 5.9 million shares under its repurchase programme. A separate $728m cash outflow covered taxes on employee awards. Despite the buybacks, shares outstanding rose by 6 million to 1,622 million at year end. The average diluted share count used for annual earnings per share rose from 1,625 million to 1,637 million. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, balance sheets, financing activities and repurchase programme" title="Source 1. 10-K, balance sheets, financing activities and repurchase programme">1</a></sup></p>
+<p>Stock-based compensation added back in operating cash flow reached $1,407m. The awards conserve cash when granted but can spread future profits across more shares. Compare diluted earnings per share with total profit and track the cash needed to offset dilution. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, cash flows and earnings per share" title="Source 1. 10-K, cash flows and earnings per share">1</a></sup></p>
+<h3 id="how-much-flexibility-did-amd-have">How much flexibility did AMD have?</h3>
+<p>AMD repaid $750m of debt in June 2024. Its next debt maturity at year end was in 2030, and a $3bn revolving credit facility remained undrawn. The more immediate demands on cash came from purchasing obligations and the proposed ZT Systems acquisition. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, liquidity and capital resources" title="Source 1. 10-K, Item 7, liquidity and capital resources">1</a></sup></p>
+<ul><li><strong>Purchasing.</strong> Of $4,968m in unconditional commitments, $4,501m fell in FY 2025, mainly for chip production inputs and licences. Ordinary sales can fund these purchases, but weaker orders could leave AMD carrying costly inventory. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, purchase commitments schedule" title="Source 1. 10-K, purchase commitments schedule">1</a></sup></li><li><strong>Acquisition.</strong> At the filing date, the proposed deal called for about $3.4bn in cash plus shares at closing, with possible additional consideration. The cash portion alone exceeded a full year of FY 2024 free cash flow. Management expected existing liquidity, operations and borrowing access to cover its needs. Slower collections or delays in selling the manufacturing business could narrow that cushion. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, proposed acquisition and funding" title="Source 1. 10-K, Item 7, proposed acquisition and funding">1</a></sup></li></ul>
+<h2 id="worked-examples">Worked examples</h2>
+<h3 id="what-amd-excludes-from-operating-profit">What AMD excludes from operating profit</h3>
+<p>AMD’s adjusted operating margin reached 26.46% against 11.37% under GAAP. The $1,155m difference in operating income includes recurring equity compensation and acquired technology costs. Using adjusted profit alone would obscure dilution risk and the cost of past acquisitions. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 operating income reconciliation" title="Source 2. Q4 operating income reconciliation">2</a></sup></p>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Operating income bridge</th><th scope="col" class="right">USD millions</th></tr></thead><tbody><tr><th scope="row">GAAP</th><td class="right">871</td></tr><tr><th scope="row">Share compensation</th><td class="right">+339</td></tr><tr><th scope="row">Acquired intangibles amortisation</th><td class="right">+584</td></tr><tr><th scope="row">Acquisition and other costs</th><td class="right">+46</td></tr><tr><th scope="row">Restructuring</th><td class="right">+186</td></tr><tr><th scope="row">Non-GAAP</th><td class="right">2,026</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>From GAAP to adjusted operating income</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>GAAP</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:42.99112%"></span></span><span class="bar-value">871</span></li><li><span>Share compensation</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:42.99112%;width:16.73248%"></span></span><span class="bar-value">+339</span></li><li><span>Acquired intangibles amortisation</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:59.72359%;width:28.82527%"></span></span><span class="bar-value">+584</span></li><li><span>Acquisition and other costs</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:88.54886%;width:2.27048%"></span></span><span class="bar-value">+46</span></li><li><span>Restructuring</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:90.81935%;width:9.18065%"></span></span><span class="bar-value">+186</span></li><li><span>Non-GAAP</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">2,026</span></li></ul></div><p class="chart-note">These adjustments change the profit measure. They do not represent cash receipts.</p></figure>
+<h3 id="can-inventory-support-future-growth">Can inventory support future growth?</h3>
+<p>Stock on hand could support future deliveries or expose AMD to markdowns if demand shifts. The balance sheet alone cannot distinguish these explanations. Compare shipments and gross margin with inventory over the next product cycle. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1A, demand and inventory risk" title="Source 1. 10-K, Item 1A, demand and inventory risk">1</a></sup></p>
+<h2 id="guidance-and-expectations">Guidance and expectations</h2>
+<p>Q4 sales landed within management’s $7.5bn ± $300m range. Non-GAAP gross margin matched the approximate 54% outlook. No like-for-like pre-release consensus was verified. <sup class="citation"><a href="#reference-3" aria-label="Source 3. Q3 outlook" title="Source 3. Q3 outlook">3</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 non-GAAP results and outlook" title="Source 2. Q4 non-GAAP results and outlook">2</a></sup></p>
+<div class="table-wrap forecast" role="region" aria-label="Forecasts and estimates" tabindex="0"><table><caption><span>Forecasts and estimates</span></caption><thead><tr><th scope="col" class="left">Q1 2025 management outlook</th><th scope="col" class="right">Estimate</th></tr></thead><tbody><tr><th scope="row">Revenue</th><td class="right">$7.1bn ± $300m</td></tr><tr><th scope="row">Non-GAAP gross margin</th><td class="right">About 54%</td></tr></tbody></table></div>
+<p>Management expected roughly 30% annual growth and a 7% sequential decline at midpoint. One post-holiday comparison cannot establish a change in server demand. Segment mix matters for the margin outlook.</p>
+<h2 id="scenarios">Scenarios</h2>
+<h3 id="bull-case">Bull case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>More server deployments</li><li>Higher chip shipments</li><li>Gross profit outpaces R&amp;D</li></ol>
+<p>Repeat orders could sustain operating leverage if manufacturing capacity is available and customers can deploy software on AMD hardware. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, competition and supply risks" title="Source 1. 10-K, competition and supply risks">1</a></sup></p>
+<p>A second source of upside would be a recovery in Embedded orders as customers work through excess stock. Look for higher segment profit alongside the sales increase. A temporary wave of restocking could otherwise look like a durable recovery.</p>
+<h3 id="bear-case">Bear case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Customers defer upgrades</li><li>Inventory accumulates</li><li>Discounts compress margins</li></ol>
+<p>A delay becomes more costly if commitments limit procurement cuts and older products lose value before demand returns. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 1A" title="Source 1. 10-K, Item 1A">1</a></sup></p>
+<p>If software migration takes longer than buyers planned, orders for the next generation of accelerators could slip. That would make early supply commitments more costly and leave less cash for the planned acquisition. Check receivables and inventory together before attributing a weak cash quarter to demand.</p>
+<h2 id="signals-to-monitor">Signals to monitor</h2>
+<ul><li>Track Data Center operating income alongside sales to test whether volume converts into profit.</li><li>Compare inventory and receivables with shipments and collections. Check for write-downs.</li><li>Revisit equity compensation and share count before treating adjusted profit growth as a per-share gain.</li><li>Compare announced cloud deployments with repeat shipments and the following quarter’s collections.</li><li>Check whether Embedded orders recover after customer stock falls and whether Gaming stabilises as console production changes.</li><li>Revisit the acquisition funding plan alongside supplier payments and available borrowing capacity.</li></ul>
+      <section class="references" aria-labelledby="reference-index"><h2 id="reference-index">Source index</h2><ol><li id="reference-1" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm">FY2024 10-K, Item 1, products and customers</a><span class="source-domain">www.sec.gov</span><p>10-K, Item 7, results by segment · 10-K, Item 1, Data Center products and strategy · 10-K, Item 1, Client products · 10-K, Item 1, Gaming and semi-custom products · 10-K, Items 1 and 7, Embedded products and results · 10-K, Item 1, manufacturing arrangements and Item 1A, supplier risks · 10-K, Item 1, customers and Note 2, revenue recognition · 10-K, Item 7, contractual obligations and Note 17 · 10-K, Notes 2 and 4, fiscal year and segment reporting · 10-K, Item 7, segment results and Note 4, All Other reconciliation · 10-K, Item 7, segment and gross margin commentary · 10-K, Note 4, management reporting · 10-K, Note 4, All Other · 10-K, Item 1, competition and customer support · 10-K, Items 1 and 1A, strategy and NVIDIA competition · 10-K, Items 1 and 1A, competition and reliance on key customers · 10-K, Item 1, strategy · 10-K, Note 4, major customer and Item 1A · 10-K, Note 4, geographic sales and Item 1A, export controls · 10-K, Item 7 and fiscal year policy · 10-K, consolidated statements of operations and cash flows · 10-K, Item 7, gross margin and expenses · 10-K, income taxes · 10-K, consolidated statements of cash flows, operating activities · 10-K, Item 7, operating activities and Item 8, cash flows · 10-K, investing activities · 10-K, balance sheets, financing activities and repurchase programme · 10-K, cash flows and earnings per share · 10-K, Item 7, liquidity and capital resources · 10-K, purchase commitments schedule · 10-K, Item 7, proposed acquisition and funding · 10-K, Item 1A, demand and inventory risk · 10-K, competition and supply risks · 10-K, Item 1A</p></li><li id="reference-2" tabindex="-1"><a href="https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results">FY2024 release, CEO commentary</a><span class="source-domain">ir.amd.com</span><p>Q4 release, Dell announcement · Q4 release, IBM and ROCm · Q4 GAAP highlights, reconciliations and selected corporate data · Q4 reportable segments and business highlights · Q4 business highlights · Q4 statements of operations · Q4 cash flows and balance sheets · Annual results, GAAP comparison · Annual results, free cash flow reconciliation · Annual results, non-GAAP tax policy · Annual results, selected corporate data, footnote 3 · Q4 operating income reconciliation · Q4 non-GAAP results and outlook</p></li><li id="reference-3" tabindex="-1"><a href="https://ir.amd.com/news-events/press-releases/detail/1224/amd-reports-third-quarter-2024-financial-results">Q3 outlook</a><span class="source-domain">ir.amd.com</span></li></ol></section>
+    </main>
+  </div>
+</body>
+</html>

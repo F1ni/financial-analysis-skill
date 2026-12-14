@@ -1,0 +1,269 @@
+[
+  {
+    "term": "Ad impression",
+    "aliases": [
+      "ad impressions",
+      "impressions",
+      "ad impression"
+    ],
+    "short": "One delivery of an advertisement. One person can receive several impressions.",
+    "detail": "The count alone says little about clicks or purchases.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "scope": "advertising"
+  },
+  {
+    "term": "Average price per ad",
+    "aliases": [
+      "average price per ad",
+      "average ad price"
+    ],
+    "short": "Meta divides advertising revenue by the number of ads delivered.",
+    "detail": "A shift toward different countries or ad formats can change the average even without a change in comparable prices.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "scope": "advertising"
+  },
+  {
+    "term": "Central processing unit (CPU)",
+    "aliases": [
+      "CPUs",
+      "CPU"
+    ],
+    "short": "The general-purpose processor that runs instructions and coordinates tasks in a computer.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Graphics processing unit (GPU)",
+    "aliases": [
+      "GPU",
+      "GPUs"
+    ],
+    "short": "A processor that performs many similar calculations at once, useful for graphics and AI.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Artificial intelligence accelerator",
+    "aliases": [
+      "AI accelerator",
+      "AI accelerators",
+      "Instinct accelerators"
+    ],
+    "short": "Hardware designed to speed up the calculations used in artificial intelligence.",
+    "detail": "The software and memory around the chip also affect how much work it can do.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Training an AI model",
+    "aliases": [
+      "AI training",
+      "training models"
+    ],
+    "short": "Teaching a model patterns by adjusting it repeatedly using examples.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Inference",
+    "aliases": [
+      "inference"
+    ],
+    "short": "Running a trained model on new input, for example to generate an answer.",
+    "detail": "The cost per answer matters when a service handles many requests.",
+    "source": "https://www.amd.com/en/products/software/rocm.html",
+    "scope": "chips"
+  },
+  {
+    "term": "ROCm",
+    "aliases": [
+      "ROCm"
+    ],
+    "short": "AMD’s collection of software tools and libraries for running computing workloads on supported GPUs.",
+    "detail": "A customer may need to adapt and test its software before moving to a new chip.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Field-programmable gate array (FPGA)",
+    "aliases": [
+      "FPGA",
+      "FPGAs"
+    ],
+    "short": "A chip whose internal circuits customers can configure after manufacture for a specific job.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Embedded system",
+    "aliases": [
+      "embedded systems",
+      "embedded computing"
+    ],
+    "short": "A computer built into another product, such as a car or a medical device, to perform specific tasks.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Semi-custom chip",
+    "aliases": [
+      "semi-custom"
+    ],
+    "short": "A chip combining existing designs with features tailored to a particular customer, such as a console maker.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Fabless chip designer",
+    "aliases": [
+      "fabless"
+    ],
+    "short": "A company that designs chips and hires other companies to manufacture the silicon.",
+    "detail": "This reduces the need to build chip factories but makes access to suppliers essential.",
+    "source": "https://www.tsmc.com/english/aboutTSMC/company_profile",
+    "scope": "chips"
+  },
+  {
+    "term": "Foundry",
+    "aliases": [
+      "foundries",
+      "foundry"
+    ],
+    "short": "A factory or company that manufactures chips from customers’ designs.",
+    "detail": "",
+    "source": "https://www.tsmc.com/english/aboutTSMC/company_profile",
+    "scope": "chips"
+  },
+  {
+    "term": "Wafer",
+    "aliases": [
+      "wafer",
+      "wafers"
+    ],
+    "short": "A thin disc of material, usually silicon, on which many chips are manufactured together.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Manufacturing yield",
+    "aliases": [
+      "manufacturing yield",
+      "wafer yield",
+      "production yields"
+    ],
+    "short": "The share of manufactured units that meet the required specifications.",
+    "detail": "Fewer usable chips per wafer can raise the cost per good chip.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Design win",
+    "aliases": [
+      "design win",
+      "design wins"
+    ],
+    "short": "A customer chooses a supplier’s component for a planned product.",
+    "detail": "Actual sales depend on whether the product launches and how many units sell.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Distributor",
+    "aliases": [
+      "distributor",
+      "distributors"
+    ],
+    "short": "A business that buys products from a supplier and resells them to other customers.",
+    "detail": "Shipments to a distributor can rise before end customers buy more.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Price protection",
+    "aliases": [
+      "price protection"
+    ],
+    "short": "An agreement to compensate a reseller if the supplier cuts prices on covered inventory.",
+    "detail": "Expected credits can reduce the sales a supplier records.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Revenue recognition",
+    "aliases": [
+      "revenue recognition"
+    ],
+    "short": "The rules for when a sale enters the accounts and how much revenue the seller records.",
+    "detail": "Delivery, customer acceptance and cash collection can occur at different times.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Average selling price (ASP)",
+    "aliases": [
+      "average selling price",
+      "average selling prices",
+      "ASP"
+    ],
+    "short": "Sales revenue divided by the number of units sold for the same set of products.",
+    "detail": "Selling more high-priced models can lift the average without increasing any individual price.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Product mix",
+    "aliases": [
+      "product mix",
+      "sales mix",
+      "segment mix"
+    ],
+    "short": "The relative amounts of different products or businesses making up total sales.",
+    "detail": "A shift towards more profitable products can lift the overall margin.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Customer concentration",
+    "aliases": [
+      "customer concentration"
+    ],
+    "short": "How much of a company’s business depends on a small number of customers.",
+    "detail": "Losing a major account can have an outsized impact.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Switching costs",
+    "aliases": [
+      "switching costs",
+      "switching cost"
+    ],
+    "short": "Time, money or disruption a customer faces when changing suppliers.",
+    "detail": "Examples include rewriting software and testing replacement components.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Export controls",
+    "aliases": [
+      "export controls",
+      "export restrictions"
+    ],
+    "short": "Government rules that restrict which products can be shipped to particular destinations or customers.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Research and development (R&D)",
+    "aliases": [
+      "R&D",
+      "research and development"
+    ],
+    "short": "Work to create or improve products and technology.",
+    "detail": "Spending today can support future sales, but does not guarantee a successful launch.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  }
+]

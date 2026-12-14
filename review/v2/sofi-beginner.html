@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>SoFi Technologies</title>
+  <style>:root {
+  color-scheme: dark;
+  --paper: #15181b;
+  --surface: #1e2422;
+  --identity: #214238;
+  --accent: #7fc8a3;
+  --gold: #c8a96b;
+  --ink: #e8e3d9;
+  --muted: #a8ada7;
+  --rule: #38413e;
+  --stripe: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --tint: color-mix(in srgb, var(--identity) 58%, var(--surface));
+  --table-head: color-mix(in srgb, var(--identity) 36%, var(--surface));
+  --rule-strong: color-mix(in srgb, var(--accent) 24%, var(--rule));
+  --series-0: var(--accent);
+  --series-1: color-mix(in srgb, var(--accent) 68%, var(--identity));
+  --series-2: var(--muted);
+  --series-3: color-mix(in srgb, var(--muted) 58%, var(--surface));
+  --series-4: color-mix(in srgb, var(--accent) 44%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --page: 76rem;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --bar-columns: minmax(5rem, 13rem) minmax(2rem, 1fr) minmax(4.5rem, max-content);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; padding: .2rem .5rem; background: var(--surface); }
+
+.masthead {
+  padding: clamp(2rem, 4.5vw, 3.25rem) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.85rem;
+  background: var(--identity);
+  border-top: 3px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead h1 {
+  font: normal clamp(2rem, 5vw, 3.45rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 1.05rem;
+  max-width: 27ch;
+}
+.masthead p { max-width: 78ch; margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }
+.masthead p:first-of-type { max-width: 94ch; }
+.masthead strong { font-weight: 620; }
+
+.layout { max-width: var(--page); margin: auto; padding: 2rem var(--gutter) 4.5rem; }
+.with-toc { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 3rem; }
+nav {
+  align-self: start;
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  padding: .6rem .35rem .4rem;
+  border-top: 2px solid var(--rule-strong);
+  font-size: .87rem;
+}
+nav h2 { margin: 0 0 .6rem; font: 650 .91rem/1.5 system-ui, sans-serif; }
+nav ul, .chart ul, .flow { list-style: none; padding: 0; margin: 0; }
+nav .level-2 { margin-top: .38rem; font-weight: 650; }
+nav .level-3 { padding-left: .75rem; }
+nav a { display: block; padding: .2rem .35rem; text-decoration: none; color: var(--muted); line-height: 1.32; }
+nav .level-2 a { color: var(--ink); }
+nav a:hover { text-decoration: underline; }
+
+main { min-width: 0; }
+main h2 {
+  border-top: 1px solid var(--rule);
+  margin: 2.85rem 0 1rem;
+  padding-top: 1rem;
+  font: normal clamp(1.6rem, 3vw, 2.35rem)/1.15 var(--serif);
+  color: var(--accent);
+}
+main > h2:first-child { margin-top: 0; }
+h3 { margin: 1.65rem 0 .45rem; font-size: 1.13rem; line-height: 1.35; }
+h2, h3, h4, h5, h6, [id^="reference-"] { scroll-margin-top: 1.25rem; }
+h2:target, h3:target { color: var(--accent); }
+main p, main > ul, main > ol:not(.flow) { max-width: 80ch; }
+p { margin: .46rem 0 .93rem; }
+strong { font-weight: 650; }
+main ul, main ol { padding-left: 1.4rem; }
+main li { margin-bottom: .58rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+main > .reading-note, .reading-note {
+  padding: .58rem .8rem;
+  border-left: 2px solid var(--rule-strong);
+  background: var(--tint);
+}
+
+.overview { margin: .95rem 0 1.45rem; }
+.overview > p { color: var(--muted); font-size: .84rem; margin: 0 0 .44rem; }
+.overview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 0;
+  background: var(--surface);
+}
+.overview dl > div { border-left: 1px solid var(--rule); padding: .75rem .85rem; }
+.overview dl > div:first-child { border-left: 0; }
+.overview dt { font-size: .83rem; font-weight: 600; color: var(--muted); }
+.overview dd { margin: .1rem 0 0; color: var(--gold); font-size: clamp(1.35rem, 2.7vw, 2rem); font-weight: 670; line-height: 1.12; letter-spacing: -.027em; }
+
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .92rem; background: var(--surface); }
+table, .overview dd, .chart { font-variant-numeric: tabular-nums; }
+caption { padding: 0 0 .42rem; text-align: left; color: var(--muted); font-size: .8rem; font-weight: 650; }
+th, td { padding: .6rem .72rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+thead th { background: var(--table-head); border-top: 1px solid var(--rule-strong); font-weight: 670; line-height: 1.3; }
+tbody th { font-weight: 600; min-width: 8rem; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.right { text-align: right; }
+.center { text-align: center; }
+td.right, td.center { white-space: nowrap; }
+td.latest, th.latest { background: var(--tint); font-weight: 700; }
+thead .latest { border-top: 2px solid var(--accent); }
+thead small { display: block; margin-top: .15rem; font-size: .69rem; color: var(--accent); }
+.table-group th {
+  background: var(--stripe);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .78rem;
+  padding-block: .31rem;
+}
+.forecast thead th { border-top-style: dashed; }
+.forecast td.right { white-space: normal; }
+
+.lesson {
+  margin: 1rem 0;
+  padding: .8rem clamp(.8rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.lesson summary { cursor: pointer; color: var(--gold); font-size: 1.08rem; font-weight: 680; }
+.lesson summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body { padding-top: .65rem; }
+.lesson-body > :last-child { margin-bottom: 0; }
+.lesson .reading-note { background: var(--surface); }
+.lesson .reading-note strong:first-child, .lesson .bar-value { color: var(--gold); }
+.lesson .table-wrap { max-width: 49rem; }
+.chart {
+  margin: 1rem 0 1.25rem;
+  padding: .86rem 1rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.chart figcaption { display: grid; margin-bottom: .65rem; line-height: 1.4; }
+.chart figcaption span, .chart-note { color: var(--muted); font-size: .81rem; }
+.chart-note { margin: .66rem 0 0; }
+.bar-chart li, .chart-scale { display: grid; grid-template-columns: var(--bar-columns); align-items: center; gap: .65rem; }
+.bar-chart li { margin: .33rem 0; font-size: .85rem; }
+.chart-scale { color: var(--muted); font-size: .72rem; }
+.chart-scale > span { grid-area: 1 / 2; justify-self: start; }
+.chart-scale > :last-child { justify-self: end; }
+.bar-track { position: relative; height: .67rem; background: var(--table-head); }
+.bar-track::before { content: ""; position: absolute; left: var(--zero); height: 100%; border-left: 1px solid var(--rule-strong); }
+.bar { position: absolute; height: 100%; background: var(--series-0); }
+.bar.change { background: var(--series-1); }
+.bar.zero { min-width: 2px; }
+.bar-value { text-align: right; font-weight: 650; }
+.stacked-track { display: flex; height: 1.05rem; overflow: hidden; }
+.swatch { background: var(--swatch); }
+.chart .chart-legend { display: grid; gap: 0 .9rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin-top: .55rem; }
+.chart-legend li { display: flex; align-items: baseline; gap: .38rem; font-size: .84rem; margin: 0; padding: .28rem 0; }
+.chart-legend li strong { margin-left: auto; white-space: nowrap; }
+.chart-legend .swatch { display: inline-block; width: .58rem; height: .58rem; flex-shrink: 0; }
+.donut { display: flex; align-items: center; gap: .8rem 1.25rem; flex-wrap: wrap; }
+.donut-track {
+  flex: 0 0 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 47%, transparent 48%), conic-gradient(var(--segments));
+}
+.donut .chart-legend { flex: 1 1 15rem; }
+.line-chart { display: grid; grid-template-columns: max-content 1fr; height: 7.5rem; padding: .55rem .65rem .4rem 0; gap: .75rem; }
+.line-chart > div:last-child { position: relative; border-block: 1px solid var(--rule); }
+.line-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.line-segment { position: absolute; inset-block: 0; background: var(--series-1); clip-path: polygon(0 var(--from), 100% var(--to), 100% calc(var(--to) + 2px), 0 calc(var(--from) + 2px)); }
+.line-dot { position: absolute; transform: translate(-50%, -50%); width: .45rem; height: .45rem; z-index: 1; background: var(--series-0); border-radius: 50%; }
+
+.flow {
+  display: flex;
+  gap: .55rem 1.55rem;
+  margin: .8rem 0 1rem;
+}
+.flow li { position: relative; min-width: 0; margin: 0; padding: .39rem .6rem; border-top: 1px solid var(--rule-strong); background: var(--tint); font-size: .83rem; font-weight: 600; overflow-wrap: anywhere; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -1.2rem; color: var(--muted); }
+.citation { font-size: .73em; line-height: 0; white-space: nowrap; }
+.citation a { display: inline-block; min-width: 1.1em; padding: 0 .15em; color: var(--accent); text-align: center; text-decoration: none; font-weight: 720; line-height: 1.35; }
+.citation a:hover { text-decoration: underline; }
+.table-sources { margin-top: -.48rem; color: var(--muted); font-size: .82rem; }
+.references ol { margin: 0; padding-left: 1.7rem; }
+.references li { padding: .26rem .4rem; margin: .1rem 0; font-size: .88rem; }
+.references li:target { background: var(--tint); outline: 1px solid var(--rule-strong); }
+.references li p { color: var(--muted); margin: .1rem 0 0; font-size: .79rem; }
+.source-domain { color: var(--muted); margin-left: .6rem; font-size: .77rem; overflow-wrap: anywhere; }
+
+@media (max-width: 54rem) {
+  .with-toc { display: block; }
+  nav { position: static; max-height: none; margin-bottom: 1.6rem; }
+  nav ul { columns: 2 10rem; }
+  nav li { break-inside: avoid; }
+  .flow { display: grid; }
+  .flow li + li::before { content: "\2193"; left: .48rem; top: -.86rem; }
+  .flow li { padding-left: 1.65rem; }
+}
+@media screen and (max-width: 45rem) {
+  .reported tr > th:first-child:not([scope="rowgroup"]) {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .reported tbody th[scope="row"] { background: var(--surface); }
+  .reported .table-group span, .reported caption span { position: sticky; left: .65rem; }
+}
+@media (max-width: 33rem) {
+  :root { --bar-columns: minmax(4.5rem, 8rem) minmax(1.25rem, 1fr) minmax(3.5rem, auto); }
+  .overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview dl > div:nth-child(odd) { border-left: 0; }
+  .overview dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .chart { padding-inline: .72rem; }
+  .bar-chart li, .chart-scale { gap: .35rem; }
+}
+
+@page { margin: 16mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fbfcfa;
+    --identity: #fff;
+    --ink: #252825;
+    --muted: #4d554e;
+    --accent: #3c5746;
+    --gold: #735b2f;
+    --rule: #d4d9d5;
+    font-size: 10pt;
+  }
+  .masthead { padding: 0 0 .75rem; border-top: 0; }
+  .masthead h1 { font-size: 24pt; max-width: none; }
+  nav, .skip { display: none; }
+  .layout, .with-toc { display: block; padding: .85rem 0 0; }
+  main p, main ul, main ol { max-width: none; }
+  main h2 { margin-top: 1.8rem; }
+  h2, h3, h4, summary, caption, .table-group { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: .35rem; }
+  td.right, td.center { white-space: normal; }
+  thead { display: table-header-group; }
+  tr, .chart, .overview, .flow, .references li { break-inside: avoid; }
+  .chart, .overview, .latest { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { content-visibility: visible !important; }
+}
+
+.word,.word-link{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;text-decoration:underline dotted var(--accent);text-underline-offset:.22em;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.word,.meaning{display:none}
+.lookup{color:var(--muted);font-size:.9rem}
+.word:hover,.word-link:hover{color:var(--accent)}
+.word:focus-visible,.meaning button:focus-visible,.entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.entry{border-top:1px solid var(--rule);padding:.65rem 0;scroll-margin-top:1rem;break-inside:avoid}
+.entry dt{font-weight:650;color:var(--accent)}
+.entry dd{margin:.25rem 0 0;max-width:78ch}
+.entry:target{background:var(--tint)}
+.letters{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.letters a{min-width:2rem;text-align:center;padding:.28rem;text-decoration:none;border-bottom:1px solid var(--rule)}
+.letters a:hover{background:var(--surface)}
+@supports selector(:popover-open){
+ .word-link{display:none}
+ .word{display:inline-block}
+ .meaning:popover-open{display:block;position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom));margin:auto;width:min(32rem,calc(100% - 2rem));max-height:45vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-left:3px solid var(--gold);padding:1rem 1.15rem;box-shadow:0 6px 32px #0006;font:1rem/1.5 system-ui;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .meaning strong{display:block;color:var(--gold);margin-bottom:.3rem}
+ .meaning button{float:right;border:1px solid var(--rule);padding:.35rem .6rem;background:transparent;color:var(--accent);font:600 .9rem system-ui;min-height:44px;margin-left:.75rem;cursor:pointer}
+}
+@media print{
+ .meaning,.meaning:popover-open,.lookup,.word{display:none!important}
+ .word-link{display:inline!important;text-decoration:none}
+ .letters{display:none}
+ .lesson{break-inside:avoid}
+ .entry{padding:.33rem 0}
+ .entry dt,.entry dd{display:inline}
+ .entry dt::after{content:". "}
+}
+
+body:has(#business-overview:target) nav a[href="#business-overview"],
+body:has(#financial-performance:target) nav a[href="#financial-performance"],
+body:has(#worked-examples:target) nav a[href="#worked-examples"],
+body:has(#how-much-of-the-profit-increase-could-persist:target) nav a[href="#how-much-of-the-profit-increase-could-persist"],
+body:has(#did-borrowers-improve:target) nav a[href="#did-borrowers-improve"],
+body:has(#guidance-and-expectations:target) nav a[href="#guidance-and-expectations"],
+body:has(#scenarios:target) nav a[href="#scenarios"],
+body:has(#bull-case:target) nav a[href="#bull-case"],
+body:has(#bear-case:target) nav a[href="#bear-case"],
+body:has(#signals-to-monitor:target) nav a[href="#signals-to-monitor"],
+body:has(#financial-glossary:target) nav a[href="#financial-glossary"],
+body:has(#reference-index:target) nav a[href="#reference-index"] { background: var(--tint); color: var(--accent); }</style>
+</head>
+<body>
+  <a class="skip" href="#report-content">Skip to report</a>
+  <header class="masthead">
+    <h1>SoFi Technologies</h1>
+    <p><strong>Beginner</strong> · Historical earnings update · Research date 13 December 2026 · Quarter and year ended 31 December 2024 · Outlook as issued 27 January 2025</p>
+  <p class="lookup">Select a dotted term for a quick definition or browse the <a href="#financial-glossary">financial glossary</a>.</p></header>
+  <div class="layout with-toc">
+    <nav aria-label="Contents"><h2>Contents</h2><ul><li class="level-2"><a href="#business-overview">Business overview</a></li><li class="level-2"><a href="#financial-performance">Financial performance</a></li><li class="level-2"><a href="#worked-examples">Worked examples</a></li><li class="level-3"><a href="#how-much-of-the-profit-increase-could-persist">How much of the profit increase could persist?</a></li><li class="level-3"><a href="#did-borrowers-improve">Did borrowers improve?</a></li><li class="level-2"><a href="#guidance-and-expectations">Guidance and expectations</a></li><li class="level-2"><a href="#scenarios">Scenarios</a></li><li class="level-3"><a href="#bull-case">Bull case</a></li><li class="level-3"><a href="#bear-case">Bear case</a></li><li class="level-2"><a href="#signals-to-monitor">Signals to monitor</a></li><li class="level-2"><a href="#financial-glossary">Financial glossary</a></li><li class="level-2"><a href="#reference-index">Source index</a></li></ul></nav>
+    <main id="report-content">
+      <h2 id="business-overview">Business overview</h2>
+<p>SoFi earns interest on consumer loans, collects fees for <a class="word-link" href="#def-loan-originations">originating loans</a><button class="word" type="button" popovertarget="quick-def-loan-originations" aria-label="originating loans â€” definition">originating loans</button><span class="meaning" id="quick-def-loan-originations" popover="auto" role="dialog" aria-labelledby="quick-def-loan-originations-title" aria-describedby="quick-def-loan-originations-text"><button type="button" popovertarget="quick-def-loan-originations" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-loan-originations-title">Loan originations</strong><span id="quick-def-loan-originations-text">New loans a lender arranges and makes during a period.</span></span> for partners and supplies banking technology to other businesses. Lending accounted for 56% of FY2024 net revenue, down from 65% in 2023. Even the growing fee business depends partly on demand for consumer credit. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2024 10-K, Item 7, origination volume" title="Source 1. FY2024 10-K, Item 7, origination volume">1</a></sup></p>
+<p class="reading-note"><strong>Takeaway.</strong> Cheaper funding and a larger <a class="word-link" href="#def-loan-book">loan book</a><button class="word" type="button" popovertarget="quick-def-loan-book" aria-label="loan book â€” definition">loan book</button><span class="meaning" id="quick-def-loan-book" popover="auto" role="dialog" aria-labelledby="quick-def-loan-book-title" aria-describedby="quick-def-loan-book-text"><button type="button" popovertarget="quick-def-loan-book" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-loan-book-title">Loan book</strong><span id="quick-def-loan-book-text">The collection of loans a lender holds at a given time.</span></span> helped earnings. Two tax benefits accounted for 95.4% of the year-over-year increase in quarterly <a class="word-link" href="#def-generally-accepted-accounting-principles-gaap">GAAP</a><button class="word" type="button" popovertarget="quick-def-generally-accepted-accounting-principles-gaap" aria-label="GAAP â€” definition">GAAP</button><span class="meaning" id="quick-def-generally-accepted-accounting-principles-gaap" popover="auto" role="dialog" aria-labelledby="quick-def-generally-accepted-accounting-principles-gaap-title" aria-describedby="quick-def-generally-accepted-accounting-principles-gaap-text"><button type="button" popovertarget="quick-def-generally-accepted-accounting-principles-gaap" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-generally-accepted-accounting-principles-gaap-title">Generally accepted accounting principles (GAAP)</strong><span id="quick-def-generally-accepted-accounting-principles-gaap-text">The accounting rules used to prepare financial statements. US GAAP is the US framework.</span></span> <a class="word-link" href="#def-net-income">net income</a><button class="word" type="button" popovertarget="quick-def-net-income" aria-label="net income â€” definition">net income</button><span class="meaning" id="quick-def-net-income" popover="auto" role="dialog" aria-labelledby="quick-def-net-income-title" aria-describedby="quick-def-net-income-text"><button type="button" popovertarget="quick-def-net-income" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-net-income-title">Net income</strong><span id="quick-def-net-income-text">Profit or loss after expenses, interest and income taxes.</span></span>. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 release, financial highlights and Table 2" title="Source 2. Q4 release, financial highlights and Table 2">2</a></sup></p>
+<details class="lesson" open><summary>Who keeps the loan?</summary><div class="lesson-body"><p>Retained loans earn interest and expose SoFi to losses. Partner loans can earn fees while using less capital. Find “on behalf of third parties” before assuming originations grew the <a class="word-link" href="#def-balance-sheet">balance sheet</a><button class="word" type="button" popovertarget="quick-def-balance-sheet" aria-label="balance sheet â€” definition">balance sheet</button><span class="meaning" id="quick-def-balance-sheet" popover="auto" role="dialog" aria-labelledby="quick-def-balance-sheet-title" aria-describedby="quick-def-balance-sheet-text"><button type="button" popovertarget="quick-def-balance-sheet" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-balance-sheet-title">Balance sheet</strong><span id="quick-def-balance-sheet-text">A snapshot of what a company owns and owes on a particular date.</span></span>.</p></div></details>
+<h2 id="financial-performance">Financial performance</h2>
+<div class="overview"><p>Q4 2024 · USD millions except percentages</p><dl aria-label="Financial overview"><div><dt>Net revenue</dt><dd>734.125</dd></div><div><dt>Net interest margin</dt><dd>5.91%</dd></div><div><dt>Pretax income</dt><dd>59.924</dd></div><div><dt>Net income</dt><dd>332.473</dd></div></dl></div><div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions except percentages</th><th scope="col" class="right">Q4 2023</th><th scope="col" class="right latest">Q4 2024<small>Latest</small></th></tr></thead><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>Consolidated results</span></th></tr><tr><th scope="row">Net revenue</th><td class="right">615.404</td><td class="right latest">734.125</td></tr><tr><th scope="row">Net interest income</th><td class="right">389.641</td><td class="right latest">470.169</td></tr><tr><th scope="row">Net interest margin</th><td class="right">6.02%</td><td class="right latest">5.91%</td></tr><tr><th scope="row"><a class="word-link" href="#def-provision-for-credit-losses">Provision for credit losses</a><button class="word" type="button" popovertarget="quick-def-provision-for-credit-losses" aria-label="Provision for credit losses â€” definition">Provision for credit losses</button><span class="meaning" id="quick-def-provision-for-credit-losses" popover="auto" role="dialog" aria-labelledby="quick-def-provision-for-credit-losses-title" aria-describedby="quick-def-provision-for-credit-losses-text"><button type="button" popovertarget="quick-def-provision-for-credit-losses" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-provision-for-credit-losses-title">Provision for credit losses</strong><span id="quick-def-provision-for-credit-losses-text">An expense that updates the amount set aside in the accounts for expected losses on credit.</span></span></th><td class="right">12.092</td><td class="right latest">6.877</td></tr><tr><th scope="row">Noninterest expense</th><td class="right">552.154</td><td class="right latest">667.324</td></tr><tr><th scope="row">Pretax income</th><td class="right">51.158</td><td class="right latest">59.924</td></tr><tr><th scope="row">Net income</th><td class="right">47.913</td><td class="right latest">332.473</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>Company non-GAAP measures</span></th></tr><tr><th scope="row">Adjusted net revenue</th><td class="right">594.245</td><td class="right latest">739.112</td></tr><tr><th scope="row">Adjusted net income</th><td class="right">47.913</td><td class="right latest">61.030</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Net interest income</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>Q4 2023</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:82.87254%"></span></span><span class="bar-value">389.641</span></li><li><span>Q4 2024</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">470.169</span></li></ul></div><p class="chart-note">Average earning assets grew 23% even as net interest margin fell 0.11 percentage points year over year.</p></figure>
+<p>Net revenue rose 19.3% year over year and 5.3% from $697.121m in Q3.</p>
+<p><a class="word-link" href="#def-net-interest-income-nii">Net interest income</a><button class="word" type="button" popovertarget="quick-def-net-interest-income-nii" aria-label="Net interest income â€” definition">Net interest income</button><span class="meaning" id="quick-def-net-interest-income-nii" popover="auto" role="dialog" aria-labelledby="quick-def-net-interest-income-nii-title" aria-describedby="quick-def-net-interest-income-nii-text"><button type="button" popovertarget="quick-def-net-interest-income-nii" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-net-interest-income-nii-title">Net interest income (NII)</strong><span id="quick-def-net-interest-income-nii-text">Interest earned on loans and investments less interest paid on deposits and other borrowing.</span></span> grew 20.7% year over year as average <a class="word-link" href="#def-earning-assets">earning assets</a><button class="word" type="button" popovertarget="quick-def-earning-assets" aria-label="earning assets â€” definition">earning assets</button><span class="meaning" id="quick-def-earning-assets" popover="auto" role="dialog" aria-labelledby="quick-def-earning-assets-title" aria-describedby="quick-def-earning-assets-text"><button type="button" popovertarget="quick-def-earning-assets" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-earning-assets-title">Earning assets</strong><span id="quick-def-earning-assets-text">Loans and investments that earn income for a lender.</span></span> rose 23%, despite a 0.11 percentage point decline in <a class="word-link" href="#def-net-interest-margin-nim">net interest margin</a><button class="word" type="button" popovertarget="quick-def-net-interest-margin-nim" aria-label="net interest margin â€” definition">net interest margin</button><span class="meaning" id="quick-def-net-interest-margin-nim" popover="auto" role="dialog" aria-labelledby="quick-def-net-interest-margin-nim-title" aria-describedby="quick-def-net-interest-margin-nim-text"><button type="button" popovertarget="quick-def-net-interest-margin-nim" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-net-interest-margin-nim-title">Net interest margin (NIM)</strong><span id="quick-def-net-interest-margin-nim-text">Interest earned less interest paid, divided by average interest-earning assets and usually shown as an annual percentage.</span></span>.</p>
+<p>Year over year, <a class="word-link" href="#def-funding-costs">funding costs</a><button class="word" type="button" popovertarget="quick-def-funding-costs" aria-label="funding costs â€” definition">funding costs</button><span class="meaning" id="quick-def-funding-costs" popover="auto" role="dialog" aria-labelledby="quick-def-funding-costs-title" aria-describedby="quick-def-funding-costs-text"><button type="button" popovertarget="quick-def-funding-costs" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-funding-costs-title">Funding costs</strong><span id="quick-def-funding-costs-text">What a lender pays for money it uses to make loans, including interest on customer deposits.</span></span> fell 68 <a class="word-link" href="#def-basis-point-bp">basis points</a><button class="word" type="button" popovertarget="quick-def-basis-point-bp" aria-label="basis points â€” definition">basis points</button><span class="meaning" id="quick-def-basis-point-bp" popover="auto" role="dialog" aria-labelledby="quick-def-basis-point-bp-title" aria-describedby="quick-def-basis-point-bp-text"><button type="button" popovertarget="quick-def-basis-point-bp" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-basis-point-bp-title">Basis point (bp)</strong><span id="quick-def-basis-point-bp-text">One hundredth of a percentage point. A change of 100 basis points equals one percentage point.</span></span> and <a class="word-link" href="#def-asset-yield">asset yields</a><button class="word" type="button" popovertarget="quick-def-asset-yield" aria-label="asset yields â€” definition">asset yields</button><span class="meaning" id="quick-def-asset-yield" popover="auto" role="dialog" aria-labelledby="quick-def-asset-yield-title" aria-describedby="quick-def-asset-yield-text"><button type="button" popovertarget="quick-def-asset-yield" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-asset-yield-title">Asset yield</strong><span id="quick-def-asset-yield-text">Interest earned relative to the average amount invested in loans and other earning assets.</span></span> fell 62 basis points.</p>
+<p>Margin recovered 0.34 <a class="word-link" href="#def-percentage-point-pp">percentage points</a><button class="word" type="button" popovertarget="quick-def-percentage-point-pp" aria-label="percentage points â€” definition">percentage points</button><span class="meaning" id="quick-def-percentage-point-pp" popover="auto" role="dialog" aria-labelledby="quick-def-percentage-point-pp-title" aria-describedby="quick-def-percentage-point-pp-text"><button type="button" popovertarget="quick-def-percentage-point-pp" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-percentage-point-pp-title">Percentage point (pp)</strong><span id="quick-def-percentage-point-pp-text">The arithmetic difference between percentages, expressed in points.</span></span> from Q3&#x27;s 5.57%. Average deposit rates remained 193 basis points below <a class="word-link" href="#def-warehouse-funding">warehouse funding</a><button class="word" type="button" popovertarget="quick-def-warehouse-funding" aria-label="warehouse funding â€” definition">warehouse funding</button><span class="meaning" id="quick-def-warehouse-funding" popover="auto" role="dialog" aria-labelledby="quick-def-warehouse-funding-title" aria-describedby="quick-def-warehouse-funding-text"><button type="button" popovertarget="quick-def-warehouse-funding" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-warehouse-funding-title">Warehouse funding</strong><span id="quick-def-warehouse-funding-text">Short-term borrowing a lender uses to finance loans, often until they can be sold.</span></span> rates in Q4. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 highlights and financial tables" title="Source 2. Q4 highlights and financial tables">2</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. Q3 release, 29 October 2024" title="Source 3. Q3 release, 29 October 2024">3</a></sup></p>
+<p>Financial Services revenue grew 84% to $256.5m, helped by deposits and $63.2m in loan platform fees from referrals and partner originations. Technology Platform grew just 6% to $102.8m. Lending revenue rose 18% to $417.8m, but its <a class="word-link" href="#def-contribution-margin">contribution margin</a><button class="word" type="button" popovertarget="quick-def-contribution-margin" aria-label="contribution margin â€” definition">contribution margin</button><span class="meaning" id="quick-def-contribution-margin" popover="auto" role="dialog" aria-labelledby="quick-def-contribution-margin-title" aria-describedby="quick-def-contribution-margin-text"><button type="button" popovertarget="quick-def-contribution-margin" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-contribution-margin-title">Contribution margin</strong><span id="quick-def-contribution-margin-text">SoFi divides the profit it assigns to a business segment by that segment’s net revenue, expressed as a percentage.</span></span> fell from 64% to 59% using segment net revenue. The separate adjusted margin fell from 65% to 58% using <a class="word-link" href="#def-non-gaap-measures">adjusted net revenue</a><button class="word" type="button" popovertarget="quick-def-non-gaap-measures" aria-label="adjusted net revenue â€” definition">adjusted net revenue</button><span class="meaning" id="quick-def-non-gaap-measures" popover="auto" role="dialog" aria-labelledby="quick-def-non-gaap-measures-title" aria-describedby="quick-def-non-gaap-measures-text"><button type="button" popovertarget="quick-def-non-gaap-measures" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-non-gaap-measures-title">Non-GAAP measures</strong><span id="quick-def-non-gaap-measures-text">Figures a company calculates by changing what a standard accounting measure includes.</span></span>. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 segment results" title="Source 2. Q4 segment results">2</a></sup></p>
+<p>Across the group, <a class="word-link" href="#def-noninterest-expense">noninterest expense</a><button class="word" type="button" popovertarget="quick-def-noninterest-expense" aria-label="noninterest expense â€” definition">noninterest expense</button><span class="meaning" id="quick-def-noninterest-expense" popover="auto" role="dialog" aria-labelledby="quick-def-noninterest-expense-title" aria-describedby="quick-def-noninterest-expense-text"><button type="button" popovertarget="quick-def-noninterest-expense" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-noninterest-expense-title">Noninterest expense</strong><span id="quick-def-noninterest-expense-text">Costs of running a lender other than interest, such as pay, marketing and technology expenses.</span></span> absorbed $115.170m of the $118.721m revenue increase, including $54.556m more in sales and marketing. A $5.215m drop in provisions helped <a class="word-link" href="#def-pretax-income">pretax income</a><button class="word" type="button" popovertarget="quick-def-pretax-income" aria-label="pretax income â€” definition">pretax income</button><span class="meaning" id="quick-def-pretax-income" popover="auto" role="dialog" aria-labelledby="quick-def-pretax-income-title" aria-describedby="quick-def-pretax-income-text"><button type="button" popovertarget="quick-def-pretax-income" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-pretax-income-title">Pretax income</strong><span id="quick-def-pretax-income-text">Profit or loss before deducting income tax or adding a tax benefit.</span></span> rise $8.766m. Personal loans are carried at <a class="word-link" href="#def-fair-value">fair value</a><button class="word" type="button" popovertarget="quick-def-fair-value" aria-label="fair value â€” definition">fair value</button><span class="meaning" id="quick-def-fair-value" popover="auto" role="dialog" aria-labelledby="quick-def-fair-value-title" aria-describedby="quick-def-fair-value-text"><button type="button" popovertarget="quick-def-fair-value" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-fair-value-title">Fair value</strong><span id="quick-def-fair-value-text">An estimate of the price an asset would fetch in an orderly sale between market participants at the measurement date.</span></span>, so the provision alone misses credit deterioration reflected in loan marks. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Table 1 and Lending fair value discussion" title="Source 2. Q4 Table 1 and Lending fair value discussion">2</a></sup></p>
+<p>For <strong>FY2024</strong>, loan originations and sales largely explain why $498.7m of profit coincided with $1.1bn of <a class="word-link" href="#def-cash-flow-from-operations-cfo">operating cash outflow</a><button class="word" type="button" popovertarget="quick-def-cash-flow-from-operations-cfo" aria-label="operating cash outflow â€” definition">operating cash outflow</button><span class="meaning" id="quick-def-cash-flow-from-operations-cfo" popover="auto" role="dialog" aria-labelledby="quick-def-cash-flow-from-operations-cfo-title" aria-describedby="quick-def-cash-flow-from-operations-cfo-text"><button type="button" popovertarget="quick-def-cash-flow-from-operations-cfo" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-cash-flow-from-operations-cfo-title">Cash flow from operations (CFO)</strong><span id="quick-def-cash-flow-from-operations-cfo-text">Cash received through operations less cash paid out for them over a period.</span></span>. Bank deposits supplied $7.0bn in <a class="word-link" href="#def-financing-cash-flows">financing cash flows</a><button class="word" type="button" popovertarget="quick-def-financing-cash-flows" aria-label="financing cash flows â€” definition">financing cash flows</button><span class="meaning" id="quick-def-financing-cash-flows" popover="auto" role="dialog" aria-labelledby="quick-def-financing-cash-flows-title" aria-describedby="quick-def-financing-cash-flows-text"><button type="button" popovertarget="quick-def-financing-cash-flows" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-financing-cash-flows-title">Financing cash flows</strong><span id="quick-def-financing-cash-flows-text">Cash raised from or returned to providers of funding, such as lenders and shareholders.</span></span>. Year-end deposits reached $26.0bn and the group&#x27;s <a class="word-link" href="#def-total-capital-ratio">total capital ratio</a><button class="word" type="button" popovertarget="quick-def-total-capital-ratio" aria-label="total capital ratio â€” definition">total capital ratio</button><span class="meaning" id="quick-def-total-capital-ratio" popover="auto" role="dialog" aria-labelledby="quick-def-total-capital-ratio-title" aria-describedby="quick-def-total-capital-ratio-text"><button type="button" popovertarget="quick-def-total-capital-ratio" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-total-capital-ratio-title">Total capital ratio</strong><span id="quick-def-total-capital-ratio-text">Capital that qualifies under banking rules divided by assets and other exposures weighted for risk.</span></span> was 16.2%. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7 cash flows and Note 21" title="Source 1. 10-K, Item 7 cash flows and Note 21">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Financial Services" title="Source 2. Q4 Financial Services">2</a></sup></p>
+<details class="lesson" open><summary>Trace deposits through three statements</summary><div class="lesson-body"><p>In the <a class="word-link" href="#def-form-10-k">10-K</a><button class="word" type="button" popovertarget="quick-def-form-10-k" aria-label="10-K â€” definition">10-K</button><span class="meaning" id="quick-def-form-10-k" popover="auto" role="dialog" aria-labelledby="quick-def-form-10-k-title" aria-describedby="quick-def-form-10-k-text"><button type="button" popovertarget="quick-def-form-10-k" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-form-10-k-title">Form 10-K</strong><span id="quick-def-form-10-k-text">Annual US filing covering the business, risks and audited financial statements.</span></span>, start with deposits under <a class="word-link" href="#def-liabilities">liabilities</a><button class="word" type="button" popovertarget="quick-def-liabilities" aria-label="liabilities â€” definition">liabilities</button><span class="meaning" id="quick-def-liabilities" popover="auto" role="dialog" aria-labelledby="quick-def-liabilities-title" aria-describedby="quick-def-liabilities-text"><button type="button" popovertarget="quick-def-liabilities" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-liabilities-title">Liabilities</strong><span id="quick-def-liabilities-text">Obligations the business must settle, such as loans and amounts owed to suppliers.</span></span>. SoFi owes customers that balance. Find the year&#x27;s net deposit inflow under financing activities, then look for interest expense in the <a class="word-link" href="#def-income-statement">income statement</a><button class="word" type="button" popovertarget="quick-def-income-statement" aria-label="income statement â€” definition">income statement</button><span class="meaning" id="quick-def-income-statement" popover="auto" role="dialog" aria-labelledby="quick-def-income-statement-title" aria-describedby="quick-def-income-statement-text"><button type="button" popovertarget="quick-def-income-statement" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-income-statement-title">Income statement</strong><span id="quick-def-income-statement-text">A record of revenue, expenses and profit or loss over a period.</span></span>. The balance, the flow and the cost answer different questions. For a lender, compare funding costs with what loans earn and how much borrowers repay before judging a negative operating cash figure.</p></div></details>
+<h2 id="worked-examples">Worked examples</h2>
+<h3 id="how-much-of-the-profit-increase-could-persist">How much of the profit increase could persist?</h3>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">USD millions</th><th scope="col" class="right">Q4 2024</th></tr></thead><tbody><tr><th scope="row">GAAP net income</th><td class="right">332.473</td></tr><tr><th scope="row">Tax allowance release</th><td class="right">-258.401</td></tr><tr><th scope="row">Restructuring tax benefit</th><td class="right">-13.042</td></tr><tr><th scope="row">Adjusted net income</th><td class="right">61.030</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Quarterly profit after removing two tax benefits</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>GAAP net income</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">332.473</span></li><li><span>Tax allowance release</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:22.27910%;width:77.72090%"></span></span><span class="bar-value">-258.401</span></li><li><span>Restructuring tax benefit</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:18.35638%;width:3.92272%"></span></span><span class="bar-value">-13.042</span></li><li><span>Adjusted net income</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:18.35638%"></span></span><span class="bar-value">61.030</span></li></ul></div><p class="chart-note">The closing figure is SoFi’s non-GAAP measure. Both deductions are already reflected in it.</p></figure>
+<p>The two exclusions totalled $271.443m against $284.560m of GAAP profit growth. Adjusted profit grew 27.4% year over year. The <a class="word-link" href="#def-tax-valuation-allowance-release">allowance release</a><button class="word" type="button" popovertarget="quick-def-tax-valuation-allowance-release" aria-label="allowance release â€” definition">allowance release</button><span class="meaning" id="quick-def-tax-valuation-allowance-release" popover="auto" role="dialog" aria-labelledby="quick-def-tax-valuation-allowance-release-title" aria-describedby="quick-def-tax-valuation-allowance-release-text"><button type="button" popovertarget="quick-def-tax-valuation-allowance-release" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-tax-valuation-allowance-release-title">Tax valuation allowance release</strong><span id="quick-def-tax-valuation-allowance-release-text">The company now expects to use more future tax savings, so it reduces an earlier accounting deduction against them.</span></span> reflected higher confidence in using <a class="word-link" href="#def-deferred-tax-asset-dta">deferred tax assets</a><button class="word" type="button" popovertarget="quick-def-deferred-tax-asset-dta" aria-label="deferred tax assets â€” definition">deferred tax assets</button><span class="meaning" id="quick-def-deferred-tax-asset-dta" popover="auto" role="dialog" aria-labelledby="quick-def-deferred-tax-asset-dta-title" aria-describedby="quick-def-deferred-tax-asset-dta-text"><button type="button" popovertarget="quick-def-deferred-tax-asset-dta" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-deferred-tax-asset-dta-title">Deferred tax asset (DTA)</strong><span id="quick-def-deferred-tax-asset-dta-text">A potential reduction in future taxes from past losses, tax credits or differences in when costs or income count for tax.</span></span>. Repeating that uplift would require another comparable reassessment. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Table 2, adjusted net income reconciliation and tax footnote" title="Source 2. Q4 Table 2, adjusted net income reconciliation and tax footnote">2</a></sup></p>
+<details class="lesson" open><summary>Rebuild the bridge</summary><div class="lesson-body"><p>Use the three-month columns in Table 2. Divide the published thousands by 1,000 to read millions. Starting with $332.473m, subtract $258.401m and $13.042m to get $61.030m. Divide the excluded $271.443m by the <strong>increase</strong> of $284.560m to reproduce 95.4%. Using this quarter&#x27;s profit as the denominator would answer a different question. Check which costs management leaves in before comparing adjusted figures across lenders.</p></div></details>
+<h3 id="did-borrowers-improve">Did borrowers improve?</h3>
+<p>The on-book 90-day personal loan delinquency rate eased from 57 to 55 basis points sequentially. <a class="word-link" href="#def-annualised-rate">Annualised</a><button class="word" type="button" popovertarget="quick-def-annualised-rate" aria-label="Annualised â€” definition">Annualised</button><span class="meaning" id="quick-def-annualised-rate" popover="auto" role="dialog" aria-labelledby="quick-def-annualised-rate-title" aria-describedby="quick-def-annualised-rate-text"><button type="button" popovertarget="quick-def-annualised-rate" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-annualised-rate-title">Annualised rate</strong><span id="quick-def-annualised-rate-text">A shorter period’s rate expressed on a yearly basis.</span></span> personal loan <a class="word-link" href="#def-charge-offs-and-net-charge-offs">charge-offs</a><button class="word" type="button" popovertarget="quick-def-charge-offs-and-net-charge-offs" aria-label="charge-offs â€” definition">charge-offs</button><span class="meaning" id="quick-def-charge-offs-and-net-charge-offs" popover="auto" role="dialog" aria-labelledby="quick-def-charge-offs-and-net-charge-offs-title" aria-describedby="quick-def-charge-offs-and-net-charge-offs-text"><button type="button" popovertarget="quick-def-charge-offs-and-net-charge-offs" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-charge-offs-and-net-charge-offs-title">Charge-offs and net charge-offs</strong><span id="quick-def-charge-offs-and-net-charge-offs-text">A charge-off records a loan amount the lender considers uncollectible. Net charge-offs subtract money recovered on earlier write-offs.</span></span> fell 0.15 percentage points, from 3.52% to 3.37%. Without late-stage delinquency sales, management estimated annualised net charge-offs including recoveries at roughly 4.9% versus 5.0% in Q3. Both series improved slightly. Sales and new originations limit what the reported rate establishes about <a class="word-link" href="#def-loan-underwriting">underwriting</a><button class="word" type="button" popovertarget="quick-def-loan-underwriting" aria-label="underwriting â€” definition">underwriting</button><span class="meaning" id="quick-def-loan-underwriting" popover="auto" role="dialog" aria-labelledby="quick-def-loan-underwriting-title" aria-describedby="quick-def-loan-underwriting-text"><button type="button" popovertarget="quick-def-loan-underwriting" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-loan-underwriting-title">Loan underwriting</strong><span id="quick-def-loan-underwriting-text">Assessing whether a borrower can repay and deciding whether and on what terms to lend.</span></span>. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Lending, credit performance" title="Source 2. Q4 Lending, credit performance">2</a></sup></p>
+<details class="lesson" open><summary>Separate late payments from losses</summary><div class="lesson-body"><p>Start with the delinquency rate, then compare the two loss measures above. Selling troubled loans can remove them before that happens, even if the sale price reflects losses. Compare groups of loans made in different quarters at the same age. Do newer borrowers repay more reliably?</p></div></details>
+<h2 id="guidance-and-expectations">Guidance and expectations</h2>
+<p>Management&#x27;s original FY2025 outlook called for $3.200bn–$3.275bn of adjusted net revenue, $285m–$305m of GAAP profit and a total capital ratio above 15%. The assumed 26% tax rate makes FY2024 GAAP profit a poor baseline. The adjusted revenue outlook lacks a forward GAAP <a class="word-link" href="#def-reconciliation">reconciliation</a><button class="word" type="button" popovertarget="quick-def-reconciliation" aria-label="reconciliation â€” definition">reconciliation</button><span class="meaning" id="quick-def-reconciliation" popover="auto" role="dialog" aria-labelledby="quick-def-reconciliation-title" aria-describedby="quick-def-reconciliation-text"><button type="button" popovertarget="quick-def-reconciliation" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-reconciliation-title">Reconciliation</strong><span id="quick-def-reconciliation-text">A breakdown showing how individual adjustments take one figure to another.</span></span>. A comparable pre-release <a class="word-link" href="#def-analyst-consensus">consensus</a><button class="word" type="button" popovertarget="quick-def-analyst-consensus" aria-label="consensus â€” definition">consensus</button><span class="meaning" id="quick-def-analyst-consensus" popover="auto" role="dialog" aria-labelledby="quick-def-analyst-consensus-title" aria-describedby="quick-def-analyst-consensus-text"><button type="button" popovertarget="quick-def-analyst-consensus" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-analyst-consensus-title">Analyst consensus</strong><span id="quick-def-analyst-consensus-text">A summary of several analysts’ forecasts, often their average.</span></span> was not verified. <sup class="citation"><a href="#reference-2" aria-label="Source 2. 27 January guidance and outlook" title="Source 2. 27 January guidance and outlook">2</a></sup></p>
+<h2 id="scenarios">Scenarios</h2>
+<h3 id="bull-case">Bull case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Partners renew commitments</li><li>More loans placed with partners</li><li>Fees grow with less capital tied up</li></ol>
+<p>Of $5.3bn in quarterly personal loan originations, $1.1bn went through the partner channel. More placements could lift returns if fees cover acquisition and <a class="word-link" href="#def-loan-servicing">servicing costs</a><button class="word" type="button" popovertarget="quick-def-loan-servicing" aria-label="servicing costs â€” definition">servicing costs</button><span class="meaning" id="quick-def-loan-servicing" popover="auto" role="dialog" aria-labelledby="quick-def-loan-servicing-title" aria-describedby="quick-def-loan-servicing-text"><button type="button" popovertarget="quick-def-loan-servicing" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-loan-servicing-title">Loan servicing</strong><span id="quick-def-loan-servicing-text">Collecting repayments, maintaining loan records and handling overdue accounts.</span></span>. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 origination volumes" title="Source 2. Q4 origination volumes">2</a></sup></p>
+<h3 id="bear-case">Bear case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Repayment weakens</li><li>Loan buyers demand discounts</li><li>Fair values and earnings fall</li></ol>
+<p>If <a class="word-link" href="#def-credit-default">defaults</a><button class="word" type="button" popovertarget="quick-def-credit-default" aria-label="defaults â€” definition">defaults</button><span class="meaning" id="quick-def-credit-default" popover="auto" role="dialog" aria-labelledby="quick-def-credit-default-title" aria-describedby="quick-def-credit-default-text"><button type="button" popovertarget="quick-def-credit-default" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-credit-default-title">Credit default</strong><span id="quick-def-credit-default-text">Failure to meet the terms of a loan, such as missing required payments.</span></span> rise, loan buyers could also reduce commitments. SoFi might have to curtail originations or retain more risk just as capital becomes scarcer. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, fair value and funding" title="Source 1. 10-K, Item 7, fair value and funding">1</a></sup></p>
+<h2 id="signals-to-monitor">Signals to monitor</h2>
+<ul><li>Compare platform fees and partner volumes with marketing spend and segment contribution margins.</li><li>Track losses by <a class="word-link" href="#def-loan-vintage">loan vintage</a><button class="word" type="button" popovertarget="quick-def-loan-vintage" aria-label="loan vintage â€” definition">loan vintage</button><span class="meaning" id="quick-def-loan-vintage" popover="auto" role="dialog" aria-labelledby="quick-def-loan-vintage-title" aria-describedby="quick-def-loan-vintage-text"><button type="button" popovertarget="quick-def-loan-vintage" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-loan-vintage-title">Loan vintage</strong><span id="quick-def-loan-vintage-text">A group of loans made in the same period.</span></span> alongside <a class="word-link" href="#def-delinquency-rate">delinquency</a><button class="word" type="button" popovertarget="quick-def-delinquency-rate" aria-label="delinquency â€” definition">delinquency</button><span class="meaning" id="quick-def-delinquency-rate" popover="auto" role="dialog" aria-labelledby="quick-def-delinquency-rate-title" aria-describedby="quick-def-delinquency-rate-text"><button type="button" popovertarget="quick-def-delinquency-rate" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-delinquency-rate-title">Delinquency rate</strong><span id="quick-def-delinquency-rate-text">The share of loans or balances overdue by a specified time.</span></span> sales and management&#x27;s estimate excluding those sales.</li><li>Watch the deposit cost advantage and <a class="word-link" href="#def-consolidated-results">consolidated</a><button class="word" type="button" popovertarget="quick-def-consolidated-results" aria-label="consolidated â€” definition">consolidated</button><span class="meaning" id="quick-def-consolidated-results" popover="auto" role="dialog" aria-labelledby="quick-def-consolidated-results-title" aria-describedby="quick-def-consolidated-results-text"><button type="button" popovertarget="quick-def-consolidated-results" popovertargetaction="hide" autofocus>Close</button><strong id="quick-def-consolidated-results-title">Consolidated results</strong><span id="quick-def-consolidated-results-text">Results for a parent company and the businesses it controls, presented as one group.</span></span> capital ratio as retained loans grow.</li></ul>
+<h2 id="financial-glossary">Financial glossary</h2>
+<div class="letters" role="group" aria-label="Glossary initials"><a href="#def-analyst-consensus">A</a><a href="#def-balance-sheet">B</a><a href="#def-cash-flow-from-operations-cfo">C</a><a href="#def-deferred-tax-asset-dta">D</a><a href="#def-earning-assets">E</a><a href="#def-fair-value">F</a><a href="#def-generally-accepted-accounting-principles-gaap">G</a><a href="#def-income-statement">I</a><a href="#def-liabilities">L</a><a href="#def-net-income">N</a><a href="#def-percentage-point-pp">P</a><a href="#def-reconciliation">R</a><a href="#def-tax-valuation-allowance-release">T</a><a href="#def-warehouse-funding">W</a></div><dl><div class="entry" tabindex="-1" id="def-analyst-consensus"><dt>Analyst consensus</dt><dd>A summary of several analysts’ forecasts, often their average. For an earnings comparison, use forecasts recorded before release for the same period and accounting basis.</dd></div><div class="entry" tabindex="-1" id="def-annualised-rate"><dt>Annualised rate</dt><dd>A shorter period’s rate expressed on a yearly basis. The actual full-year outcome can differ if conditions change.</dd></div><div class="entry" tabindex="-1" id="def-asset-yield"><dt>Asset yield</dt><dd>Interest earned relative to the average amount invested in loans and other earning assets. A higher yield can reflect greater credit risk.</dd></div><div class="entry" tabindex="-1" id="def-balance-sheet"><dt>Balance sheet</dt><dd>A snapshot of what a company owns and owes on a particular date. Subtract what it owes from what it owns to get the accounting value belonging to owners.</dd></div><div class="entry" tabindex="-1" id="def-basis-point-bp"><dt>Basis point (bp)</dt><dd>One hundredth of a percentage point. A change of 100 basis points equals one percentage point.</dd></div><div class="entry" tabindex="-1" id="def-cash-flow-from-operations-cfo"><dt>Cash flow from operations (CFO)</dt><dd>Cash received through operations less cash paid out for them over a period. Collection and payment dates can make it differ from reported profit.</dd></div><div class="entry" tabindex="-1" id="def-charge-offs-and-net-charge-offs"><dt>Charge-offs and net charge-offs</dt><dd>A charge-off records a loan amount the lender considers uncollectible. Net charge-offs subtract money recovered on earlier write-offs. Loss rates often use average loan balances and express losses at an annual pace.</dd></div><div class="entry" tabindex="-1" id="def-consolidated-results"><dt>Consolidated results</dt><dd>Results for a parent company and the businesses it controls, presented as one group. Transactions within the group are removed to avoid counting them twice.</dd></div><div class="entry" tabindex="-1" id="def-contribution-margin"><dt>Contribution margin</dt><dd>SoFi divides the profit it assigns to a business segment by that segment’s net revenue, expressed as a percentage. Its adjusted lending margin uses adjusted net revenue instead. Check the treatment of shared costs.</dd></div><div class="entry" tabindex="-1" id="def-credit-default"><dt>Credit default</dt><dd>Failure to meet the terms of a loan, such as missing required payments. Check the lender’s definition and how long payments have been overdue.</dd></div><div class="entry" tabindex="-1" id="def-deferred-tax-asset-dta"><dt>Deferred tax asset (DTA)</dt><dd>A potential reduction in future taxes from past losses, tax credits or differences in when costs or income count for tax. The company may need sufficient future taxable profit to use it. A reduction in the allowance against this asset can boost current earnings without a cash receipt.</dd></div><div class="entry" tabindex="-1" id="def-delinquency-rate"><dt>Delinquency rate</dt><dd>The share of loans or balances overdue by a specified time. Check the days overdue, whether the lender counts loans or money owed, and which loans remain on its books.</dd></div><div class="entry" tabindex="-1" id="def-earning-assets"><dt>Earning assets</dt><dd>Loans and investments that earn income for a lender.</dd></div><div class="entry" tabindex="-1" id="def-fair-value"><dt>Fair value</dt><dd>An estimate of the price an asset would fetch in an orderly sale between market participants at the measurement date. A fair value adjustment updates the recorded amount. Changes in expected repayments or interest rates can change a loan’s value before a sale.</dd></div><div class="entry" tabindex="-1" id="def-financing-cash-flows"><dt>Financing cash flows</dt><dd>Cash raised from or returned to providers of funding, such as lenders and shareholders. For SoFi, a net increase in customer deposits also brings in financing cash.</dd></div><div class="entry" tabindex="-1" id="def-form-10-k"><dt>Form 10-K</dt><dd>Annual US filing covering the business, risks and audited financial statements. Items 7 and 8 usually contain management’s discussion and the financial statements with notes.</dd></div><div class="entry" tabindex="-1" id="def-funding-costs"><dt>Funding costs</dt><dd>What a lender pays for money it uses to make loans, including interest on customer deposits.</dd></div><div class="entry" tabindex="-1" id="def-generally-accepted-accounting-principles-gaap"><dt>Generally accepted accounting principles (GAAP)</dt><dd>The accounting rules used to prepare financial statements. US GAAP is the US framework.</dd></div><div class="entry" tabindex="-1" id="def-income-statement"><dt>Income statement</dt><dd>A record of revenue, expenses and profit or loss over a period. Profit can include sales for which the customer has yet to pay.</dd></div><div class="entry" tabindex="-1" id="def-liabilities"><dt>Liabilities</dt><dd>Obligations the business must settle, such as loans and amounts owed to suppliers.</dd></div><div class="entry" tabindex="-1" id="def-loan-book"><dt>Loan book</dt><dd>The collection of loans a lender holds at a given time.</dd></div><div class="entry" tabindex="-1" id="def-loan-originations"><dt>Loan originations</dt><dd>New loans a lender arranges and makes during a period. The lender may sell them or arrange them for a partner, so loan balances can grow more slowly.</dd></div><div class="entry" tabindex="-1" id="def-loan-servicing"><dt>Loan servicing</dt><dd>Collecting repayments, maintaining loan records and handling overdue accounts. A company may continue servicing a loan after selling it.</dd></div><div class="entry" tabindex="-1" id="def-loan-underwriting"><dt>Loan underwriting</dt><dd>Assessing whether a borrower can repay and deciding whether and on what terms to lend.</dd></div><div class="entry" tabindex="-1" id="def-loan-vintage"><dt>Loan vintage</dt><dd>A group of loans made in the same period. Compare groups at the same age so newer loans have had equal time to develop payment problems.</dd></div><div class="entry" tabindex="-1" id="def-net-income"><dt>Net income</dt><dd>Profit or loss after expenses, interest and income taxes. A tax benefit can lift profit even if the underlying business is unchanged.</dd></div><div class="entry" tabindex="-1" id="def-net-interest-income-nii"><dt>Net interest income (NII)</dt><dd>Interest earned on loans and investments less interest paid on deposits and other borrowing. This amount comes before credit losses and staff costs.</dd></div><div class="entry" tabindex="-1" id="def-net-interest-margin-nim"><dt>Net interest margin (NIM)</dt><dd>Interest earned less interest paid, divided by average interest-earning assets and usually shown as an annual percentage. A larger loan book can raise interest income even as the margin falls.</dd></div><div class="entry" tabindex="-1" id="def-non-gaap-measures"><dt>Non-GAAP measures</dt><dd>Figures a company calculates by changing what a standard accounting measure includes. Check what was added or removed. Two companies can use the same label for different calculations.</dd></div><div class="entry" tabindex="-1" id="def-noninterest-expense"><dt>Noninterest expense</dt><dd>Costs of running a lender other than interest, such as pay, marketing and technology expenses.</dd></div><div class="entry" tabindex="-1" id="def-percentage-point-pp"><dt>Percentage point (pp)</dt><dd>The arithmetic difference between percentages, expressed in points. A move from 4% to 5% is a rise of one percentage point.</dd></div><div class="entry" tabindex="-1" id="def-pretax-income"><dt>Pretax income</dt><dd>Profit or loss before deducting income tax or adding a tax benefit.</dd></div><div class="entry" tabindex="-1" id="def-provision-for-credit-losses"><dt>Provision for credit losses</dt><dd>An expense that updates the amount set aside in the accounts for expected losses on credit. It can fall or reverse if expectations improve. Some loans reflect credit losses through changes in value instead.</dd></div><div class="entry" tabindex="-1" id="def-reconciliation"><dt>Reconciliation</dt><dd>A breakdown showing how individual adjustments take one figure to another. Check whether the changes add up and whether excluded costs recur.</dd></div><div class="entry" tabindex="-1" id="def-tax-valuation-allowance-release"><dt>Tax valuation allowance release</dt><dd>The company now expects to use more future tax savings, so it reduces an earlier accounting deduction against them. This can lift profit without a matching cash receipt.</dd></div><div class="entry" tabindex="-1" id="def-total-capital-ratio"><dt>Total capital ratio</dt><dd>Capital that qualifies under banking rules divided by assets and other exposures weighted for risk. Check whether the ratio covers the bank alone or the whole group.</dd></div><div class="entry" tabindex="-1" id="def-warehouse-funding"><dt>Warehouse funding</dt><dd>Short-term borrowing a lender uses to finance loans, often until they can be sold. If renewal becomes expensive, the lender may have to slow new lending.</dd></div></dl>
+      <section class="references" aria-labelledby="reference-index"><h2 id="reference-index">Source index</h2><ol><li id="reference-1" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm">FY2024 10-K, Item 7, origination volume</a><span class="source-domain">www.sec.gov</span><p>10-K, Item 7 cash flows and Note 21 · 10-K, Item 7, fair value and funding</p></li><li id="reference-2" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm">Q4 release, financial highlights and Table 2</a><span class="source-domain">www.sec.gov</span><p>Q4 highlights and financial tables · Q4 segment results · Q4 Table 1 and Lending fair value discussion · Q4 Financial Services · Q4 Table 2, adjusted net income reconciliation and tax footnote · Q4 Lending, credit performance · 27 January guidance and outlook · Q4 origination volumes</p></li><li id="reference-3" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887424000229/q32024earningsrelease.htm">Q3 release, 29 October 2024</a><span class="source-domain">www.sec.gov</span></li></ol></section>
+    </main>
+  </div>
+</body>
+</html>

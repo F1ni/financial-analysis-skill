@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>SoFi Technologies</title>
+  <style>:root {
+  color-scheme: dark;
+  --paper: #15181b;
+  --surface: #1e2422;
+  --identity: #214238;
+  --accent: #7fc8a3;
+  --gold: #c8a96b;
+  --ink: #e8e3d9;
+  --muted: #a8ada7;
+  --rule: #38413e;
+  --stripe: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --tint: color-mix(in srgb, var(--identity) 58%, var(--surface));
+  --table-head: color-mix(in srgb, var(--identity) 36%, var(--surface));
+  --rule-strong: color-mix(in srgb, var(--accent) 24%, var(--rule));
+  --series-0: var(--accent);
+  --series-1: color-mix(in srgb, var(--accent) 68%, var(--identity));
+  --series-2: var(--muted);
+  --series-3: color-mix(in srgb, var(--muted) 58%, var(--surface));
+  --series-4: color-mix(in srgb, var(--accent) 44%, var(--ink));
+  --serif: Georgia, "Times New Roman", serif;
+  --page: 76rem;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --bar-columns: minmax(5rem, 13rem) minmax(2rem, 1fr) minmax(4.5rem, max-content);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; padding: .2rem .5rem; background: var(--surface); }
+
+.masthead {
+  padding: clamp(2rem, 4.5vw, 3.25rem) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.85rem;
+  background: var(--identity);
+  border-top: 3px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead h1 {
+  font: normal clamp(2rem, 5vw, 3.45rem)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 1.05rem;
+  max-width: 27ch;
+}
+.masthead p { max-width: 78ch; margin: .45rem 0 0; color: var(--muted); font-size: .95rem; }
+.masthead p:first-of-type { max-width: 94ch; }
+.masthead strong { font-weight: 620; }
+
+.layout { max-width: var(--page); margin: auto; padding: 2rem var(--gutter) 4.5rem; }
+.with-toc { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 3rem; }
+nav {
+  align-self: start;
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  padding: .6rem .35rem .4rem;
+  border-top: 2px solid var(--rule-strong);
+  font-size: .87rem;
+}
+nav h2 { margin: 0 0 .6rem; font: 650 .91rem/1.5 system-ui, sans-serif; }
+nav ul, .chart ul, .flow { list-style: none; padding: 0; margin: 0; }
+nav .level-2 { margin-top: .38rem; font-weight: 650; }
+nav .level-3 { padding-left: .75rem; }
+nav a { display: block; padding: .2rem .35rem; text-decoration: none; color: var(--muted); line-height: 1.32; }
+nav .level-2 a { color: var(--ink); }
+nav a:hover { text-decoration: underline; }
+
+main { min-width: 0; }
+main h2 {
+  border-top: 1px solid var(--rule);
+  margin: 2.85rem 0 1rem;
+  padding-top: 1rem;
+  font: normal clamp(1.6rem, 3vw, 2.35rem)/1.15 var(--serif);
+  color: var(--accent);
+}
+main > h2:first-child { margin-top: 0; }
+h3 { margin: 1.65rem 0 .45rem; font-size: 1.13rem; line-height: 1.35; }
+h2, h3, h4, h5, h6, [id^="reference-"] { scroll-margin-top: 1.25rem; }
+h2:target, h3:target { color: var(--accent); }
+main p, main > ul, main > ol:not(.flow) { max-width: 80ch; }
+p { margin: .46rem 0 .93rem; }
+strong { font-weight: 650; }
+main ul, main ol { padding-left: 1.4rem; }
+main li { margin-bottom: .58rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+main > .reading-note, .reading-note {
+  padding: .58rem .8rem;
+  border-left: 2px solid var(--rule-strong);
+  background: var(--tint);
+}
+
+.overview { margin: .95rem 0 1.45rem; }
+.overview > p { color: var(--muted); font-size: .84rem; margin: 0 0 .44rem; }
+.overview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  border-block: 1px solid var(--rule);
+  margin: 0;
+  background: var(--surface);
+}
+.overview dl > div { border-left: 1px solid var(--rule); padding: .75rem .85rem; }
+.overview dl > div:first-child { border-left: 0; }
+.overview dt { font-size: .83rem; font-weight: 600; color: var(--muted); }
+.overview dd { margin: .1rem 0 0; color: var(--gold); font-size: clamp(1.35rem, 2.7vw, 2rem); font-weight: 670; line-height: 1.12; letter-spacing: -.027em; }
+
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .92rem; background: var(--surface); }
+table, .overview dd, .chart { font-variant-numeric: tabular-nums; }
+caption { padding: 0 0 .42rem; text-align: left; color: var(--muted); font-size: .8rem; font-weight: 650; }
+th, td { padding: .6rem .72rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+thead th { background: var(--table-head); border-top: 1px solid var(--rule-strong); font-weight: 670; line-height: 1.3; }
+tbody th { font-weight: 600; min-width: 8rem; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+.right { text-align: right; }
+.center { text-align: center; }
+td.right, td.center { white-space: nowrap; }
+td.latest, th.latest { background: var(--tint); font-weight: 700; }
+thead .latest { border-top: 2px solid var(--accent); }
+thead small { display: block; margin-top: .15rem; font-size: .69rem; color: var(--accent); }
+.table-group th {
+  background: var(--stripe);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .78rem;
+  padding-block: .31rem;
+}
+.forecast thead th { border-top-style: dashed; }
+.forecast td.right { white-space: normal; }
+
+.lesson {
+  margin: 1rem 0;
+  padding: .8rem clamp(.8rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.lesson summary { cursor: pointer; color: var(--gold); font-size: 1.08rem; font-weight: 680; }
+.lesson summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body { padding-top: .65rem; }
+.lesson-body > :last-child { margin-bottom: 0; }
+.lesson .reading-note { background: var(--surface); }
+.lesson .reading-note strong:first-child, .lesson .bar-value { color: var(--gold); }
+.lesson .table-wrap { max-width: 49rem; }
+.chart {
+  margin: 1rem 0 1.25rem;
+  padding: .86rem 1rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.chart figcaption { display: grid; margin-bottom: .65rem; line-height: 1.4; }
+.chart figcaption span, .chart-note { color: var(--muted); font-size: .81rem; }
+.chart-note { margin: .66rem 0 0; }
+.bar-chart li, .chart-scale { display: grid; grid-template-columns: var(--bar-columns); align-items: center; gap: .65rem; }
+.bar-chart li { margin: .33rem 0; font-size: .85rem; }
+.chart-scale { color: var(--muted); font-size: .72rem; }
+.chart-scale > span { grid-area: 1 / 2; justify-self: start; }
+.chart-scale > :last-child { justify-self: end; }
+.bar-track { position: relative; height: .67rem; background: var(--table-head); }
+.bar-track::before { content: ""; position: absolute; left: var(--zero); height: 100%; border-left: 1px solid var(--rule-strong); }
+.bar { position: absolute; height: 100%; background: var(--series-0); }
+.bar.change { background: var(--series-1); }
+.bar.zero { min-width: 2px; }
+.bar-value { text-align: right; font-weight: 650; }
+.stacked-track { display: flex; height: 1.05rem; overflow: hidden; }
+.swatch { background: var(--swatch); }
+.chart .chart-legend { display: grid; gap: 0 .9rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin-top: .55rem; }
+.chart-legend li { display: flex; align-items: baseline; gap: .38rem; font-size: .84rem; margin: 0; padding: .28rem 0; }
+.chart-legend li strong { margin-left: auto; white-space: nowrap; }
+.chart-legend .swatch { display: inline-block; width: .58rem; height: .58rem; flex-shrink: 0; }
+.donut { display: flex; align-items: center; gap: .8rem 1.25rem; flex-wrap: wrap; }
+.donut-track {
+  flex: 0 0 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 47%, transparent 48%), conic-gradient(var(--segments));
+}
+.donut .chart-legend { flex: 1 1 15rem; }
+.line-chart { display: grid; grid-template-columns: max-content 1fr; height: 7.5rem; padding: .55rem .65rem .4rem 0; gap: .75rem; }
+.line-chart > div:last-child { position: relative; border-block: 1px solid var(--rule); }
+.line-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.line-segment { position: absolute; inset-block: 0; background: var(--series-1); clip-path: polygon(0 var(--from), 100% var(--to), 100% calc(var(--to) + 2px), 0 calc(var(--from) + 2px)); }
+.line-dot { position: absolute; transform: translate(-50%, -50%); width: .45rem; height: .45rem; z-index: 1; background: var(--series-0); border-radius: 50%; }
+
+.flow {
+  display: flex;
+  gap: .55rem 1.55rem;
+  margin: .8rem 0 1rem;
+}
+.flow li { position: relative; min-width: 0; margin: 0; padding: .39rem .6rem; border-top: 1px solid var(--rule-strong); background: var(--tint); font-size: .83rem; font-weight: 600; overflow-wrap: anywhere; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -1.2rem; color: var(--muted); }
+.citation { font-size: .73em; line-height: 0; white-space: nowrap; }
+.citation a { display: inline-block; min-width: 1.1em; padding: 0 .15em; color: var(--accent); text-align: center; text-decoration: none; font-weight: 720; line-height: 1.35; }
+.citation a:hover { text-decoration: underline; }
+.table-sources { margin-top: -.48rem; color: var(--muted); font-size: .82rem; }
+.references ol { margin: 0; padding-left: 1.7rem; }
+.references li { padding: .26rem .4rem; margin: .1rem 0; font-size: .88rem; }
+.references li:target { background: var(--tint); outline: 1px solid var(--rule-strong); }
+.references li p { color: var(--muted); margin: .1rem 0 0; font-size: .79rem; }
+.source-domain { color: var(--muted); margin-left: .6rem; font-size: .77rem; overflow-wrap: anywhere; }
+
+@media (max-width: 54rem) {
+  .with-toc { display: block; }
+  nav { position: static; max-height: none; margin-bottom: 1.6rem; }
+  nav ul { columns: 2 10rem; }
+  nav li { break-inside: avoid; }
+  .flow { display: grid; }
+  .flow li + li::before { content: "\2193"; left: .48rem; top: -.86rem; }
+  .flow li { padding-left: 1.65rem; }
+}
+@media screen and (max-width: 45rem) {
+  .reported tr > th:first-child:not([scope="rowgroup"]) {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .reported tbody th[scope="row"] { background: var(--surface); }
+  .reported .table-group span, .reported caption span { position: sticky; left: .65rem; }
+}
+@media (max-width: 33rem) {
+  :root { --bar-columns: minmax(4.5rem, 8rem) minmax(1.25rem, 1fr) minmax(3.5rem, auto); }
+  .overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview dl > div:nth-child(odd) { border-left: 0; }
+  .overview dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .chart { padding-inline: .72rem; }
+  .bar-chart li, .chart-scale { gap: .35rem; }
+}
+
+@page { margin: 16mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fbfcfa;
+    --identity: #fff;
+    --ink: #252825;
+    --muted: #4d554e;
+    --accent: #3c5746;
+    --gold: #735b2f;
+    --rule: #d4d9d5;
+    font-size: 10pt;
+  }
+  .masthead { padding: 0 0 .75rem; border-top: 0; }
+  .masthead h1 { font-size: 24pt; max-width: none; }
+  nav, .skip { display: none; }
+  .layout, .with-toc { display: block; padding: .85rem 0 0; }
+  main p, main ul, main ol { max-width: none; }
+  main h2 { margin-top: 1.8rem; }
+  h2, h3, h4, summary, caption, .table-group { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: .35rem; }
+  td.right, td.center { white-space: normal; }
+  thead { display: table-header-group; }
+  tr, .chart, .overview, .flow, .references li { break-inside: avoid; }
+  .chart, .overview, .latest { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { content-visibility: visible !important; }
+}
+
+body:has(#business-overview:target) nav a[href="#business-overview"],
+body:has(#financial-performance:target) nav a[href="#financial-performance"],
+body:has(#worked-examples:target) nav a[href="#worked-examples"],
+body:has(#how-much-of-the-profit-increase-could-persist:target) nav a[href="#how-much-of-the-profit-increase-could-persist"],
+body:has(#did-borrowers-improve:target) nav a[href="#did-borrowers-improve"],
+body:has(#guidance-and-expectations:target) nav a[href="#guidance-and-expectations"],
+body:has(#scenarios:target) nav a[href="#scenarios"],
+body:has(#bull-case:target) nav a[href="#bull-case"],
+body:has(#bear-case:target) nav a[href="#bear-case"],
+body:has(#signals-to-monitor:target) nav a[href="#signals-to-monitor"],
+body:has(#reference-index:target) nav a[href="#reference-index"] { background: var(--tint); color: var(--accent); }</style>
+</head>
+<body>
+  <a class="skip" href="#report-content">Skip to report</a>
+  <header class="masthead">
+    <h1>SoFi Technologies</h1>
+    <p><strong>Normal</strong> · Historical prototype · Research date 13 December 2026 · Quarter and year ended 31 December 2024 · Outlook as issued 27 January 2025</p>
+  </header>
+  <div class="layout with-toc">
+    <nav aria-label="Contents"><h2>Contents</h2><ul><li class="level-2"><a href="#business-overview">Business overview</a></li><li class="level-2"><a href="#financial-performance">Financial performance</a></li><li class="level-2"><a href="#worked-examples">Worked examples</a></li><li class="level-3"><a href="#how-much-of-the-profit-increase-could-persist">How much of the profit increase could persist?</a></li><li class="level-3"><a href="#did-borrowers-improve">Did borrowers improve?</a></li><li class="level-2"><a href="#guidance-and-expectations">Guidance and expectations</a></li><li class="level-2"><a href="#scenarios">Scenarios</a></li><li class="level-3"><a href="#bull-case">Bull case</a></li><li class="level-3"><a href="#bear-case">Bear case</a></li><li class="level-2"><a href="#signals-to-monitor">Signals to monitor</a></li><li class="level-2"><a href="#reference-index">Source index</a></li></ul></nav>
+    <main id="report-content">
+      <h2 id="business-overview">Business overview</h2>
+<p>SoFi earns interest on consumer loans, collects fees for originating loans for partners and supplies banking technology to other businesses. Lending accounted for 56% of FY2024 net revenue, down from 65% in 2023. Even the growing fee business depends partly on demand for consumer credit. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2024 10-K, Item 7, origination volume" title="Source 1. FY2024 10-K, Item 7, origination volume">1</a></sup></p>
+<p class="reading-note"><strong>Takeaway.</strong> Cheaper funding and a larger loan book helped earnings. Two tax benefits accounted for 95.4% of the year-over-year increase in quarterly GAAP net income. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 release, financial highlights and Table 2" title="Source 2. Q4 release, financial highlights and Table 2">2</a></sup></p>
+<h2 id="financial-performance">Financial performance</h2>
+<div class="overview"><p>Q4 2024 · USD millions except percentages</p><dl aria-label="Financial overview"><div><dt>Net revenue</dt><dd>734.125</dd></div><div><dt>Net interest margin</dt><dd>5.91%</dd></div><div><dt>Pretax income</dt><dd>59.924</dd></div><div><dt>Net income</dt><dd>332.473</dd></div></dl></div><div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions except percentages</th><th scope="col" class="right">Q4 2023</th><th scope="col" class="right latest">Q4 2024<small>Latest</small></th></tr></thead><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>Consolidated results</span></th></tr><tr><th scope="row">Net revenue</th><td class="right">615.404</td><td class="right latest">734.125</td></tr><tr><th scope="row">Net interest income</th><td class="right">389.641</td><td class="right latest">470.169</td></tr><tr><th scope="row">Net interest margin</th><td class="right">6.02%</td><td class="right latest">5.91%</td></tr><tr><th scope="row">Provision for credit losses</th><td class="right">12.092</td><td class="right latest">6.877</td></tr><tr><th scope="row">Noninterest expense</th><td class="right">552.154</td><td class="right latest">667.324</td></tr><tr><th scope="row">Pretax income</th><td class="right">51.158</td><td class="right latest">59.924</td></tr><tr><th scope="row">Net income</th><td class="right">47.913</td><td class="right latest">332.473</td></tr></tbody><tbody><tr class="table-group"><th scope="rowgroup" colspan="3"><span>Company non-GAAP measures</span></th></tr><tr><th scope="row">Adjusted net revenue</th><td class="right">594.245</td><td class="right latest">739.112</td></tr><tr><th scope="row">Adjusted net income</th><td class="right">47.913</td><td class="right latest">61.030</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Net interest income</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>Q4 2023</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:82.87254%"></span></span><span class="bar-value">389.641</span></li><li><span>Q4 2024</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">470.169</span></li></ul></div><p class="chart-note">Average earning assets grew 23% even as net interest margin fell 0.11 percentage points year over year.</p></figure>
+<p>Net revenue rose 19.3% year over year and 5.3% from $697.121m in Q3. Net interest income grew 20.7% year over year as average earning assets rose 23%, despite a 0.11 percentage point decline in net interest margin. Year over year, funding costs fell 68 basis points and asset yields fell 62 basis points. Margin recovered 0.34 percentage points from Q3&#x27;s 5.57%. Average deposit rates remained 193 basis points below warehouse funding rates in Q4. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 highlights and financial tables" title="Source 2. Q4 highlights and financial tables">2</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. Q3 release, 29 October 2024" title="Source 3. Q3 release, 29 October 2024">3</a></sup></p>
+<p>Financial Services revenue grew 84% to $256.5m, helped by deposits and $63.2m in loan platform fees from referrals and partner originations. Technology Platform grew just 6% to $102.8m. Lending revenue rose 18% to $417.8m, but its contribution margin fell from 64% to 59%. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 segment results" title="Source 2. Q4 segment results">2</a></sup></p>
+<p>Across the group, noninterest expense absorbed $115.170m of the $118.721m revenue increase, including $54.556m more in sales and marketing. A $5.215m drop in provisions helped pretax income rise $8.766m. Personal loans are carried at fair value, so the provision alone misses credit deterioration reflected in loan marks. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Table 1 and Lending fair value discussion" title="Source 2. Q4 Table 1 and Lending fair value discussion">2</a></sup></p>
+<p>For <strong>FY2024</strong>, loan originations and sales largely explain why $498.7m of profit coincided with $1.1bn of operating cash outflow. Bank deposits supplied $7.0bn in financing cash flows. Year-end deposits reached $26.0bn and the group&#x27;s total capital ratio was 16.2%. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7 cash flows and Note 21" title="Source 1. 10-K, Item 7 cash flows and Note 21">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Financial Services" title="Source 2. Q4 Financial Services">2</a></sup></p>
+<h2 id="worked-examples">Worked examples</h2>
+<h3 id="how-much-of-the-profit-increase-could-persist">How much of the profit increase could persist?</h3>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">USD millions</th><th scope="col" class="right">Q4 2024</th></tr></thead><tbody><tr><th scope="row">GAAP net income</th><td class="right">332.473</td></tr><tr><th scope="row">Tax allowance release</th><td class="right">-258.401</td></tr><tr><th scope="row">Restructuring tax benefit</th><td class="right">-13.042</td></tr><tr><th scope="row">Adjusted net income</th><td class="right">61.030</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Quarterly profit after removing two tax benefits</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>GAAP net income</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:100.00000%"></span></span><span class="bar-value">332.473</span></li><li><span>Tax allowance release</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:22.27910%;width:77.72090%"></span></span><span class="bar-value">-258.401</span></li><li><span>Restructuring tax benefit</span><span class="bar-track" aria-hidden="true"><span class="bar change" style="left:18.35638%;width:3.92272%"></span></span><span class="bar-value">-13.042</span></li><li><span>Adjusted net income</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:18.35638%"></span></span><span class="bar-value">61.030</span></li></ul></div><p class="chart-note">The closing figure is SoFi’s non-GAAP measure. Both deductions are already reflected in it.</p></figure>
+<p>The two exclusions totalled $271.443m against $284.560m of GAAP profit growth. Adjusted profit grew 27.4% year over year. The allowance release reflected higher confidence in using deferred tax assets. Repeating that uplift would require another comparable reassessment. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Table 2, adjusted net income reconciliation and tax footnote" title="Source 2. Q4 Table 2, adjusted net income reconciliation and tax footnote">2</a></sup></p>
+<h3 id="did-borrowers-improve">Did borrowers improve?</h3>
+<p>The on-book 90-day personal loan delinquency rate eased from 57 to 55 basis points sequentially. Annualised personal loan charge-offs fell 0.15 percentage points, from 3.52% to 3.37%. Without late-stage delinquency sales, management estimated annualised net charge-offs including recoveries at roughly 4.9% versus 5.0% in Q3. Both series improved slightly. Sales and new originations limit what the reported rate establishes about underwriting. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 Lending, credit performance" title="Source 2. Q4 Lending, credit performance">2</a></sup></p>
+<h2 id="guidance-and-expectations">Guidance and expectations</h2>
+<p>Management&#x27;s original FY2025 outlook called for $3.200bn–$3.275bn of adjusted net revenue, $285m–$305m of GAAP profit and a total capital ratio above 15%. The assumed 26% tax rate makes FY2024 GAAP profit a poor baseline. The adjusted revenue outlook lacks a forward GAAP reconciliation. A comparable pre-release consensus was not verified. <sup class="citation"><a href="#reference-2" aria-label="Source 2. 27 January guidance and outlook" title="Source 2. 27 January guidance and outlook">2</a></sup></p>
+<h2 id="scenarios">Scenarios</h2>
+<h3 id="bull-case">Bull case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Partners renew commitments</li><li>More loans placed with partners</li><li>Fees grow with less capital tied up</li></ol>
+<p>Of $5.3bn in quarterly personal loan originations, $1.1bn went through the partner channel. More placements could lift returns if fees cover acquisition and servicing costs. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q4 origination volumes" title="Source 2. Q4 origination volumes">2</a></sup></p>
+<h3 id="bear-case">Bear case</h3>
+<ol class="flow" aria-label="Causal sequence"><li>Repayment weakens</li><li>Loan buyers demand discounts</li><li>Fair values and earnings fall</li></ol>
+<p>If defaults rise, loan buyers could also reduce commitments. SoFi might have to curtail originations or retain more risk just as capital becomes scarcer. <sup class="citation"><a href="#reference-1" aria-label="Source 1. 10-K, Item 7, fair value and funding" title="Source 1. 10-K, Item 7, fair value and funding">1</a></sup></p>
+<h2 id="signals-to-monitor">Signals to monitor</h2>
+<ul><li>Compare platform fees and partner volumes with marketing spend and segment contribution margins.</li><li>Track losses by loan vintage alongside delinquency sales and management&#x27;s estimate excluding those sales.</li><li>Watch the deposit cost advantage and consolidated capital ratio as retained loans grow.</li></ul>
+      <section class="references" aria-labelledby="reference-index"><h2 id="reference-index">Source index</h2><ol><li id="reference-1" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm">FY2024 10-K, Item 7, origination volume</a><span class="source-domain">www.sec.gov</span><p>10-K, Item 7 cash flows and Note 21 · 10-K, Item 7, fair value and funding</p></li><li id="reference-2" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm">Q4 release, financial highlights and Table 2</a><span class="source-domain">www.sec.gov</span><p>Q4 highlights and financial tables · Q4 segment results · Q4 Table 1 and Lending fair value discussion · Q4 Financial Services · Q4 Table 2, adjusted net income reconciliation and tax footnote · Q4 Lending, credit performance · 27 January guidance and outlook · Q4 origination volumes</p></li><li id="reference-3" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1818874/000181887424000229/q32024earningsrelease.htm">Q3 release, 29 October 2024</a><span class="source-domain">www.sec.gov</span></li></ol></section>
+    </main>
+  </div>
+</body>
+</html>

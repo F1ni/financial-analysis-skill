@@ -1,0 +1,21 @@
+[
+  {"id":"FY23_operating_margin","op":"percent","values":["401","22680"]},
+  {"id":"FY24_operating_margin","op":"percent","values":["1900","25785"]},
+  {"id":"FY24_operating_income_change","op":"difference","values":["1900","401"]},
+  {"id":"FY24_gross_profit_change","op":"difference","values":["12725","10460"]},
+  {"id":"FY24_tax_swing","op":"difference","values":["381","-346"]},
+  {"id":"FY23_noncash","op":"sum","values":["642","2811","1384","98","3","-1019","0","-57"]},
+  {"id":"FY24_noncash","op":"sum","values":["671","2393","1407","113","0","-1163","65","12"]},
+  {"id":"FY23_operating_balances","op":"sum","values":["-1339","-580","-383","-107","-419","-221"]},
+  {"id":"FY24_operating_balances","op":"sum","values":["-1865","-1458","343","108","-109","883"]},
+  {"id":"FY24_net_income_change","op":"difference","values":["1641","854"]},
+  {"id":"FY24_CFO_change","op":"difference","values":["3041","1667"]},
+  {"id":"FY24_accrual_swing","op":"difference","values":["883","-221"]},
+  {"id":"FY23_FCF","op":"difference","values":["1667","546"]},
+  {"id":"FY24_FCF","op":"difference","values":["3041","636"]},
+  {"id":"FY24_Q4_FCF_share","op":"percent","values":["1091","2405"]},
+  {"id":"FY24_shares_change","op":"difference","values":["1622","1616"]},
+  {"id":"FY24_noncash_change","op":"difference","values":["3498","3862"]},
+  {"id":"FY24_operating_balances_change","op":"difference","values":["-2098","-3049"]},
+  {"id":"FY24_CFO_reconciled","op":"sum","values":["1667","787","-364","951"]}
+]
