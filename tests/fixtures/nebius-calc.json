@@ -1,0 +1,10 @@
+[
+  {"id":"rev_yoy","op":"growth","values":["227.7","35.2"],"expected":"546.875"},
+  {"id":"rev_qoq","op":"growth","values":["227.7","146.1"],"expected":"55.85215605749486652977412731006160"},
+  {"id":"capex_yoy","op":"growth","values":["2056","417.5"],"expected":"392.4550898203592814371257485029940"},
+  {"id":"capex_qoq","op":"growth","values":["2056","955.5"],"expected":"115.1753008895866038723181580324437"},
+  {"id":"cfo_yoy","op":"difference","values":["834.3","-73.1"],"expected":"907.4"},
+  {"id":"cfo_qoq","op":"difference","values":["834.3","-80.6"],"expected":"914.9"},
+  {"id":"gap","op":"difference","values":["834.3","2056.0"],"expected":"-1221.7"},
+  {"id":"annual_gap","op":"difference","values":["401.9","4066.0"],"expected":"-3664.1"}
+]

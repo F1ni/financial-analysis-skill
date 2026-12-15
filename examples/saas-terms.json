@@ -1,0 +1,12 @@
+[
+  {
+    "term": "Annualised revenue",
+    "aliases": [
+      "annualised revenue",
+      "annualized revenue"
+    ],
+    "short": "An estimate of a full year’s sales if a shorter period’s pace continued.",
+    "detail": "Cloudflare multiplies a customer’s quarterly revenue by four. Usage can change, so this is different from a guaranteed annual subscription.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  }
+]

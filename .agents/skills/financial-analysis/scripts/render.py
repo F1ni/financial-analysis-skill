@@ -8,6 +8,7 @@ from decimal import Decimal
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+import terminology
 
 
 HEADING = re.compile(r"^(#{1,6}) (.+)$")
@@ -24,12 +25,12 @@ NUMBER = re.compile(r"([+\-−]?)(?:[$€£])?([+\-−]?)(\d+(?:,\d{3})*(?:\.\d+
 MISSING = {"—", "–", "-", "n/a", "unavailable", ""}
 
 
-def inline(value, cite=None):
+def inline(value, cite=None, plain=escape):
     """Escape text and recognise the small set of inline report elements."""
     parts = []
     end = 0
     for match in INLINE.finditer(value):
-        parts.append(escape(value[end:match.start()]))
+        parts.append(plain(value[end:match.start()]))
         label, url, bold, emphasis, code = match.groups()
         if url is not None:
             try:
@@ -45,13 +46,13 @@ def inline(value, cite=None):
             else:
                 parts.append(inline(label))
         elif bold is not None:
-            parts.append(f"<strong>{inline(bold, cite)}</strong>")
+            parts.append(f"<strong>{inline(bold, cite, plain)}</strong>")
         elif emphasis is not None:
-            parts.append(f"<em>{inline(emphasis, cite)}</em>")
+            parts.append(f"<em>{inline(emphasis, cite, plain)}</em>")
         else:
             parts.append(f"<code>{escape(code)}</code>")
         end = match.end()
-    parts.append(escape(value[end:]))
+    parts.append(plain(value[end:]))
     return re.sub(r'(</sup>)\s*·\s*(?=<sup class="citation">)', r"\1 ", "".join(parts))
 
 
@@ -284,7 +285,8 @@ def render_chart(spec, table):
 
 
 class Report:
-    def __init__(self):
+    def __init__(self, terms=None):
+        self.terms = terms
         self.headings = []
         self.ids = {"report-content", "reference-index"}
         self.references = {}
@@ -301,7 +303,9 @@ class Report:
                 f'aria-label="{description}" title="{description}">{number}</a></sup>')
 
     def text(self, value):
-        return inline(value, None if self.in_sources else self.cite)
+        if self.in_sources:
+            return inline(value)
+        return inline(value, self.cite, self.terms.plain if self.terms else escape)
 
     def source_index(self):
         if not self.references:
@@ -432,6 +436,12 @@ class Report:
         return "\n".join(result)
 
     def render(self, markdown, css):
+        markdown, entries = terminology.unpack(markdown)
+        if entries:
+            self.terms = terminology.Terms(entries)
+            for i in range(len(entries)):
+                self.ids.update((f"term-{i}", f"meaning-{i}", f"meaning-{i}-name", f"meaning-{i}-text"))
+            css += "\n" + Path(__file__).with_name("glossary.css").read_text(encoding="utf-8")
         lines = markdown.strip().splitlines()
         if not lines or not lines[0].startswith("# "):
             raise ValueError("Start the Markdown report with a level-one title.")
@@ -440,6 +450,12 @@ class Report:
                       if HEADING.fullmatch(line)), len(lines))
         introduction = self.blocks(lines[1:start])
         body = self.blocks(lines[start:])
+        if entries:
+            heading = self.heading(2, terminology.TITLE)
+            anchor = self.headings[-1][2]
+            introduction += (f'<p class="lookup">Dotted terms have quick definitions. '
+                             f'<a href="#{anchor}">Financial glossary</a></p>')
+            body += "\n" + heading + self.terms.glossary()
         sources = self.source_index()
         if sources:
             self.headings.append((2, "Source index", "reference-index"))

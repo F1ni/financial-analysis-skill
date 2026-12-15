@@ -1,0 +1,31 @@
+[
+  {
+    "term": "Original equipment manufacturer",
+    "aliases": [
+      "OEM",
+      "OEMs",
+      "original equipment manufacturers"
+    ],
+    "short": "A company that builds or markets a finished product using parts supplied by other firms.",
+    "detail": "Fabrinet manufactures components for these companies. Their production schedules affect its factory orders.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871025000023/fn-20250328.htm"
+  },
+  {
+    "term": "Customer warrant",
+    "aliases": [
+      "customer warrants"
+    ],
+    "short": "A right granted to a customer to buy shares at a specified price under agreed conditions.",
+    "detail": "Fabrinet records the value earned under this arrangement as a reduction in sales. The customer receives a share purchase right rather than a cash rebate.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871025000023/fn-20250328.htm"
+  },
+  {
+    "term": "Customer concentration",
+    "aliases": [
+      "buyer concentration"
+    ],
+    "short": "How much of a company’s sales comes from a small number of buyers.",
+    "detail": "A change in one large buyer’s orders can affect the whole company. The reporting threshold determines which buyers count.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871025000023/fn-20250328.htm"
+  }
+]

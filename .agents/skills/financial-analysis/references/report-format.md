@@ -1,6 +1,25 @@
-# Render a research report
+# Publish a research report
 
-Write the report once in UTF-8 Markdown. From the repository root, run:
+Follow [the scope and mode contract](modes.md). Create one UTF-8 working draft with a title, research date and period, the complete shared analysis, and optional Beginner insights. Omit mode labels and the generated glossary from the draft. Run these commands from the repository root, substituting the actual paths and request.
+
+```powershell
+python .agents/skills/financial-analysis/scripts/publish.py draft.md --audit --require "working capital"
+python .agents/skills/financial-analysis/scripts/publish.py draft.md --scope initial --mode both --terms terms.json --out research/company/YYYY-MM-DD-period
+```
+
+Use `--mode beginner` (default), `normal` or `both`. Set `--scope initial`, `update` or `follow-up` to match the analysis already written. The publisher adds the edition and scope and creates separate suffixed Markdown and HTML files. Use `--glossary auto` (default), `on` or `off`. Only include `--terms` when there are additions or overrides. Both editions share the body. Never hide analysis in a teaching block. Inspect the outputs for omissions, formatting and accidental exercises.
+
+## Terminology audit
+
+Use `--domain chips`, `advertising` or `lending` when appropriate. Repeat for mixed businesses. General vocabulary is always available. Run `--audit` before publishing educational reports. The scan suggests unrecognised acronyms, hyphenated phrases and likely specialised expressions. It reads prose and table labels, skipping citations, code and chart replicas. It deliberately makes no guesses about definitions. Inspect headings, statement labels and the prose for unfamiliar terms it missed, including single words, issuer-defined measures and homonyms. Ignore irrelevant suggestions. Pass repeated `--require "phrase"` options for important glossary terms in both audit and publication. Resolve any missing or unused terms.
+
+Use the [shared vocabulary](glossary.json) for established meanings. Supply report-specific definitions in a local JSON list with the same fields. Use plain single-line strings, a credible HTTPS source and aliases actually used in the text. An identical canonical title overrides its definition and keeps existing aliases. A conflicting alias across titles is an error. Avoid ambiguous abbreviations. Reusable entries should apply across issuers. Keep differences in actual accounting policy in the shared analysis, even for Normal.
+
+The publisher saves a readable, alphabetised glossary and its sources plus lookup metadata inside Markdown. Keep this snapshot intact. HTML uses native buttons or direct glossary jumps, requires no network for explanations and keeps definition links separate from the financial source index.
+
+## Render an archive or legacy report
+
+To render existing Markdown without reselecting terminology, run:
 
 ```powershell
 python .agents/skills/financial-analysis/scripts/render.py research/<company>/<dated-report>.md
@@ -20,12 +39,12 @@ The command protects existing HTML. Use `--replace` only when intentionally rege
 - Use paragraphs, bold, italic, inline code, single-line list items, pipe tables, and inline links. Use `---:` for numeric columns. This is a defined report format with no raw HTML, images, or general-purpose Markdown extensions.
 - Keep source links in Markdown beside the claims they support. HTML assigns a number to each source URL and links citations to the source index. The index retains the supplied document and section labels. Links in a dedicated Sources, Core sources, or References section stay as written.
 - Calculate comparisons and worked examples with the Financial Analysis Skill before writing. Keep the results in the Markdown so both formats show the same figures and AI readers can reuse them.
-- Use the following blockquote for a worked example. The HTML opens it by default and readers can collapse it. Prefix each line, including Markdown table rows and chart declarations inside the example, with `>`.
+- Use the following quoted block only for an optional explanatory insight. HTML opens it by default. Prefix every line with `>` and separate it from other blocks with blank lines. In a publication draft keep tables, charts, citations, headings, unique evidence and reconciliations outside it. Legacy Markdown with nested graphics still renders directly.
 
 ```markdown
-> [!LEARN] Where each $100 of revenue goes
+> [!LEARN] Why the higher margin creates room to invest
 >
-> Show the calculation, then tie it to the company and explain the limitations.
+> In this fictional example, operating profit rose from $16 to $20 per $100 of sales. That leaves more room for new product costs or weaker demand. The improvement alone cannot tell us whether selling prices rose or costs fell.
 ```
 
 Use `**Takeaway.**`, `**Assumption.**`, `**Early signal.**`, or `**Milestone.**` at the start of a paragraph when its existing text merits a callout. For a short causal diagram, add a comment within the relevant scenario. The prose remains the explanation.
@@ -35,6 +54,8 @@ Use `**Takeaway.**`, `**Assumption.**`, `**Early signal.**`, or `**Milestone.**`
 ```
 
 ## Financial table presentation
+
+For comparable quarterly tables use distinct prior-year, previous-quarter, latest, YoY and QoQ columns. Put percentage changes, pp or explicitly labelled absolute changes in the table itself. Use the calculator before writing cells. Annual tables use YoY. Keep totals, comparisons and units out of chart selections unless directly relevant.
 
 Place an optional one-line comment before a table to identify the latest period, select up to four material rows for an overview, or mark the beginning of a row group. The renderer uses the exact labels and numbers from the table. Pick metrics that fit the company's economics. Each field is optional, and an overview needs a latest column. Designate forecast and estimates tables with `"status":"forecast"`.
 

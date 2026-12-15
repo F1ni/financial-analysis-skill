@@ -1,0 +1,29 @@
+[
+  {
+    "term": "AI cloud",
+    "aliases": [
+      "AI cloud business"
+    ],
+    "short": "A service that lets customers use remote computing resources for artificial intelligence tasks.",
+    "detail": "The provider can spend heavily on equipment before customers start paying to use it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926013946/tm266173d1_ex99-1.htm"
+  },
+  {
+    "term": "Deferred revenue",
+    "aliases": [
+      "unearned revenue"
+    ],
+    "short": "Amounts billed or received for goods or services a business still owes its customers.",
+    "detail": "Cash received in advance can lift operating cash flow before the business records the related sales.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926013946/tm266173d1_ex99-1.htm"
+  },
+  {
+    "term": "Convertible notes",
+    "aliases": [
+      "convertible note"
+    ],
+    "short": "Loans that can convert into shares under specified conditions.",
+    "detail": "They raise cash now. Future repayment can use cash, and issuing shares can reduce existing owners’ percentage stakes.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926013946/tm266173d1_ex99-1.htm"
+  }
+]

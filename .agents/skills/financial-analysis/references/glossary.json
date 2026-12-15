@@ -1,0 +1,1374 @@
+[
+  {
+    "term": "Accounts payable",
+    "aliases": [
+      "accounts payable",
+      "trade payables"
+    ],
+    "short": "Amounts still owed to suppliers for goods or services already received.",
+    "detail": "Paying suppliers later can temporarily increase operating cash flow.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/R17.htm"
+  },
+  {
+    "term": "Accounts receivable",
+    "aliases": [
+      "receivables",
+      "accounts receivable"
+    ],
+    "short": "Amounts customers owe for goods or services already provided.",
+    "detail": "Rising balances may reflect higher sales or slower collection.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Accrued liabilities",
+    "aliases": [
+      "accrued liabilities",
+      "accrued and other liabilities",
+      "accrued liability"
+    ],
+    "short": "Costs already incurred but still unpaid, such as wages owed to employees.",
+    "detail": "A combined line for accrued and other liabilities can also include other obligations.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Ad impression",
+    "aliases": [
+      "ad impressions",
+      "impressions",
+      "ad impression"
+    ],
+    "short": "One delivery of an advertisement. One person can receive several impressions.",
+    "detail": "The count alone says little about clicks or purchases.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "scope": "advertising"
+  },
+  {
+    "term": "Amortisation of intangible assets",
+    "aliases": [
+      "acquired intangibles amortisation",
+      "acquired intangibles amortization",
+      "amortisation of acquired intangible assets",
+      "amortisation of acquired intangibles",
+      "amortization of acquired intangibles",
+      "amortization of acquired intangible assets",
+      "amortisation of acquisition-related intangibles",
+      "amortization of acquisition-related intangibles",
+      "amortisation of intangible assets",
+      "amortization of intangible assets"
+    ],
+    "short": "Spreading the recorded cost of a nonphysical asset, such as purchased technology, over its estimated useful life.",
+    "detail": "The charge can continue for years after the purchase.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/"
+  },
+  {
+    "term": "Analyst consensus",
+    "aliases": [
+      "consensus",
+      "analyst consensus"
+    ],
+    "short": "A summary of several analysts’ forecasts, often their average.",
+    "detail": "A meaningful comparison uses estimates made before the release on the same accounting basis.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1742912/000138713122008490/filename1.htm"
+  },
+  {
+    "term": "Annualised rate",
+    "aliases": [
+      "annualised",
+      "annualized"
+    ],
+    "short": "A shorter period’s rate expressed on a yearly basis.",
+    "detail": "The actual full-year outcome can differ if conditions change.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm"
+  },
+  {
+    "term": "Artificial intelligence accelerator",
+    "aliases": [
+      "AI accelerator",
+      "AI accelerators",
+      "artificial intelligence accelerator",
+      "artificial intelligence accelerators"
+    ],
+    "short": "Hardware designed to speed up the calculations used in artificial intelligence.",
+    "detail": "The software and memory around the chip also affect how much work it can do.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Asset yield",
+    "aliases": [
+      "asset yields",
+      "asset yield"
+    ],
+    "short": "Interest earned relative to the average amount invested in loans and other earning assets.",
+    "detail": "A higher yield can reflect greater credit risk.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Available-for-sale securities",
+    "aliases": [
+      "available-for-sale securities"
+    ],
+    "short": "Investments that can be sold before maturity. Their market value can change before the company needs the money.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Average price per ad",
+    "aliases": [
+      "average price per ad",
+      "average ad price"
+    ],
+    "short": "The revenue earned per advertisement on average, often calculated as advertising revenue divided by ads delivered.",
+    "detail": "A shift toward different countries or ad formats can change the average even without a change in comparable prices.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "scope": "advertising"
+  },
+  {
+    "term": "Average selling price (ASP)",
+    "aliases": [
+      "average selling price",
+      "average selling prices",
+      "ASP"
+    ],
+    "short": "Sales revenue divided by the number of units sold for the same set of products.",
+    "detail": "Selling more high-priced models can lift the average without increasing any individual price.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Balance sheet",
+    "aliases": [
+      "balance sheet",
+      "balance sheets"
+    ],
+    "short": "A snapshot of what a company owns and owes on a particular date.",
+    "detail": "The difference between assets and liabilities is the owners’ equity on the books.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Basis point (bp)",
+    "aliases": [
+      "basis point",
+      "basis points",
+      "bps"
+    ],
+    "short": "One hundredth of a percentage point. A change of 100 basis points equals one percentage point.",
+    "detail": "",
+    "source": "https://www.federalreserve.gov/regreform/reform-glossary.htm"
+  },
+  {
+    "term": "Capital expenditure (CapEx)",
+    "aliases": [
+      "capital expenditure",
+      "capital expenditures",
+      "capex",
+      "equipment and property purchases",
+      "property and equipment purchases"
+    ],
+    "short": "Spending on long-lived assets such as buildings and equipment.",
+    "detail": "Some companies include principal payments on equipment leases in this total.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+  },
+  {
+    "term": "Capitalised internal-use software",
+    "aliases": [
+      "capitalised internal-use software",
+      "capitalised software"
+    ],
+    "short": "Qualifying spending on software a business builds for its own operations and records as an asset.",
+    "detail": "The cost is spread through earnings over time even though the business may pay developers now.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Cash burn",
+    "aliases": [
+      "cash burn",
+      "burn rate",
+      "cash burn rate",
+      "net burn rate"
+    ],
+    "short": "How quickly a business uses up cash over a period.",
+    "detail": "Gross burn counts spending. Net burn deducts incoming cash. Treatment of investment spending varies.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1175151/000110465926077808/tm263197d8_ars.pdf"
+  },
+  {
+    "term": "Cash equivalents",
+    "aliases": [
+      "cash equivalents",
+      "cash and cash equivalents"
+    ],
+    "short": "Short-term investments readily convertible to a known amount of cash with very little risk of a change in value.",
+    "detail": "The combined cash and equivalents balance includes cash itself.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+  },
+  {
+    "term": "Cash flow",
+    "aliases": [
+      "cash flow",
+      "cash flows",
+      "cashflow",
+      "cashflows"
+    ],
+    "short": "Money moving into or out of a business during a period.",
+    "detail": "Net cash flow is cash received less cash paid. The cash balance shows what remains at a point in time.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+  },
+  {
+    "term": "Cash flow from operations (CFO)",
+    "aliases": [
+      "operating cash flow",
+      "operating cash flows",
+      "cash from operations",
+      "operating cash inflow",
+      "operating cash outflow",
+      "operating cash",
+      "cash flow from operations",
+      "cash flows from operating activities",
+      "cash flow from operating activities"
+    ],
+    "short": "Cash received through operations less cash paid out for them over a period.",
+    "detail": "Collection and payment dates can make it differ from reported profit.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Cash flow statement",
+    "aliases": [
+      "cash flow statement",
+      "statement of cash flows",
+      "cash flow statements",
+      "statements of cash flows"
+    ],
+    "short": "A report of cash movements from operations, investing and financing over a period.",
+    "detail": "The period shown may cover several quarters together.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+  },
+  {
+    "term": "Cash runway",
+    "aliases": [
+      "cash runway"
+    ],
+    "short": "How long available cash could last at a given rate of use.",
+    "detail": "Available cash divided by monthly net cash use gives months of runway if cash use stays positive and steady.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1293971/000119312523004114/d432367dex991.htm"
+  },
+  {
+    "term": "Central processing unit (CPU)",
+    "aliases": [
+      "CPUs",
+      "CPU",
+      "central processing unit"
+    ],
+    "short": "The general-purpose processor that runs instructions and coordinates tasks in a computer.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Charge-offs and net charge-offs",
+    "aliases": [
+      "charge-off",
+      "charge-offs",
+      "net charge-offs",
+      "net charge-off",
+      "charge off",
+      "charge offs"
+    ],
+    "short": "A charge-off records a loan amount the lender considers uncollectible. Net charge-offs subtract money recovered on earlier write-offs.",
+    "detail": "Loss rates often use average loan balances and express losses at an annual pace.",
+    "source": "https://www.federalreserve.gov/releases/Chargeoff/default.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Consolidated results",
+    "aliases": [
+      "consolidated",
+      "consolidated results"
+    ],
+    "short": "Results for a parent company and the businesses it controls, presented as one group.",
+    "detail": "Transactions within the group are removed to avoid counting them twice.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Content delivery network (CDN)",
+    "aliases": [
+      "content delivery network",
+      "CDN"
+    ],
+    "short": "A network of servers that stores copies of web content closer to visitors.",
+    "detail": "Serving a copy nearby can reduce loading time and the work required from the original server.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Contribution margin",
+    "aliases": [
+      "contribution margin",
+      "contribution margins"
+    ],
+    "short": "The amount left after costs that vary with sales volume, often expressed as a share of sales.",
+    "detail": "The costs assigned to a segment and the revenue used in the calculation can differ by company.",
+    "source": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin"
+  },
+  {
+    "term": "Convertible notes",
+    "aliases": [
+      "convertible notes",
+      "convertible senior notes",
+      "convertible note"
+    ],
+    "short": "Debt that can convert into shares or their cash equivalent under agreed conditions.",
+    "detail": "Settlement in shares can dilute existing owners. Cash settlement uses funds that could otherwise support the business.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Credit default",
+    "aliases": [
+      "defaults",
+      "default rate",
+      "loan default"
+    ],
+    "short": "Failure to meet the terms of a loan, such as missing required payments.",
+    "detail": "The number of missed payments that triggers default varies by agreement.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Current assets",
+    "aliases": [
+      "current assets"
+    ],
+    "short": "Cash and resources expected to turn into cash or be used within a year or the normal business cycle, whichever is longer.",
+    "detail": "",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Current liabilities",
+    "aliases": [
+      "current liabilities"
+    ],
+    "short": "Obligations due within a year or the normal business cycle, whichever is longer.",
+    "detail": "",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Customer concentration",
+    "aliases": [
+      "customer concentration"
+    ],
+    "short": "How much of a company’s business depends on a small number of customers.",
+    "detail": "Losing a major account can have an outsized impact.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Debt maturity",
+    "aliases": [
+      "debt maturity"
+    ],
+    "short": "The date when a borrower must repay the remaining amount of a debt.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Deferred revenue",
+    "aliases": [
+      "deferred revenue",
+      "unearned revenue"
+    ],
+    "short": "Amounts billed or received for goods or services that the company still owes its customers.",
+    "detail": "Delivering the goods or services usually reduces this liability and turns the amount into revenue.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Deferred tax asset (DTA)",
+    "aliases": [
+      "deferred tax assets",
+      "deferred tax asset",
+      "DTA"
+    ],
+    "short": "A potential reduction in future taxes from past losses, tax credits or differences in when costs or income count for tax.",
+    "detail": "The company may need sufficient future taxable profit to use it. A reduction in the allowance against this asset can boost current earnings without a cash receipt.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm"
+  },
+  {
+    "term": "Delinquency rate",
+    "aliases": [
+      "delinquency rate",
+      "delinquency rates",
+      "delinquency",
+      "delinquencies"
+    ],
+    "short": "The share of loans or balances overdue by a specified time.",
+    "detail": "Results depend on how late a payment must be, which loans remain on the books and whether the lender counts loans or money owed.",
+    "source": "https://www.federalreserve.gov/releases/Chargeoff/default.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Depreciation",
+    "aliases": [
+      "depreciation"
+    ],
+    "short": "Spreading the cost of physical assets over the time they are expected to be useful.",
+    "detail": "A longer estimated life can reduce annual expense without changing the purchase price.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Design win",
+    "aliases": [
+      "design win",
+      "design wins"
+    ],
+    "short": "A customer chooses a supplier’s component for a planned product.",
+    "detail": "Actual sales depend on whether the product launches and how many units sell.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Diluted earnings per share (EPS)",
+    "aliases": [
+      "diluted EPS",
+      "diluted earnings per share"
+    ],
+    "short": "Profit per common share after allowing for potential extra shares that would reduce earnings per share.",
+    "detail": "The calculation uses a time-weighted share count and adjusts profit when required.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Dilution",
+    "aliases": [
+      "dilution",
+      "dilutive"
+    ],
+    "short": "A fall in an investor’s percentage ownership when more shares are issued and the investor’s holding stays the same.",
+    "detail": "Company profit can grow faster than profit per share.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1810055/000149315226046581/formc.htm"
+  },
+  {
+    "term": "Distributor",
+    "aliases": [
+      "distributor",
+      "distributors"
+    ],
+    "short": "A business that buys products from a supplier and resells them to other customers.",
+    "detail": "Shipments to a distributor can rise before end customers buy more.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Dollar-based net retention",
+    "aliases": [
+      "dollar-based net retention",
+      "net retention",
+      "dollar-based net retention rate"
+    ],
+    "short": "How much revenue the same group of existing customers generates now compared with an earlier period.",
+    "detail": "A rate above 100% means expansion more than offset lost revenue. Companies differ in which customers and fees they include.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Earning assets",
+    "aliases": [
+      "earning assets",
+      "interest-earning assets"
+    ],
+    "short": "Loans and investments that earn income for a lender.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Earnings before interest and taxes (EBIT)",
+    "aliases": [
+      "EBIT",
+      "earnings before interest and taxes"
+    ],
+    "short": "Net income with interest and income tax effects reversed.",
+    "detail": "Other gains or losses outside operations can make this differ from operating income.",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Earnings before interest, taxes, depreciation and amortisation (EBITDA)",
+    "aliases": [
+      "EBITDA",
+      "earnings before interest taxes depreciation and amortisation",
+      "earnings before interest, taxes, depreciation and amortisation",
+      "earnings before interest, taxes, depreciation and amortization"
+    ],
+    "short": "A profit measure that reverses interest, income taxes and the expenses that spread asset costs over time.",
+    "detail": "It omits spending on equipment and changes in money tied up in inventory or unpaid customer bills. Adjusted EBITDA can exclude additional costs.",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Earnings per share (EPS)",
+    "aliases": [
+      "EPS",
+      "earnings per share",
+      "basic earnings per share",
+      "basic EPS"
+    ],
+    "short": "Profit attributable to common shareholders for each common share.",
+    "detail": "Basic EPS uses the weighted average share count over the period. Diluted EPS also accounts for certain potential shares.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/earnings-share"
+  },
+  {
+    "term": "Effective tax rate",
+    "aliases": [
+      "effective tax rate",
+      "effective income tax rate"
+    ],
+    "short": "Income tax expense divided by profit before tax, expressed as a percentage.",
+    "detail": "One-off tax benefits and small or negative pretax profits can make it misleading.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Embedded system",
+    "aliases": [
+      "embedded systems",
+      "embedded computing",
+      "embedded system"
+    ],
+    "short": "A computer built into another product, such as a car or a medical device, to perform specific tasks.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Export controls",
+    "aliases": [
+      "export controls",
+      "export restrictions"
+    ],
+    "short": "Government rules that restrict which products can be shipped to particular destinations or customers.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Fabless chip designer",
+    "aliases": [
+      "fabless"
+    ],
+    "short": "A company that designs chips and hires other companies to manufacture the silicon.",
+    "detail": "This reduces the need to build chip factories but makes access to suppliers essential.",
+    "source": "https://www.tsmc.com/english/aboutTSMC/company_profile",
+    "scope": "chips"
+  },
+  {
+    "term": "Fair value",
+    "aliases": [
+      "fair value",
+      "fair values",
+      "fair value accounting",
+      "fair value adjustments",
+      "fair value adjustment",
+      "loan marks"
+    ],
+    "short": "An estimate of the price an asset would fetch in an orderly sale between market participants at the measurement date.",
+    "detail": "Where no price is observable, estimates may use assumptions such as future repayments and market interest rates.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/"
+  },
+  {
+    "term": "Field-programmable gate array (FPGA)",
+    "aliases": [
+      "FPGA",
+      "FPGAs",
+      "field-programmable gate array"
+    ],
+    "short": "A chip whose internal circuits customers can configure after manufacture for a specific job.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Finance lease principal",
+    "aliases": [
+      "finance lease principal",
+      "lease principal",
+      "principal payments on finance leases"
+    ],
+    "short": "The part of a lease payment that reduces the amount owed for use of an asset.",
+    "detail": "Interest accounts for a separate part of the payment.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+  },
+  {
+    "term": "Financing cash flows",
+    "aliases": [
+      "financing cash flows",
+      "financing activities"
+    ],
+    "short": "Cash raised from or returned to providers of funding, such as lenders and shareholders.",
+    "detail": "Borrowing cash raises this figure. Repaying the amount borrowed reduces it.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Fiscal year (FY)",
+    "aliases": [
+      "fiscal year",
+      "fiscal years",
+      "FY",
+      "financial year"
+    ],
+    "short": "The period a company uses for annual reporting.",
+    "detail": "It can end outside December or include an extra week.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Form 10-K",
+    "aliases": [
+      "10-K",
+      "Form 10-K"
+    ],
+    "short": "Annual US filing covering the business, risks and audited financial statements.",
+    "detail": "Items 7 and 8 usually contain management’s discussion and the financial statements with notes.",
+    "source": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k"
+  },
+  {
+    "term": "Form 10-Q",
+    "aliases": [
+      "10-Q",
+      "Form 10-Q"
+    ],
+    "short": "A US filing with unaudited interim financial statements for each of the first three fiscal quarters.",
+    "detail": "Some columns cover a single quarter while others cover the year so far.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q"
+  },
+  {
+    "term": "Foundry",
+    "aliases": [
+      "foundries",
+      "foundry"
+    ],
+    "short": "A factory or company that manufactures chips from customers’ designs.",
+    "detail": "",
+    "source": "https://www.tsmc.com/english/aboutTSMC/company_profile",
+    "scope": "chips"
+  },
+  {
+    "term": "Free cash flow (FCF)",
+    "aliases": [
+      "free cash flow",
+      "FCF",
+      "free cash flows"
+    ],
+    "short": "Cash from operations left after specified investments, often purchases of property and equipment.",
+    "detail": "Companies differ in how they treat lease payments. Debt repayments may still be due.",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Funding costs",
+    "aliases": [
+      "funding costs",
+      "cost of funding",
+      "cost of funds"
+    ],
+    "short": "What a lender pays for money it uses to make loans, including interest on customer deposits.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Generally accepted accounting principles (GAAP)",
+    "aliases": [
+      "GAAP",
+      "generally accepted accounting principles",
+      "US GAAP",
+      "U.S. GAAP"
+    ],
+    "short": "The accounting rules used to prepare financial statements. US GAAP is the US framework.",
+    "detail": "",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Graphics processing unit (GPU)",
+    "aliases": [
+      "GPU",
+      "GPUs",
+      "graphics processing unit"
+    ],
+    "short": "A processor that performs many similar calculations at once, useful for graphics and AI.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Gross margin",
+    "aliases": [
+      "gross margin",
+      "gross margins",
+      "gross profit margin"
+    ],
+    "short": "The percentage of sales left after the costs directly assigned to goods or services sold.",
+    "detail": "Companies can classify similar costs differently, making direct comparisons difficult.",
+    "source": "https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf"
+  },
+  {
+    "term": "Gross profit",
+    "aliases": [
+      "gross profit"
+    ],
+    "short": "Revenue less the cost of goods or services sold, before expenses such as general administration.",
+    "detail": "",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Income statement",
+    "aliases": [
+      "income statement",
+      "income statements",
+      "statement of operations",
+      "statements of operations",
+      "operations statement"
+    ],
+    "short": "A record of revenue, expenses and profit or loss over a period.",
+    "detail": "Profit can include sales for which the customer has yet to pay.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Inference",
+    "aliases": [
+      "AI inference",
+      "model inference",
+      "inference workloads",
+      "inference costs"
+    ],
+    "short": "Running a trained model on new input, for example to generate an answer.",
+    "detail": "The cost per answer matters when a service handles many requests.",
+    "source": "https://www.amd.com/en/products/software/rocm.html",
+    "scope": "chips"
+  },
+  {
+    "term": "Inventory",
+    "aliases": [
+      "inventory",
+      "inventories",
+      "stock on hand"
+    ],
+    "short": "Materials, unfinished goods and finished products held for production or sale.",
+    "detail": "Building up inventory can tie up cash. Older products may lose value.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Inventory cycle",
+    "aliases": [
+      "inventory cycle"
+    ],
+    "short": "A pattern of building up stock and then using or selling it before reordering.",
+    "detail": "A supplier’s sales can fall even if demand for the finished product stays steady.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Inventory write-down",
+    "aliases": [
+      "inventory write-down",
+      "inventory write-downs"
+    ],
+    "short": "A reduction in the recorded value of stock a business no longer expects to sell for enough to cover its cost.",
+    "detail": "This can reduce profit before the goods are sold.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Investing cash flows",
+    "aliases": [
+      "investing cash flows",
+      "investing activities",
+      "cash flow from investing"
+    ],
+    "short": "Cash spent on or received from buying and selling long-term assets and investments.",
+    "detail": "",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+  },
+  {
+    "term": "Legal accrual",
+    "aliases": [
+      "legal accrual",
+      "accrued legal losses",
+      "legal accrual release"
+    ],
+    "short": "An estimated legal cost recorded when a loss is probable and can be reasonably estimated.",
+    "detail": "Reducing an earlier estimate can increase profit without bringing in cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+  },
+  {
+    "term": "Liabilities",
+    "aliases": [
+      "liability",
+      "liabilities"
+    ],
+    "short": "Obligations the business must settle, such as loans and amounts owed to suppliers.",
+    "detail": "",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Liquidity",
+    "aliases": [
+      "liquidity"
+    ],
+    "short": "For a company, the ability to meet payments as they come due.",
+    "detail": "Cash, the timing of receipts and access to financing all matter. For a security, liquidity instead concerns how readily it can be traded.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques"
+  },
+  {
+    "term": "Loan book",
+    "aliases": [
+      "loan book",
+      "loan portfolio"
+    ],
+    "short": "The collection of loans a lender holds at a given time.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Loan originations",
+    "aliases": [
+      "loan originations",
+      "originations",
+      "originating loans",
+      "origination volume",
+      "loan origination"
+    ],
+    "short": "New loans a lender arranges and makes during a period.",
+    "detail": "The lender may sell them or arrange them for a partner, so loan balances can grow more slowly.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Loan servicing",
+    "aliases": [
+      "servicing costs",
+      "loan servicing"
+    ],
+    "short": "Collecting repayments, maintaining loan records and handling overdue accounts.",
+    "detail": "A company may continue servicing a loan after selling it.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Loan underwriting",
+    "aliases": [
+      "loan underwriting",
+      "underwriting"
+    ],
+    "short": "Assessing whether a borrower can repay and deciding whether and on what terms to lend.",
+    "detail": "",
+    "source": "https://www.fdic.gov/resources/bankers/affordable-mortgage-lending-center/guide/part-1-docs/glossary-and-terms.pdf",
+    "scope": "lending"
+  },
+  {
+    "term": "Loan vintage",
+    "aliases": [
+      "loan vintage",
+      "loan vintages"
+    ],
+    "short": "A group of loans made in the same period.",
+    "detail": "Comparing groups at the same age gives them equal time to develop payment problems.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Management guidance",
+    "aliases": [
+      "guidance",
+      "management outlook",
+      "earnings guidance"
+    ],
+    "short": "Management’s own estimate of future results, often given as a range.",
+    "detail": "It reflects the assumptions and information available when issued.",
+    "source": "https://www.sec.gov/Archives/edgar/data/933738/000119312504053483/dex997.htm"
+  },
+  {
+    "term": "Manufacturing yield",
+    "aliases": [
+      "manufacturing yield",
+      "wafer yield",
+      "production yields",
+      "manufacturing yields"
+    ],
+    "short": "The share of manufactured units that meet the required specifications.",
+    "detail": "Fewer usable chips per wafer can raise the cost per good chip.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Market capitalisation",
+    "aliases": [
+      "market capitalisation",
+      "market capitalization",
+      "market cap"
+    ],
+    "short": "The market value of a company’s outstanding shares.",
+    "detail": "For one share class, multiply the share price by the number of shares outstanding.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization"
+  },
+  {
+    "term": "Marketable securities",
+    "aliases": [
+      "marketable securities"
+    ],
+    "short": "Investments that can be sold in a market, such as tradable bonds.",
+    "detail": "Their sale value can change before the company needs the cash.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+  },
+  {
+    "term": "Net income",
+    "aliases": [
+      "net income",
+      "net profit",
+      "net loss",
+      "net earnings"
+    ],
+    "short": "Profit or loss after expenses, interest and income taxes.",
+    "detail": "A tax benefit can lift profit even if the underlying business is unchanged.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Net interest income (NII)",
+    "aliases": [
+      "net interest income",
+      "NII"
+    ],
+    "short": "Interest earned on loans and investments less interest paid on deposits and other borrowing.",
+    "detail": "This amount comes before credit losses and staff costs.",
+    "source": "https://www.fdic.gov/analysis/quarterly-banking-profile/fdic-quarterly/2023-vol17-1/fdic-v17n1-4q2022.pdf",
+    "scope": "lending"
+  },
+  {
+    "term": "Net interest margin (NIM)",
+    "aliases": [
+      "net interest margin",
+      "NIM"
+    ],
+    "short": "Interest earned less interest paid, divided by average interest-earning assets and usually shown as an annual percentage.",
+    "detail": "A larger loan book can raise interest income even as the margin falls.",
+    "source": "https://www.fdic.gov/analysis/quarterly-banking-profile/fdic-quarterly/2023-vol17-1/fdic-v17n1-4q2022.pdf",
+    "scope": "lending"
+  },
+  {
+    "term": "Non-GAAP measures",
+    "aliases": [
+      "non-GAAP",
+      "adjusted profit",
+      "adjusted earnings",
+      "adjusted operating income",
+      "adjusted operating margin",
+      "adjusted net revenue",
+      "adjusted net income"
+    ],
+    "short": "Figures a company calculates by changing what a standard accounting measure includes.",
+    "detail": "Two companies can use the same label while excluding different costs.",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Noncash adjustments",
+    "aliases": [
+      "noncash adjustments",
+      "noncash expense"
+    ],
+    "short": "Items that change reported profit without an equivalent current cash payment or receipt.",
+    "detail": "For example, depreciation reduces reported profit after equipment has been purchased.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Noninterest expense",
+    "aliases": [
+      "noninterest expense",
+      "non-interest expense",
+      "noninterest expenses"
+    ],
+    "short": "Costs of running a lender other than interest, such as pay, marketing and technology expenses.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Operating expenses",
+    "aliases": [
+      "operating expenses"
+    ],
+    "short": "Costs of running the business. Where gross profit is shown separately, these typically include research, sales and administration expenses.",
+    "detail": "The cost of goods sold has already reduced gross profit.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Operating income",
+    "aliases": [
+      "operating income",
+      "income from operations",
+      "operating profit",
+      "operating loss"
+    ],
+    "short": "Profit or loss from running the business, before income tax and items outside operations.",
+    "detail": "Interest is central to a lender’s business, so this measure is less useful for comparing lenders with manufacturers.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Operating leverage",
+    "aliases": [
+      "operating leverage"
+    ],
+    "short": "The effect of fixed operating costs on how strongly profit responds to changes in sales.",
+    "detail": "When fixed costs stay level, extra sales can lift profit faster than revenue. Falling sales can have the opposite effect.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/company-analysis-past-and-present"
+  },
+  {
+    "term": "Operating margin",
+    "aliases": [
+      "operating margin",
+      "operating margins",
+      "operating profit margin"
+    ],
+    "short": "The share of revenue left as operating profit.",
+    "detail": "A higher margin leaves more profit from each dollar of sales, provided the accounting basis is consistent.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Operating segment",
+    "aliases": [
+      "operating segment",
+      "reportable segment",
+      "reportable segments",
+      "operating segments",
+      "business segment",
+      "business segments"
+    ],
+    "short": "A part of a business whose results management reviews separately when deciding how to allocate resources.",
+    "detail": "Companies may group similar activities together in published results.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/"
+  },
+  {
+    "term": "Percentage point (pp)",
+    "aliases": [
+      "percentage point",
+      "percentage points",
+      "pp"
+    ],
+    "short": "The arithmetic difference between percentages, expressed in points.",
+    "detail": "A move from 4% to 5% is a rise of one percentage point.",
+    "source": "https://www.federalreserve.gov/regreform/reform-glossary.htm"
+  },
+  {
+    "term": "Pretax income",
+    "aliases": [
+      "pretax income",
+      "pre-tax income",
+      "income before taxes"
+    ],
+    "short": "Profit or loss before deducting income tax or adding a tax benefit.",
+    "detail": "",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Price protection",
+    "aliases": [
+      "price protection"
+    ],
+    "short": "An agreement to compensate a reseller if the supplier cuts prices on covered inventory.",
+    "detail": "Expected credits can reduce the sales a supplier records.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Price-to-earnings ratio (P/E)",
+    "aliases": [
+      "P/E",
+      "P/E ratio",
+      "price-to-earnings ratio",
+      "price-earnings ratio",
+      "forward P/E",
+      "trailing P/E"
+    ],
+    "short": "The share price divided by earnings per share.",
+    "detail": "Forward figures use estimates. Different earnings definitions can distort comparisons. A low multiple alone cannot establish that a stock is cheap.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/price-earnings-pe-ratio"
+  },
+  {
+    "term": "Product mix",
+    "aliases": [
+      "product mix",
+      "sales mix",
+      "segment mix"
+    ],
+    "short": "The relative amounts of different products or businesses making up total sales.",
+    "detail": "A shift towards more profitable products can lift the overall margin.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Provision for credit losses",
+    "aliases": [
+      "provision for credit losses",
+      "loan loss provisions",
+      "loan loss provision",
+      "provisions for credit losses"
+    ],
+    "short": "An expense that updates the amount set aside in the accounts for expected losses on credit.",
+    "detail": "It can fall or reverse if expectations improve. Some loans reflect credit losses through changes in value instead.",
+    "source": "https://www.fdic.gov/system/files/2024-08/2020-12-051-gloss.pdf"
+  },
+  {
+    "term": "Purchase commitments",
+    "aliases": [
+      "purchase commitments",
+      "purchasing obligations",
+      "purchase commitment",
+      "unconditional purchase obligations"
+    ],
+    "short": "Agreements to buy goods or services in the future.",
+    "detail": "Firm orders can secure supply but leave the company paying for more than it needs if demand falls.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Quarter over quarter (QoQ)",
+    "aliases": [
+      "quarter over quarter",
+      "quarter-over-quarter",
+      "QoQ",
+      "sequentially"
+    ],
+    "short": "A comparison of one quarter with the immediately preceding quarter.",
+    "detail": "Seasonal changes can make this differ sharply from the year-over-year comparison.",
+    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf"
+  },
+  {
+    "term": "Reconciliation",
+    "aliases": [
+      "reconciliation",
+      "reconciliations"
+    ],
+    "short": "A breakdown showing how individual adjustments take one figure to another.",
+    "detail": "It makes recurring exclusions easier to spot.",
+    "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Recurring revenue",
+    "aliases": [
+      "recurring revenue"
+    ],
+    "short": "Sales expected to repeat as customers continue paying for a service.",
+    "detail": "Contracts may expire or shrink. A one-off increase in traffic may lift sales without increasing the amount likely to recur.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Remaining performance obligations (RPO)",
+    "aliases": [
+      "remaining performance obligations",
+      "RPO"
+    ],
+    "short": "The part of contracted sales a company has yet to earn by delivering goods or services.",
+    "detail": "This can include amounts already billed and amounts to be billed later. Timing and contract terms affect how much becomes revenue each year.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Research and development (R&D)",
+    "aliases": [
+      "R&D",
+      "research and development"
+    ],
+    "short": "Work to create or improve products and technology.",
+    "detail": "Spending today can support future sales, but does not guarantee a successful launch.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Restructuring charge",
+    "aliases": [
+      "restructuring charge",
+      "restructuring charges"
+    ],
+    "short": "A cost of reorganising operations, such as severance for employees leaving the company.",
+    "detail": "Frequent reorganisations can make this cost more persistent than it appears.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Revenue",
+    "aliases": [
+      "revenue",
+      "revenues"
+    ],
+    "short": "Income earned from ordinary business activities, such as selling products or providing services.",
+    "detail": "A sale can count as revenue before the customer pays. A lender’s net revenue can already reflect its interest costs.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Revenue recognition",
+    "aliases": [
+      "revenue recognition"
+    ],
+    "short": "The rules for when a sale enters the accounts and how much revenue the seller records.",
+    "detail": "Delivery, customer acceptance and cash collection can occur at different times.",
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/"
+  },
+  {
+    "term": "Revolving credit facility",
+    "aliases": [
+      "revolving credit facility",
+      "revolving credit agreement",
+      "revolving credit line",
+      "revolver"
+    ],
+    "short": "A borrowing arrangement the company can draw on, repay and reuse within an agreed limit and terms.",
+    "detail": "Unused capacity is neither cash on hand nor debt already borrowed.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Segment operating margin",
+    "aliases": [
+      "segment operating margin"
+    ],
+    "short": "Operating profit attributed to a business unit divided by its revenue, expressed as a percentage.",
+    "detail": "Shared costs may be excluded, so the group margin can be much lower.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Semi-custom chip",
+    "aliases": [
+      "semi-custom"
+    ],
+    "short": "A chip combining existing designs with features tailored to a particular customer, such as a console maker.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Share repurchases",
+    "aliases": [
+      "share repurchases",
+      "stock repurchases",
+      "share buybacks",
+      "stock buybacks",
+      "buybacks",
+      "share repurchase",
+      "stock repurchase",
+      "buyback"
+    ],
+    "short": "A company buys back its own shares.",
+    "detail": "New shares issued to employees can offset the reduction in shares outstanding.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Shareholders’ equity",
+    "aliases": [
+      "shareholders’ equity",
+      "shareholders' equity",
+      "stockholders’ equity",
+      "stockholders' equity",
+      "shareholder equity"
+    ],
+    "short": "The accounting value left for owners after deducting liabilities from assets.",
+    "detail": "The market may value the company’s shares differently.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Stock-based compensation (SBC)",
+    "aliases": [
+      "stock-based compensation",
+      "share-based compensation",
+      "share compensation",
+      "equity compensation",
+      "SBC"
+    ],
+    "short": "Pay linked to company shares, such as share awards or options.",
+    "detail": "It can reduce reported profit without an immediate cash payment. Issuing more shares can reduce existing owners’ percentage stakes.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Subscription revenue",
+    "aliases": [
+      "subscription revenue"
+    ],
+    "short": "Sales earned by providing ongoing access to a service for a fee.",
+    "detail": "A customer may pay in advance. The provider generally earns the fixed fee over the period it provides access.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Switching costs",
+    "aliases": [
+      "switching costs",
+      "switching cost"
+    ],
+    "short": "Time, money or disruption a customer faces when changing suppliers.",
+    "detail": "Examples include rewriting software and testing replacement components.",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+  },
+  {
+    "term": "Tax valuation allowance release",
+    "aliases": [
+      "valuation allowance release",
+      "tax allowance release",
+      "release of the valuation allowance"
+    ],
+    "short": "The company now expects to use more future tax savings, so it reduces an earlier accounting deduction against them.",
+    "detail": "This can lift profit without a matching cash receipt.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm"
+  },
+  {
+    "term": "Total capital ratio",
+    "aliases": [
+      "total capital ratio",
+      "total risk-based capital ratio"
+    ],
+    "short": "Capital that qualifies under banking rules divided by assets and other exposures weighted for risk.",
+    "detail": "A bank subsidiary and its parent group can report different ratios.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Training an AI model",
+    "aliases": [
+      "AI training",
+      "training models",
+      "model training"
+    ],
+    "short": "Teaching a model patterns by adjusting it repeatedly using examples.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Wafer",
+    "aliases": [
+      "wafer",
+      "wafers"
+    ],
+    "short": "A thin disc of material, usually silicon, on which many chips are manufactured together.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "scope": "chips"
+  },
+  {
+    "term": "Warehouse funding",
+    "aliases": [
+      "warehouse funding",
+      "warehouse facilities",
+      "warehouse facility"
+    ],
+    "short": "Short-term borrowing a lender uses to finance loans, often until they can be sold.",
+    "detail": "If renewal becomes expensive, the lender may have to slow new lending.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+    "scope": "lending"
+  },
+  {
+    "term": "Weighted-average basic shares",
+    "aliases": [
+      "weighted-average basic shares"
+    ],
+    "short": "Shares outstanding during a period, weighted by how long each was outstanding. Shares issued late in a quarter have less effect on that quarter’s average.",
+    "detail": "",
+    "source": "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm"
+  },
+  {
+    "term": "Working capital",
+    "aliases": [
+      "working capital",
+      "net working capital"
+    ],
+    "short": "Current assets minus current liabilities. It compares short-term resources with amounts due soon.",
+    "detail": "Operating working capital often excludes cash and borrowing. Increases can tie up cash in inventory or customer bills.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+  },
+  {
+    "term": "Year over year (YoY)",
+    "aliases": [
+      "year over year",
+      "year-over-year",
+      "YoY"
+    ],
+    "short": "A comparison with the same period a year earlier.",
+    "detail": "For a positive starting value, percentage growth equals the change divided by the earlier value, multiplied by 100.",
+    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf"
+  }
+]
