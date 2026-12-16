@@ -1,11 +1,11 @@
-.word,.word-link{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;text-decoration:underline dotted var(--accent);text-underline-offset:.22em;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.word,.meaning{display:none}
-.lookup{color:var(--muted);font-size:.9rem}
-.word:hover,.word-link:hover{color:var(--accent)}
+.word,.word-link{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;text-decoration:underline dotted color-mix(in srgb,var(--accent) 48%,transparent);text-underline-offset:.24em;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.word,.meaning,.word-plain{display:none}
+.lookup{color:var(--muted);font-size:.84rem}
+.word:hover,.word-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .word:focus-visible,.meaning button:focus-visible,.entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.entry{border-top:1px solid var(--rule);padding:.65rem 0;scroll-margin-top:1rem;break-inside:avoid}
+.entry{border-top:1px solid var(--rule);padding:.62rem 0;scroll-margin-top:1rem;break-inside:avoid}
 .entry dt{font-weight:650;color:var(--accent)}
-.entry dd{margin:.25rem 0 0;max-width:78ch}
+.entry dd{margin:.22rem 0 0;max-width:68ch}
 .entry:target{background:var(--tint)}
 .letters{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
 .letters a{min-width:2rem;text-align:center;padding:.28rem;text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -13,15 +13,23 @@
 @supports selector(:popover-open){
  .word-link{display:none}
  .word{display:inline-block}
- .meaning:popover-open{display:block;position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom));margin:auto;width:min(32rem,calc(100% - 2rem));max-height:45vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-left:3px solid var(--gold);padding:1rem 1.15rem;box-shadow:0 6px 32px #0006;font:1rem/1.5 system-ui;text-align:left;white-space:normal;overflow-wrap:anywhere}
- .meaning strong{display:block;color:var(--gold);margin-bottom:.3rem}
- .meaning button{float:right;border:1px solid var(--rule);padding:.35rem .6rem;background:transparent;color:var(--accent);font:600 .9rem system-ui;min-height:44px;margin-left:.75rem;cursor:pointer}
+ .meaning:popover-open{display:block;position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom));margin:auto;width:min(32rem,calc(100% - 2rem));max-height:45vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-left:3px solid var(--gold);border-radius:.3rem;padding:1rem 1.15rem;box-shadow:0 8px 30px #0003;font:.95rem/1.55 system-ui;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .meaning strong{display:block;color:var(--gold);margin-bottom:.28rem}
+ .meaning button{float:right;border:1px solid var(--rule);border-radius:.25rem;padding:.35rem .65rem;background:transparent;color:var(--accent);font:600 .86rem system-ui;min-height:40px;margin-left:.75rem;cursor:pointer}
+}
+@media screen{
+ @supports selector(body:has(input:checked)){
+  body:has(#toggle-study:not(:checked)) .word,
+  body:has(#toggle-study:not(:checked)) .word-link,
+  body:has(#toggle-study:not(:checked)) .meaning{display:none!important}
+  body:has(#toggle-study:not(:checked)) .word-plain{display:inline!important}
+ }
 }
 @media print{
- .meaning,.meaning:popover-open,.lookup,.word{display:none!important}
+ .meaning,.meaning:popover-open,.lookup,.word,.word-plain{display:none!important}
  .word-link{display:inline!important;text-decoration:none}
  .letters{display:none}
- .lesson{break-inside:avoid}
+ .lesson,.study-aid{break-inside:avoid}
  .entry{padding:.33rem 0}
  .entry dt,.entry dd{display:inline}
  .entry dt::after{content:". "}

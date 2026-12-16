@@ -16,17 +16,22 @@ returns null with a reason for unavailable or invalid calculations.
 
 Operations:
   sum         Sum one or more values.
+  average     Arithmetic mean of one or more values.
   difference  First minus second. Use for FCF (cash flow minus positive capex)
               or to calculate percentage-point changes from percentages.
   product     First times second. For a 20% sensitivity, pass "0.20".
-  ratio       First divided by second, e.g. price over positive forward EPS.
-  percent     First divided by second times 100, e.g. margin or segment share.
+  ratio       First divided by second, e.g. price over positive forward EPS
+              or enterprise value over EBIT.
+  percent     First divided by second times 100, e.g. margin, ROIC, or mix share.
   growth      (Current / prior - 1) times 100. A nonpositive prior period
               produces an unavailable result. Consider an absolute change.
+  cagr        ((Ending / starting) ** (1 / periods) - 1) times 100.
+              Pass [ending, starting, periods]. All three inputs must be positive.
 
 Example:
   [{"id":"gross_margin","op":"percent","values":["42.5","100"]},
-   {"id":"revenue_yoy","op":"growth","values":["100","80"]}]
+   {"id":"revenue_yoy","op":"growth","values":["100","80"]},
+   {"id":"revenue_cagr_3y","op":"cagr","values":["133.1","100","3"]}]
 """
 
 
@@ -48,6 +53,18 @@ def calculate(operation, values):
         if not values:
             raise ValueError("sum requires at least one value")
         return sum(map(decimal_value, values), Decimal(0))
+    if operation == "average":
+        if not values:
+            raise ValueError("average requires at least one value")
+        items = list(map(decimal_value, values))
+        return sum(items, Decimal(0)) / Decimal(len(items))
+    if operation == "cagr":
+        if len(values) != 3:
+            raise ValueError("cagr requires [ending, starting, periods]")
+        ending, starting, periods = map(decimal_value, values)
+        if ending <= 0 or starting <= 0 or periods <= 0:
+            raise ValueError("cagr requires positive ending, starting and period values")
+        return (((ending / starting).ln() / periods).exp() - Decimal(1)) * Decimal(100)
     if operation not in ("difference", "product", "ratio", "percent", "growth"):
         raise ValueError("unknown operation")
     if len(values) != 2:

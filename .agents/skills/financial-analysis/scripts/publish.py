@@ -1,52 +1,92 @@
-"""Publish one verified draft as separate, self-contained research reports."""
+"""Publish one verified draft as a self-contained Markdown and HTML research report."""
 import argparse
 import json
 import re
 from pathlib import Path
 
 from render import Report
-from terminology import MARKER, Terms, load_terms, snapshot, unpack
+from terminology import MARKER, Terms, load_terms, snapshot
 
-SCOPES = {"initial": "Initial research", "update": "Earnings update", "follow-up": "Targeted follow-up"}
-MODES = ("beginner", "normal", "both")
-LESSON = re.compile(r"^> ?\[!LEARN\] (.+)$")
-PROMPT = re.compile(r"\b(?:your turn|quiz|homework|test yourself|try it yourself|your answer)\b|"
-                    r"(?:^|[.!?] )(?:check|locate|calculate|divide|multiply|rebuild|find|subtract|"
-                    r"try|open|reconstruct|work out|compare|look up|start with|add up)\b", re.I)
+SCOPES = {
+    "deep-dive": "Company deep dive",
+    "update": "Periodic update",
+    "follow-up": "Targeted follow-up",
+    "comparison": "Peer comparison",
+}
+SCOPE_ALIASES = {"initial": "deep-dive"}
+STUDY_BLOCK = re.compile(r"^> ?\[!(EXPLAIN|LEARN)\] (.+)$")
+DETAIL_BLOCK = re.compile(r"^> ?\[!DETAIL\] (.+)$")
+PROMPT = re.compile(
+    r"\b(?:your turn|quiz|homework|test yourself|try it yourself|your answer)\b|"
+    r"(?:^|[.!?] )(?:check|locate|calculate|divide|multiply|rebuild|find|subtract|"
+    r"try|open|reconstruct|work out|compare|look up|start with|add up)\b",
+    re.I,
+)
 
 
-def shared(draft):
-    """Only accept removable insights in a purpose-written publication draft."""
+def validate_blocks(draft):
+    """Validate study notes ([!EXPLAIN] / [!LEARN]) and technical detail ([!DETAIL]) blocks.
+
+    Returns the core narrative text with study blocks and detail blocks removed
+    so reading-time and empty-section checks verify the main flow stands on its own.
+    """
     lines = draft.splitlines()
     core = []
     i = 0
     while i < len(lines):
-        match = LESSON.fullmatch(lines[i])
-        if not match:
-            if "[!LEARN]" in lines[i]:
-                raise ValueError("Use a standalone titled LEARN block.")
+        study = STUDY_BLOCK.fullmatch(lines[i])
+        detail = DETAIL_BLOCK.fullmatch(lines[i])
+        if not study and not detail:
+            if "[!EXPLAIN]" in lines[i] or "[!LEARN]" in lines[i] or "[!DETAIL]" in lines[i]:
+                raise ValueError("Use a standalone titled [!EXPLAIN] or [!DETAIL] block.")
             core.append(lines[i])
             i += 1
             continue
-        if i and lines[i-1].startswith(">"):
-            raise ValueError("Separate quotations from insights with a blank line.")
-        insight = [match[1]]
-        i += 1
-        while i < len(lines) and lines[i].startswith(">"):
-            line = lines[i][1:].strip()
-            if line.startswith(("#", "|", ">", "<!--", "[!LEARN]")) or "](" in line:
-                raise ValueError("Keep citations, tables, headings and diagrams in the shared analysis.")
-            if line:
-                insight.append(line)
+        if i and lines[i - 1].startswith(">"):
+            raise ValueError("Separate quotations and callout blocks with a blank line.")
+        if study:
+            content = [study[2]]
             i += 1
-        if len(insight) < 2 or any(PROMPT.search(line) or "?" in line for line in insight):
-            raise ValueError("Give a complete explanation instead of assigning an exercise.")
+            while i < len(lines) and lines[i].startswith(">"):
+                line = lines[i][1:].strip()
+                if line.startswith(("#", "|", ">", "<!--", "[!EXPLAIN]", "[!LEARN]", "[!DETAIL]")) or "](" in line:
+                    raise ValueError("Keep citations, tables, headings and diagrams outside [!EXPLAIN] study notes.")
+                if line:
+                    content.append(line)
+                i += 1
+            if len(content) < 2 or any(PROMPT.search(line) or "?" in line for line in content):
+                raise ValueError("Give a concise, complete explanation instead of assigning an exercise or question.")
+        else:
+            content = [detail[1]]
+            i += 1
+            while i < len(lines) and lines[i].startswith(">"):
+                line = lines[i][1:].strip()
+                if line:
+                    content.append(line)
+                i += 1
+            if len(content) < 2:
+                raise ValueError("Give content inside each [!DETAIL] block.")
         if core and not core[-1].strip() and i < len(lines) and not lines[i].strip():
             i += 1
     result = "\n".join(core).strip() + "\n"
     if re.search(r"^## .+\n\s*(?=#{1,2} |\Z)|^### .+\n\s*(?=#{1,3} |\Z)", result, re.M):
-        raise ValueError("Empty shared section. Move the analysis out of the insight before publishing.")
+        raise ValueError("Empty main section. Keep core analysis outside collapsed study or detail blocks.")
     return result
+
+
+def reading_stats(draft):
+    """Estimate core reading time (excluding tables, directives, study notes and detail blocks)."""
+    core = validate_blocks(draft)
+    prose_lines = []
+    for line in core.splitlines():
+        s = line.strip()
+        if not s or s.startswith(("|", "<!--")):
+            continue
+        # Strip inline markdown links to just their visible text (or drop bare citation links)
+        cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+        prose_lines.append(cleaned)
+    words = len(re.findall(r"\b[\w'-]+\b", " ".join(prose_lines)))
+    return {"core_words": words, "est_read_minutes": round(words / 230.0, 1)}
 
 
 def scan(markdown, items):
@@ -60,53 +100,38 @@ def missing(terms, required):
     return sorted(name for name in required if name.casefold() not in covered)
 
 
-def prepare(draft, mode="beginner", scope=None, glossary="auto", domains=(), custom=None,
-            required=()):
-    # Recognise only our own edition header. A legacy lesson may contain the
-    # sole evidence for a claim, so conversions from legacy files need review.
-    archive = re.match(r"^(# [^\n]+)\n\n<!-- research-edition: beginner ([a-z-]+) -->\n"
-                       r"\*\*Beginner\*\* · ([^\n]+)\n\n", draft)
-    if archive and mode == "normal":
-        previous = archive[2]
-        if SCOPES.get(previous) != archive[3] or scope not in (None, previous):
-            raise ValueError("Conversion must preserve the original research scope.")
-        scope = previous
-        body, _ = unpack(draft)
-        draft = archive[1] + "\n\n" + body[archive.end():]
-    if scope is None:
-        scope = "initial"
-    if mode not in MODES or scope not in SCOPES or glossary not in ("auto", "on", "off"):
-        raise ValueError("Invalid mode, scope or glossary setting.")
-    if MARKER in draft or "<!-- research-edition:" in draft:
-        raise ValueError("Prepare a fresh shared draft before converting an archived report.")
-    core = shared(draft)
-    items = None
-    rendered = {}
+def prepare(draft, scope="deep-dive", glossary="auto", domains=(), custom=None,
+            required=(), include_basic=False):
+    scope = SCOPE_ALIASES.get(scope, scope)
+    if scope not in SCOPES or glossary not in ("auto", "on", "off"):
+        raise ValueError("Invalid scope or glossary setting.")
+    if MARKER in draft or "<!-- research-scope:" in draft or "<!-- research-edition:" in draft:
+        raise ValueError("Prepare a clean authoring draft without archived metadata or glossary snapshots.")
+    validate_blocks(draft)
+    title, _, body = draft.strip().partition("\n")
+    if not title.startswith("# ") or not body.strip():
+        raise ValueError("Include a company title and the report analysis.")
+    md = (f"{title}\n\n<!-- research-scope: {scope} -->\n"
+          f"**{SCOPES[scope]}**\n\n{body.strip()}\n")
+    if glossary in ("auto", "on"):
+        items = load_terms(domains, custom, include_basic=include_basic, required=required)
+        terms = scan(md, items)
+        gaps = missing(terms, required)
+        if gaps:
+            raise ValueError("Missing or unused required terms: " + ", ".join(gaps))
+        selected = terms.selected()
+        if selected:
+            md += "\n" + snapshot(selected)
     css = Path(__file__).with_name("report.css").read_text(encoding="utf-8")
-    for edition in MODES[:2] if mode == "both" else (mode,):
-        text = draft if edition == "beginner" else core
-        title, _, body = text.strip().partition("\n")
-        if not title.startswith("# ") or not body.strip():
-            raise ValueError("Include a company title and the shared analysis.")
-        md = (f"{title}\n\n<!-- research-edition: {edition} {scope} -->\n"
-              f"**{edition.title()}** · {SCOPES[scope]}\n\n{body.strip()}\n")
-        if glossary == "on" or (glossary == "auto" and edition == "beginner"):
-            if items is None:
-                items = load_terms(domains, custom)
-            terms = scan(md, items)
-            gaps = missing(terms, required)
-            if gaps:
-                raise ValueError("Missing or unused required terms: " + ", ".join(gaps))
-            selected = terms.selected()
-            if selected:
-                md += "\n" + snapshot(selected)
-        rendered[edition] = (md, Report().render(md, css))
-    return rendered
+    return md, Report().render(md, css)
 
 
-def save(reports, stem):
-    targets = {stem.parent / f"{stem.name}-{mode}.{ext}": data
-               for mode, pair in reports.items() for ext, data in zip(("md", "html"), pair)}
+def save(report, stem):
+    md, html = report
+    targets = {
+        stem.parent / f"{stem.name}.md": md,
+        stem.parent / f"{stem.name}.html": html,
+    }
     for path in targets:
         if path.exists():
             raise FileExistsError(f"{path} exists. Choose an unused revision.")
@@ -121,26 +146,38 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("draft", type=Path)
     parser.add_argument("--out", type=Path, help="Unused output stem, without extension")
-    parser.add_argument("--mode", choices=MODES, default="beginner")
-    parser.add_argument("--scope", choices=SCOPES, help="Defaults to initial or the original scope on conversion")
+    parser.add_argument(
+        "--scope",
+        choices=(*SCOPES, *SCOPE_ALIASES),
+        default="deep-dive",
+        help="Report scope (default: deep-dive)",
+    )
     parser.add_argument("--glossary", choices=("auto", "on", "off"), default="auto")
     parser.add_argument("--domain", action="append", default=[], help="Include a scoped vocabulary (repeatable)")
     parser.add_argument("--terms", type=Path, help="Report-local JSON additions and overrides")
     parser.add_argument("--require", action="append", default=[], help="Require coverage of a term (repeatable)")
-    parser.add_argument("--audit", action="store_true", help="Show matched terms and possible gaps without saving")
+    parser.add_argument("--include-basic", action="store_true", help="Also match basic baseline terms in glossary")
+    parser.add_argument("--audit", action="store_true", help="Show matched terms, gaps and reading stats without saving")
     args = parser.parse_args()
     try:
         draft = args.draft.read_text(encoding="utf-8-sig")
         if args.audit:
-            terms = scan(shared(draft) if args.mode == "normal" else draft, load_terms(args.domain, args.terms))
-            print(json.dumps({"matched": [t["term"] for t in terms.selected()],
-                              "unresolved": missing(terms, args.require),
-                              "review_candidates": sorted(terms.candidates, key=str.casefold)}, indent=2))
+            stats = reading_stats(draft)
+            items = load_terms(args.domain, args.terms, include_basic=args.include_basic, required=args.require)
+            terms = scan(draft, items)
+            matched = [t["term"] for t in terms.selected()]
+            print(json.dumps({
+                "reading_stats": stats,
+                "matched_count": len(matched),
+                "matched": matched,
+                "unresolved": missing(terms, args.require),
+                "review_candidates": sorted(terms.candidates, key=str.casefold),
+            }, indent=2))
             return
         if not args.out:
             parser.error("Specify --out or --audit.")
-        reports = prepare(draft, args.mode, args.scope, args.glossary, args.domain, args.terms, args.require)
-        for path in save(reports, args.out):
+        report = prepare(draft, args.scope, args.glossary, args.domain, args.terms, args.require, args.include_basic)
+        for path in save(report, args.out):
             print(path)
     except (OSError, ValueError, TypeError) as error:
         parser.error(str(error))

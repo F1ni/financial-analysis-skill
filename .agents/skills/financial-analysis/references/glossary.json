@@ -143,7 +143,8 @@
     ],
     "short": "A snapshot of what a company owns and owes on a particular date.",
     "detail": "The difference between assets and liabilities is the owners’ equity on the books.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Basis point (bp)",
@@ -155,6 +156,15 @@
     "short": "One hundredth of a percentage point. A change of 100 basis points equals one percentage point.",
     "detail": "",
     "source": "https://www.federalreserve.gov/regreform/reform-glossary.htm"
+  },
+  {
+    "term": "Capital allocation",
+    "aliases": [
+      "capital allocation"
+    ],
+    "short": "How management deploys cash across reinvestment, acquisitions, debt reduction, buybacks and dividends.",
+    "detail": "Over long periods, allocation choices can matter as much to per-share value as operating performance.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/company-analysis-past-and-present"
   },
   {
     "term": "Capital expenditure (CapEx)",
@@ -211,7 +221,8 @@
     ],
     "short": "Money moving into or out of a business during a period.",
     "detail": "Net cash flow is cash received less cash paid. The cash balance shows what remains at a point in time.",
-    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+    "basic": true
   },
   {
     "term": "Cash flow from operations (CFO)",
@@ -240,7 +251,8 @@
     ],
     "short": "A report of cash movements from operations, investing and financing over a period.",
     "detail": "The period shown may cover several quarters together.",
-    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+    "source": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+    "basic": true
   },
   {
     "term": "Cash runway",
@@ -279,6 +291,16 @@
     "scope": "lending"
   },
   {
+    "term": "Compound annual growth rate (CAGR)",
+    "aliases": [
+      "CAGR",
+      "compound annual growth rate"
+    ],
+    "short": "The steady yearly rate that takes a starting value to an ending value over a multi-year period.",
+    "detail": "It smooths out annual swings, so the individual years still matter.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques"
+  },
+  {
     "term": "Consolidated results",
     "aliases": [
       "consolidated",
@@ -286,7 +308,8 @@
     ],
     "short": "Results for a parent company and the businesses it controls, presented as one group.",
     "detail": "Transactions within the group are removed to avoid counting them twice.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Content delivery network (CDN)",
@@ -338,7 +361,8 @@
     ],
     "short": "Cash and resources expected to turn into cash or be used within a year or the normal business cycle, whichever is longer.",
     "detail": "",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Current liabilities",
@@ -347,7 +371,8 @@
     ],
     "short": "Obligations due within a year or the normal business cycle, whichever is longer.",
     "detail": "",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Customer concentration",
@@ -449,7 +474,8 @@
     ],
     "short": "A business that buys products from a supplier and resells them to other customers.",
     "detail": "Shipments to a distributor can rise before end customers buy more.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Dollar-based net retention",
@@ -530,6 +556,20 @@
     "scope": "chips"
   },
   {
+    "term": "Enterprise value (EV)",
+    "aliases": [
+      "enterprise value",
+      "EV",
+      "EV/EBITDA",
+      "EV/EBIT",
+      "EV/Sales",
+      "EV/FCF"
+    ],
+    "short": "Total value of a business across equity and net debt, approximated as market value plus debt minus unrestricted cash.",
+    "detail": "Multiples based on enterprise value allow fairer comparisons between companies with different debt levels.",
+    "source": "https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf"
+  },
+  {
     "term": "Export controls",
     "aliases": [
       "export controls",
@@ -606,7 +646,8 @@
     ],
     "short": "The period a company uses for annual reporting.",
     "detail": "It can end outside December or include an extra week.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Form 10-K",
@@ -616,7 +657,8 @@
     ],
     "short": "Annual US filing covering the business, risks and audited financial statements.",
     "detail": "Items 7 and 8 usually contain management’s discussion and the financial statements with notes.",
-    "source": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k"
+    "source": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k",
+    "basic": true
   },
   {
     "term": "Form 10-Q",
@@ -626,7 +668,8 @@
     ],
     "short": "A US filing with unaudited interim financial statements for each of the first three fiscal quarters.",
     "detail": "Some columns cover a single quarter while others cover the year so far.",
-    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q"
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q",
+    "basic": true
   },
   {
     "term": "Foundry",
@@ -651,6 +694,16 @@
     "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
   },
   {
+    "term": "Free cash flow yield",
+    "aliases": [
+      "free cash flow yield",
+      "FCF yield"
+    ],
+    "short": "Annual free cash flow divided by market capitalisation or enterprise value, expressed as a percentage.",
+    "detail": "A high yield can signal cash generation or market scepticism about future durability.",
+    "source": "https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf"
+  },
+  {
     "term": "Funding costs",
     "aliases": [
       "funding costs",
@@ -673,6 +726,15 @@
     "short": "The accounting rules used to prepare financial statements. US GAAP is the US framework.",
     "detail": "",
     "source": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  },
+  {
+    "term": "Goodwill",
+    "aliases": [
+      "goodwill"
+    ],
+    "short": "The acquisition price paid above the fair value of identifiable net assets bought.",
+    "detail": "It is not amortised under US GAAP but can be written down if an acquired business underperforms.",
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
   },
   {
     "term": "Graphics processing unit (GPU)",
@@ -704,7 +766,8 @@
     ],
     "short": "Revenue less the cost of goods or services sold, before expenses such as general administration.",
     "detail": "",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Income statement",
@@ -717,7 +780,8 @@
     ],
     "short": "A record of revenue, expenses and profit or loss over a period.",
     "detail": "Profit can include sales for which the customer has yet to pay.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Inference",
@@ -741,7 +805,8 @@
     ],
     "short": "Materials, unfinished goods and finished products held for production or sale.",
     "detail": "Building up inventory can tie up cash. Older products may lose value.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Inventory cycle",
@@ -792,7 +857,8 @@
     ],
     "short": "Obligations the business must settle, such as loans and amounts owed to suppliers.",
     "detail": "",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Liquidity",
@@ -894,7 +960,8 @@
     ],
     "short": "The market value of a company’s outstanding shares.",
     "detail": "For one share class, multiply the share price by the number of shares outstanding.",
-    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization"
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization",
+    "basic": true
   },
   {
     "term": "Marketable securities",
@@ -906,6 +973,17 @@
     "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
   },
   {
+    "term": "Net debt",
+    "aliases": [
+      "net debt",
+      "net cash",
+      "net cash (debt)"
+    ],
+    "short": "Total borrowings minus unrestricted cash and marketable securities. A negative figure means net cash.",
+    "detail": "Debt maturities and credit lines determine whether the balance is manageable.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques"
+  },
+  {
     "term": "Net income",
     "aliases": [
       "net income",
@@ -915,7 +993,8 @@
     ],
     "short": "Profit or loss after expenses, interest and income taxes.",
     "detail": "A tax benefit can lift profit even if the underlying business is unchanged.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Net interest income (NII)",
@@ -938,6 +1017,16 @@
     "detail": "A larger loan book can raise interest income even as the margin falls.",
     "source": "https://www.fdic.gov/analysis/quarterly-banking-profile/fdic-quarterly/2023-vol17-1/fdic-v17n1-4q2022.pdf",
     "scope": "lending"
+  },
+  {
+    "term": "Network effects",
+    "aliases": [
+      "network effect",
+      "network effects"
+    ],
+    "short": "A dynamic where a product or platform becomes more valuable to each user as more participants join.",
+    "detail": "True network effects raise barriers for challengers, though congestion or multi-homing can weaken them.",
+    "source": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/company-analysis-past-and-present"
   },
   {
     "term": "Non-GAAP measures",
@@ -983,7 +1072,8 @@
     ],
     "short": "Costs of running the business. Where gross profit is shown separately, these typically include research, sales and administration expenses.",
     "detail": "The cost of goods sold has already reduced gross profit.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Operating income",
@@ -1122,7 +1212,8 @@
     ],
     "short": "A comparison of one quarter with the immediately preceding quarter.",
     "detail": "Seasonal changes can make this differ sharply from the year-over-year comparison.",
-    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf"
+    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf",
+    "basic": true
   },
   {
     "term": "Reconciliation",
@@ -1161,7 +1252,8 @@
     ],
     "short": "Work to create or improve products and technology.",
     "detail": "Spending today can support future sales, but does not guarantee a successful launch.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Restructuring charge",
@@ -1174,6 +1266,16 @@
     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
   },
   {
+    "term": "Return on invested capital (ROIC)",
+    "aliases": [
+      "ROIC",
+      "return on invested capital"
+    ],
+    "short": "After-tax operating profit divided by the debt and equity capital invested in the business.",
+    "detail": "Comparing ROIC to the cost of capital helps assess whether growth creates or destroys economic value.",
+    "source": "https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf"
+  },
+  {
     "term": "Revenue",
     "aliases": [
       "revenue",
@@ -1181,7 +1283,8 @@
     ],
     "short": "Income earned from ordinary business activities, such as selling products or providing services.",
     "detail": "A sale can count as revenue before the customer pays. A lender’s net revenue can already reflect its interest costs.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Revenue recognition",
@@ -1237,7 +1340,8 @@
     ],
     "short": "A company buys back its own shares.",
     "detail": "New shares issued to employees can offset the reduction in shares outstanding.",
-    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+    "basic": true
   },
   {
     "term": "Shareholders’ equity",
@@ -1250,7 +1354,8 @@
     ],
     "short": "The accounting value left for owners after deducting liabilities from assets.",
     "detail": "The market may value the company’s shares differently.",
-    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    "source": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "basic": true
   },
   {
     "term": "Stock-based compensation (SBC)",
@@ -1369,6 +1474,7 @@
     ],
     "short": "A comparison with the same period a year earlier.",
     "detail": "For a positive starting value, percentage growth equals the change divided by the earlier value, multiplied by 100.",
-    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf"
+    "source": "https://fred.stlouisfed.org/fred-addin/FRED_Addin_User_Guide.pdf",
+    "basic": true
   }
 ]

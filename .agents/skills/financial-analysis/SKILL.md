@@ -1,42 +1,66 @@
 ---
 name: financial-analysis
-description: Research public companies, earnings, financial comparisons and follow-ups. Create or convert Beginner and Normal reports with verified figures, Python calculations, contextual definitions and standalone HTML.
+description: Research public companies, long-term fundamentals, competitive moats, management capital allocation, valuation expectations, periodic updates, and peer comparisons. Produce clear, evidence-based, single-edition Markdown and standalone HTML reports built for deep investor comprehension and personal note-taking.
 ---
 
-# Financial analysis
+# Financial Analysis
 
-## Choose scope and reading mode independently
+Help an individual long-term investor genuinely understand a public company — its business model, industry, competitive position, multi-year financial engine, management capital allocation, future prospects, and what the market is pricing in — so the reader can write meaningful notes in their own words and form their own investment thesis.
 
-- Default new research to Beginner. Honour Normal, both, glossary preferences and follow-up context. Decide whether the user needs initial company research, an earnings update or a targeted answer. An experienced investor can be new to this business. Follow [scope and mode guidance](references/modes.md).
-- For conversions preserve the original evidence date and all shared analysis unless asked to refresh. Never discard a legacy teaching block before transferring its unique findings, numbers, qualifications and sources.
+The measure of success is **how clearly the reader understands the business after reading**, not how many figures are crammed onto the page. Never issue buy, hold, or sell recommendations, target prices, or portfolio allocations.
 
-## Find the right disclosures
+## 1. Choose the workflow
 
-- The approved financial sources are official company sites, SEC EDGAR, equivalent official regulators outside the US, and Yahoo Finance. Start with company investor relations or the official regulator. Open the underlying disclosure and confirm the issuer, reporting period, and release date. Use official disclosures for reported results, management commentary, and guidance. Use Yahoo Finance for supplementary summaries, market data, and estimates.
-- Require a usable official disclosure for the requested period. A sufficiently detailed official earnings release qualifies. If the search tool only returns snippets, open the official document through available browser or permitted retrieval tools. If focused attempts cannot locate or access one, stop financial analysis for that company and period and report the gap. Continue when an otherwise usable disclosure omits individual metrics or estimates.
-- On a first review, consult the latest annual report for material context such as segment definitions, customer concentration, debt maturities, and risks. On updates, reuse relevant prior work and open older reports only as needed. Read relevant statements, notes, segment tables, reconciliations, and commentary before broadening the search.
+Resolve the company and reporting period (defaulting to the latest official results when unspecified). Ask only when ambiguity would materially change the research.
 
-## Extract and calculate
+- **Company deep dive (`deep-dive`, default for a new company).** One cohesive end-to-end report designed for an **~8–12 minute core read** (roughly 2,000–3,000 core narrative words, expanding only when genuine business complexity requires it). Comprehensive research happens upstream; the published report distills the 3–5 drivers that actually determine the company's long-term economics, placing secondary accounting tables and reconciliations inside collapsed `[!DETAIL]` blocks.
+- **Periodic update (`update`).** Reuse prior company context in a brief refresher and focus tightly on what structurally changed since the prior review: demand/moat shifts, financial inflections, capital allocation moves, execution against prior guidance, and updated valuation context (~4–6 min core read).
+- **Targeted follow-up (`follow-up`) or Peer comparison (`comparison`).** Answer the specific question or compare peers on aligned dates and accounting bases with enough business context and explicit comparability limits. Save deep dives and requested updates under `research/<company>/`; save ordinary follow-ups and comparisons on request.
 
-- Compare the latest period with its prior-year equivalent and the previous quarter when meaningful. Account for seasonality, fiscal calendars, amendments or restatements, and cumulative cash flow presentations. Use up to two years of history for a standard report and add trends where they explain material developments.
-- Build a compact table around the metrics that describe scale, profitability, cash generation, and financial position for this business. Add material measures driven by its economics. A lender may need funding costs and credit performance. A data centre operator may need capital spending, cash burn, and financing. Consider segment mix, GAAP and adjusted results, stock-based compensation and dilution, and other measures where they explain the results.
-- For side-by-side analyses, show the reported figures and explain comparisons limited by accounting definitions, fiscal periods, currency, or business model. Calculate harmonised metrics only when approved disclosures supply equivalent inputs. Check periods, units, currencies, sign conventions, and accounting basis before calculating. Render the difference between two percentage values in percentage points.
-- Use [the Python calculator](scripts/calculate.py) for derived figures. Pass a JSON array of requests with `id`, `op`, and `values` over stdin or as a JSON file. Batch related calculations and use `--help` for operation details. Use a small deterministic Python calculation for formulas beyond the built-in operations. Keep calculations at source precision until display. Include derived values only when Python has returned them. Identify unavailable calculations and missing inputs.
+Follow [the research methodology](references/methodology.md) for analytical depth, sector lenses, and distillation standards.
 
-## Explain the business through the numbers
+## 2. Gather evidence under the tiered source policy
 
-- Prioritise material changes and connect each to its operational driver, the relevant financial statement, and the consequences. Explain when a positive headline comes with a cost or a negative headline reflects timing or investment. Trace differences between revenue, profit, and cash flow where material. For adjusted metrics, identify meaningful exclusions and what they imply for comparability and shareholder economics.
-- Write one complete analysis with worked numerical reconciliations. Add optional Beginner insights on why the results matter, using completed company examples. Never assign exercises, reading or calculations. Keep definitions in the glossary. Interpret requested valuation in context, including the denominator, assumptions and limits. No universal thresholds.
-- Separate verified results, management explanations, guidance, analyst estimates, and your inferences. Show what changed in guidance when a comparable prior range is available. Call a beat or miss only with a verifiable pre-release estimate for the same period and accounting basis. Check the date, period, and basis for guidance-versus-consensus comparisons too. Date estimates and market data, and flag uncertain or unavailable comparisons.
+Use a three-tier source hierarchy and trace every material claim to its primary origin:
 
-## Return evidence ready for the report
+- **Tier 1 — Mandatory for reported financials and corporate disclosures.** Official company filings (3–5 years of annual reports / 10-K, latest 10-Q, earnings releases, DEF 14A proxy statements, investor day decks) and official regulators (SEC EDGAR or non-US equivalents). Open the underlying disclosure and confirm issuer, reporting period, accounting basis, and release date. If focused retrieval cannot obtain a usable official disclosure for the requested financial period, stop and report the gap.
+- **Tier 2 — Competitive, industry, and execution checks.** Competitor filings and disclosures, earnings call transcripts (to test management follow-through against prior commitments), and reputable industry or regulatory research. Do not rely solely on the target company's own 10-K narrative to judge its competitive position.
+- **Tier 3 — Supplementary market context and independent perspectives.** Dated market prices and consensus expectations (e.g., Yahoo Finance), established financial and trade journalism, and credible analyst commentary. Never let Tier 3 override Tier 1 financial facts.
+- **Excluded sources.** Do not rely on SEO content mills, unverified social media commentary, or AI-generated summaries as evidence.
 
-Return the period and sources, concise table, material drivers and teaching examples, guidance and expectations, evidence relevant to scenarios and monitoring, and unresolved gaps. Cite the underlying disclosure near tables and material claims, with a statement, section, or page locator where useful. Resolve material conflicts from official disclosures when possible. Flag what remains uncertain and omit or clearly qualify dependent calculations. If a tool is unavailable to the delegated agent, pass candidate official links or sourced calculation inputs back to the parent so it can complete the affected step. Stop looking for optional information once the likely approved sources have been checked.
+Clearly separate **verified facts**, **management claims**, **third-party estimates**, and **analytical interpretations**. When credible sources disagree, investigate and explain the discrepancy rather than silently picking one.
 
-## Assemble and save the research
+## 3. Calculate deterministically in Python
 
-- Resolve the company and reporting period. Use the latest official results if the user gave no period. Ask only when the ambiguity could materially change the research. Reuse relevant reports when available and refresh claims that depend on newer results, prices, or estimates.
-- Scale the report to the request. An initial review explains what the company sells, how it earns revenue, who it serves, and where its advantages and growth opportunities come from. An earnings update prioritises changes since the last relevant results. Follow with financial performance, worked examples, guidance and expectations, scenarios, and signals to monitor where the evidence supports each item.
-- For substantive reviews, trace a small number of plausible bull and bear scenarios from the trigger through the business to revenue, profits, cash flow, financial health, or valuation. Flag uncertainties, barriers, what would make the effect material, and early signals. Use calculated sensitivities only when the inputs can be justified.
-- Keep the output factual and educational. For requested opinions, assess the claim with evidence, assumptions, counterarguments, and uncertainty. Do formal valuation when asked. Exclude trade recommendations, target allocations, and buy, hold, or sell ratings.
-- Save initial reviews and requested financial updates under `research/<company>/` with an unused dated stem. Save ordinary follow-ups and comparisons only on request. Follow the [report format](references/report-format.md) and use [publish.py](scripts/publish.py) to audit terms and publish Markdown and standalone HTML. Link HTML first, then Markdown for each edition. Check both formats and preserve prior files.
+Run all derived numbers through [calculate.py](scripts/calculate.py) (`sum`, `average`, `difference`, `product`, `ratio`, `percent`, `growth`, `cagr`) by passing a JSON batch via file or stdin.
+
+- Check units, currencies, fiscal calendars, stock splits, restatements, and GAAP vs. non-GAAP bases before calculating.
+- Keep calculations at source precision until display. Express differences between percentages in **percentage points (pp)**.
+- Include derived figures only after Python returns them. Mark missing or non-meaningful calculations (e.g., growth from a negative base) as unavailable or use explicitly labelled absolute deltas.
+
+## 4. Write for deep comprehension and natural note-taking
+
+Follow the **7-chapter Initial Deep-Dive arc** defined in [methodology.md](references/methodology.md):
+
+1. **Snapshot & Executive Synthesis** — plain-English identity, 3–4 defining truths right now, and a compact vitals strip.
+2. **The Business Model** — customer problem, buyer/user, pricing and cash flow cycle (with a value-flow visual), segment mix, and the 2–3 operating drivers that actually move results.
+3. **Industry & Competitive Position** — industry structure and profit pools, named real competitors (using peer disclosures where available), structural moat sources and trend (widening, stable, or narrowing), and counter-evidence.
+4. **Multi-Year Financial Engine & Recent Trajectory** — lead with **3–5 completed fiscal years** (growth quality, margins/ROIC, profit-to-cash conversion including SBC/dilution, balance sheet strength), then highlight **what changed in the latest quarter/YTD** where it signals an inflection. Present linearly (no hidden statement tabs); place full accounting reconciliations and granular schedules in collapsed `[!DETAIL]` blocks.
+5. **Management & Capital Allocation** — where 3–5 years of cash actually went (reinvestment, M&A, buybacks vs. SBC, debt, dividends), delivery against prior commitments, and ownership/incentive alignment.
+6. **Future Prospects, Scenarios & Key Uncertainties** — reinvestment runway, plausible bull and bear causal chains, and structural disruption or execution risks.
+7. **Valuation Context (What the Market Is Pricing In)** — placed *after* business and financial understanding. Date the share price and market cap/EV, explain the multiples most relevant to the business, what future growth/margins they roughly imply, and their limitations — strictly without a target price or verdict.
+8. **Open Questions & Signals to Watch** — 3–5 genuine unresolved analytical debates paired with concrete observable evidence to monitor.
+
+Editorial discipline:
+
+- **Top-down clarity.** Open sections with the governing takeaway and use **assertion-led subheadings** (`### Subscriptions grew 21%, but delivery costs and deals compressed GAAP margins`) rather than vague topic labels.
+- **One idea per paragraph, scannable hierarchy.** Write so a reader studying on screen with pen and paper can naturally distill key drivers, financial relationships, and uncertainties into their own words. Never add worksheets, quizzes, or reader exercises.
+- **Unified depth with unobtrusive study aids.** Write every report clearly enough to stand on its own without expanding collapsible blocks. Keep all important business implications and financial reasoning visible in the main prose. Add concise, collapsed `[!EXPLAIN]` study notes only where a brief conceptual refresher genuinely helps; let the HTML **Study aids** toggle (ON by default) control `[!EXPLAIN]` notes and inline glossary lookups without changing analytical depth.
+
+## 5. Audit, publish, and verify
+
+Follow [report-format.md](references/report-format.md) and publish with [publish.py](scripts/publish.py):
+
+1. Run `--audit` first to check core reading time (`est_read_minutes`), matched glossary terms, unresolved `--require` terms, and review candidates. Keep inline terminology curated and unobtrusive (baseline terms stay suppressed unless required).
+2. Publish one unified Markdown and standalone HTML pair under `research/<company>/YYYY-MM-DD-<slug>` without overwriting prior revisions.
+3. Inspect both outputs for broken directives, missing citations, formatting issues, or unintentional bloat. Link the HTML first, then the Markdown.

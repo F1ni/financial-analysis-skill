@@ -37,8 +37,14 @@ def validate(item):
     return item
 
 
-def load_terms(domains=(), custom=None, library=LIBRARY):
-    """A report override replaces one canonical entry, never the library."""
+def load_terms(domains=(), custom=None, library=LIBRARY, include_basic=False, required=()):
+    """A report override replaces one canonical entry, never the library.
+
+    Entries marked ``"basic": true`` in the shared library are omitted by default
+    so inline study aids stay concise and unobtrusive, unless ``include_basic`` is
+    True or one of the entry's aliases is explicitly listed in ``required``.
+    """
+    required_keys = {name.casefold() for name in required}
     entries = {}
     for path in (library, custom):
         if path is None:
@@ -53,10 +59,17 @@ def load_terms(domains=(), custom=None, library=LIBRARY):
             if key in seen:
                 raise ValueError(f"Duplicate term in {path}: {key}")
             seen.add(key)
-            if path == custom or not item.get("scope") or item["scope"] in domains:
-                aliases = entries.get(key, {}).get("aliases", []) + item["aliases"]
-                item["aliases"] = list(dict.fromkeys([item["term"], *aliases]))
-                entries[key] = item
+            all_aliases = [item["term"], *item["aliases"]]
+            explicitly_required = any(alias.casefold() in required_keys for alias in all_aliases)
+            if path != custom:
+                if item.get("scope") and item["scope"] not in domains and not explicitly_required:
+                    continue
+                if item.get("basic") and not include_basic and not explicitly_required:
+                    continue
+            aliases = entries.get(key, {}).get("aliases", []) + item["aliases"]
+            item = dict(item)
+            item["aliases"] = list(dict.fromkeys([item["term"], *aliases]))
+            entries[key] = item
     return list(entries.values())
 
 
@@ -124,7 +137,6 @@ class Terms:
         def unmatched(text):
             if self.audit:
                 self.candidates.update(m[0] for m in CANDIDATE.finditer(text))
-                # Collect nested acronyms even when a longer phrase matched first.
                 self.candidates.update(re.findall(r"\b[A-Z]{2,}\b", text))
             return escape(text)
 
@@ -148,7 +160,8 @@ class Terms:
     def control(self, i, label):
         item = self.items[i]
         key = f"meaning-{i}"
-        return (f'<a class="word-link" href="#term-{i}">{label}</a>'
+        return (f'<span class="word-plain">{label}</span>'
+                f'<a class="word-link" href="#term-{i}">{label}</a>'
                 f'<button type="button" class="word" popovertarget="{key}" '
                 f'aria-label="{label} — definition">{label}</button>'
                 f'<span class="meaning" popover="auto" id="{key}" role="dialog" '
@@ -163,7 +176,7 @@ class Terms:
         for i, item in enumerate(self.items):
             title = escape(item["term"])
             letters.setdefault(item["term"][0].upper(), i)
-            definition = escape((item["short"] + " " + item["detail"]).rstrip())
+            definition = escape((item["short"] + " " + item.get("detail", "")).rstrip())
             rows.append(f'<div class="entry" tabindex="-1" id="term-{i}"><dt>{title}</dt>'
                         f'<dd>{definition} <a href="{escape(item["source"])}" '
                         f'aria-label="Definition source for {title}">Source</a></dd></div>')

@@ -16,6 +16,12 @@ LIST_ITEM = re.compile(r"^(-|\d+\.) (.+)$")
 TABLE_RULE = re.compile(r":?-{3,}:?")
 COMMENT = re.compile(r"^<!--.*?-->", re.DOTALL)
 DIRECTIVE = re.compile(r"<!--\s*(chart|table|flow):\s*(.+?)\s*-->")
+STATEMENT_TABS = "<!-- statement-tabs -->"
+STATEMENTS = (
+    ("income", "Income statement"),
+    ("balance", "Balance sheet"),
+    ("cash", "Cash flow & free cash flow"),
+)
 INLINE = re.compile(
     r"\[([^\]\n]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)"
     r"|\*\*(.+?)\*\*|(?<!\*)\*([^*\n]+)\*|\x60([^\x60\n]+)\x60"
@@ -23,6 +29,10 @@ INLINE = re.compile(
 CITATIONS_ONLY = re.compile(r'(?:\s*<sup class="citation"><a [^>]+>\d+</a></sup>)+')
 NUMBER = re.compile(r"([+\-−]?)(?:[$€£])?([+\-−]?)(\d+(?:,\d{3})*(?:\.\d+)?)(%?)")
 MISSING = {"—", "–", "-", "n/a", "unavailable", ""}
+CALLOUT = re.compile(
+    r"^\*\*(Takeaway|Core truth|Key debate|Counter-evidence|Valuation lens|"
+    r"Assumption|Early signal|Milestone)\.\*\* "
+)
 
 
 def inline(value, cite=None, plain=escape):
@@ -61,11 +71,12 @@ def cells(line):
             for cell in re.split(r"(?<!\\)\|", line.strip().removeprefix("|").removesuffix("|"))]
 
 
-def render_table(header, rules, rows, spec, text):
-    if not isinstance(spec, dict) or set(spec) - {"latest", "overview", "groups", "status", "unit"}:
-        raise ValueError("Table options must use latest, overview, groups, status or unit.")
+def render_table(header, rules, rows, spec, text, new_id):
+    if not isinstance(spec, dict) or set(spec) - {"latest", "overview", "groups", "status", "unit", "definitions"}:
+        raise ValueError("Table options must use latest, overview, groups, status, unit or definitions.")
     latest, status, unit = (spec.get(key, "") for key in ("latest", "status", "unit"))
     overview, groups = spec.get("overview", []), spec.get("groups", {})
+    definitions = spec.get("definitions", {})
     labels = [row[0] for row in rows]
     if not all(isinstance(field, str) for field in (latest, status, unit)):
         raise ValueError("Table latest, status and unit must be text.")
@@ -73,13 +84,18 @@ def render_table(header, rules, rows, spec, text):
         raise ValueError("Table latest must identify one data column.")
     if status not in ("", "reported", "forecast"):
         raise ValueError("Table status must be reported or forecast.")
-    if (not isinstance(overview, list) or len(overview) > 4 or (overview and not latest)
+    if (not isinstance(overview, list) or len(overview) > 6 or (overview and not latest)
             or any(labels.count(label) != 1 or overview.count(label) != 1 for label in overview)):
-        raise ValueError("Table overview needs up to four distinct row labels and a latest column.")
+        raise ValueError("Table overview needs up to six distinct row labels and a latest column.")
     if not isinstance(groups, dict) or any(
         labels.count(label) != 1 or not isinstance(group, str) for label, group in groups.items()
     ):
         raise ValueError("Table groups must map starting row labels to group names.")
+    if not isinstance(definitions, dict) or any(
+        labels.count(label) != 1 or not isinstance(definition, str) or not definition.strip()
+        or len(definition.splitlines()) != 1 for label, definition in definitions.items()
+    ):
+        raise ValueError("Table definitions must map unique row labels to single-line definitions.")
 
     current = header.index(latest, 1) if latest else -1
     alignment = ["left"] + [
@@ -103,7 +119,17 @@ def render_table(header, rules, rows, spec, text):
                               f'<span>{text(groups[label])}</span></th></tr>')
         values = "".join(f'<td class="{style}">{text(cell)}</td>'
                          for cell, style in zip(values, classes[1:]))
-        bodies[-1].append(f'<tr><th scope="row">{text(label)}</th>{values}</tr>')
+        if label in definitions:
+            definition_id = new_id("metric-definition")
+            name = text(label, lookup=False)
+            row_label = (f'<span class="metric-name">{name}</span>'
+                         f'<details class="metric-toggle"><summary '
+                         f'aria-controls="{definition_id}">{name}</summary></details>')
+            bodies[-1].append(f'<tr class="defined-metric"><th scope="row">{row_label}</th>{values}</tr>')
+            bodies[-1].append(f'<tr class="metric-definition" id="{definition_id}">'
+                              f'<td colspan="{len(header)}"><p>{escape(definitions[label])}</p></td></tr>')
+        else:
+            bodies[-1].append(f'<tr><th scope="row">{text(label)}</th>{values}</tr>')
     body = "".join(f'<tbody>{"".join(group)}</tbody>' for group in bodies)
     summary = ""
     by_label = {row[0]: row for row in rows}
@@ -168,21 +194,78 @@ def composition(kind, labels, values, numbers, maximum):
 def line_chart(labels, values, numbers, low, high):
     if len(numbers) < 2:
         raise ValueError("A line chart needs at least two ordered periods.")
-    span = high - low or Decimal(1)
-    points = [(high - number) / span * 100 if number is not None else None for number in numbers]
-    step = Decimal(100) / (len(points) - 1)
-    paths = []
-    for i, point in enumerate(points):
-        if point is None:
+    width, height = 600.0, 185.0
+    left, right, top, bottom = 52.0, 32.0, 26.0, 34.0
+    plot_w = width - left - right
+    plot_h = height - top - bottom
+
+    span = float(high - low) or 1.0
+    low_f = float(low)
+    high_f = float(high)
+    # Give slight headroom above high for value labels
+    pad_high = high_f + span * 0.12 if high_f >= 0 else high_f
+    pad_low = low_f - span * 0.12 if low_f < 0 else low_f
+    eff_span = (pad_high - pad_low) or 1.0
+
+    def x_at(idx):
+        return left + (plot_w * idx / (len(numbers) - 1))
+
+    def y_at(val):
+        return top + (pad_high - float(val)) / eff_span * plot_h
+
+    svg = [f'<svg class="line-svg" viewBox="0 0 {width:.0f} {height:.0f}" aria-hidden="true">']
+    # Horizontal gridlines at top, mid, bottom (and zero if crossing)
+    ticks = [high_f, (high_f + low_f) / 2.0, low_f]
+    if low_f < 0 < high_f:
+        ticks.append(0.0)
+    seen_y = []
+    for tick in ticks:
+        y = y_at(tick)
+        if any(abs(y - py) < 16 for py in seen_y):
             continue
-        x = step * i
-        paths.append(f'<i class="line-dot" style="left:{x:.6f}%;top:{point:.6f}%"></i>')
-        if i + 1 < len(points) and points[i + 1] is not None:
-            paths.append(f'<i class="line-segment" style="left:{x:.6f}%;width:{step:.6f}%;'
-                         f'--from:{point:.6f}%;--to:{points[i + 1]:.6f}%"></i>')
-    scale = f'<div class="line-scale" aria-hidden="true"><span>{high:f}</span><span>{low:f}</span></div>'
-    return (f'<div class="line-chart" aria-hidden="true">{scale}<div>{"".join(paths)}</div></div>'
-            + chart_legend(labels, values))
+        seen_y.append(y)
+        cls = "svg-zero" if tick == 0 else "svg-grid"
+        svg.append(f'<line class="{cls}" x1="{left:.1f}" y1="{y:.1f}" x2="{width - right:.1f}" y2="{y:.1f}"/>')
+        tick_label = f"{tick:,.1f}" if abs(tick) < 100 and tick % 1 else f"{tick:,.0f}"
+        svg.append(f'<text class="svg-axis" x="{left - 8:.1f}" y="{y + 3.5:.1f}" text-anchor="end">{escape(tick_label)}</text>')
+
+    # Build contiguous segments so missing points create clean gaps
+    segments = []
+    current = []
+    for i, num in enumerate(numbers):
+        if num is None:
+            if current:
+                segments.append(current)
+                current = []
+        else:
+            current.append((x_at(i), y_at(num)))
+    if current:
+        segments.append(current)
+
+    baseline_y = y_at(0 if low_f <= 0 <= high_f else low_f)
+    if low_f >= 0:
+        for seg in segments:
+            if len(seg) >= 2:
+                area_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in seg)
+                area_pts += f" {seg[-1][0]:.1f},{baseline_y:.1f} {seg[0][0]:.1f},{baseline_y:.1f}"
+                svg.append(f'<polygon class="svg-area" points="{area_pts}"/>')
+
+    for seg in segments:
+        if len(seg) >= 2:
+            pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in seg)
+            svg.append(f'<polyline class="svg-line" points="{pts}"/>')
+
+    for i, (label, shown, num) in enumerate(zip(labels, values, numbers)):
+        x = x_at(i)
+        svg.append(f'<text class="svg-period" x="{x:.1f}" y="{height - 10:.1f}" text-anchor="middle">{escape(label)}</text>')
+        if num is not None:
+            y = y_at(num)
+            svg.append(f'<circle class="svg-dot" cx="{x:.1f}" cy="{y:.1f}" r="4.2"/>')
+            val_y = max(13.0, y - 9.5) if float(num) >= 0 else min(height - 24.0, y + 15.0)
+            svg.append(f'<text class="svg-val" x="{x:.1f}" y="{val_y:.1f}" text-anchor="middle">{escape(shown)}</text>')
+
+    svg.append("</svg>")
+    return f'<div class="line-chart">{"".join(svg)}</div>' + chart_legend(labels, values)
 
 
 def bars_chart(kind, labels, values, numbers, low, high, fixed):
@@ -212,8 +295,12 @@ def bars_chart(kind, labels, values, numbers, low, high, fixed):
         if end is not None:
             left = (min(start, end) - low) / span * 100
             width = abs(end - start) / span * 100
-            style = ("change" if waterfall and 0 < i < len(ranges) - 1
-                     else "zero" if start == end else "total")
+            if waterfall and 0 < i < len(ranges) - 1:
+                style = "change positive" if end >= start else "change negative"
+            elif start == end:
+                style = "zero"
+            else:
+                style = "total negative" if end < 0 else "total"
             bar = f'<span class="bar {style}" style="left:{left:.5f}%;width:{width:.5f}%"></span>'
         bars.append(f'<li><span>{inline(label)}</span><span class="bar-track" aria-hidden="true">'
                     f'{bar}</span><span class="bar-value">{escape(value)}</span></li>')
@@ -284,13 +371,34 @@ def render_chart(spec, table):
             f'{graphic}{note_html}</figure>')
 
 
+def render_flow(spec):
+    if isinstance(spec, list):
+        title, steps = "", spec
+    elif isinstance(spec, dict) and set(spec) <= {"title", "steps"} and "steps" in spec:
+        title, steps = spec.get("title", ""), spec["steps"]
+        if not isinstance(title, str):
+            raise ValueError("A flow title must be text.")
+    else:
+        raise ValueError("A flow needs a list of at least two text steps.")
+    if (not isinstance(steps, list) or len(steps) < 2
+            or not all(isinstance(step, str) and step.strip() for step in steps)):
+        raise ValueError("A flow needs a list of at least two text steps.")
+    items = "".join(f"<li>{inline(step)}</li>" for step in steps)
+    label = escape(title) if title else "Causal sequence"
+    flow_ol = f'<ol class="flow" aria-label="{label}">{items}</ol>'
+    if title:
+        return f'<figure class="flow-figure"><figcaption>{inline(title)}</figcaption>{flow_ol}</figure>'
+    return flow_ol
+
+
 class Report:
     def __init__(self, terms=None):
         self.terms = terms
         self.headings = []
-        self.ids = {"report-content", "reference-index"}
+        self.ids = {"report-content", "reference-index", "toggle-theme", "toggle-study"}
         self.references = {}
         self.in_sources = False
+        self.has_study_blocks = False
 
     def cite(self, label, url):
         if url not in self.references:
@@ -302,10 +410,11 @@ class Report:
         return (f'<sup class="citation"><a href="#reference-{number}" '
                 f'aria-label="{description}" title="{description}">{number}</a></sup>')
 
-    def text(self, value):
+    def text(self, value, lookup=True):
         if self.in_sources:
             return inline(value)
-        return inline(value, self.cite, self.terms.plain if self.terms else escape)
+        plain = self.terms.plain if self.terms and lookup else escape
+        return inline(value, self.cite, plain)
 
     def source_index(self):
         if not self.references:
@@ -321,20 +430,50 @@ class Report:
         return ('<section class="references" aria-labelledby="reference-index"><h2 id="reference-index">'
                 'Source index</h2><ol>' + "".join(items) + '</ol></section>')
 
-    def heading(self, depth, label):
-        ascii_label = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode()
-        base = re.sub(r"[^a-z0-9]+", "-", ascii_label.lower()).strip("-") or "section"
+    def new_id(self, base):
         anchor = base
         index = 1
         while anchor in self.ids or re.fullmatch(r"reference-\d+", anchor):
             index += 1
             anchor = f"{base}-{index}"
         self.ids.add(anchor)
-        if depth in (2, 3):
+        return anchor
+
+    def heading(self, depth, label, contents=True):
+        ascii_label = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode()
+        base = re.sub(r"[^a-z0-9]+", "-", ascii_label.lower()).strip("-") or "section"
+        anchor = self.new_id(base)
+        if contents and depth in (2, 3):
             self.headings.append((depth, label, anchor))
         if depth == 2:
             self.in_sources = label.casefold() in {"sources", "core sources", "references"}
         return f'<h{depth} id="{anchor}">{inline(label)}</h{depth}>'
+
+    def statement_tabs(self, lines):
+        """Retained for backward compatibility with archived reports."""
+        starts = [i for i, line in enumerate(lines) if line.startswith("### ")]
+        titles = [lines[i][4:] for i in starts]
+        if titles != [title for _, title in STATEMENTS] or any(line.strip() for line in lines[:starts[0]]):
+            raise ValueError("Statement tabs require the income statement, balance sheet and cash flow headings in order.")
+        group = self.new_id("statement-tabs")
+        controls, panels = [], []
+        for (key, title), start, end in zip(STATEMENTS, starts, [*starts[1:], len(lines)]):
+            panel_body = lines[start + 1:end]
+            if not any(line.strip() for line in panel_body):
+                raise ValueError(f"Statement tab needs content: {title}.")
+            control = self.new_id(f"{group}-{key}")
+            panel = self.new_id(f"{control}-panel")
+            checked = " checked" if key == "income" else ""
+            controls.append(f'<input type="radio" name="{group}" id="{control}" value="{key}" '
+                            f'aria-controls="{panel}"{checked}>'
+                            f'<label for="{control}">{escape(title)}</label>')
+            heading = self.heading(3, title, contents=False)
+            panels.append(f'<section class="statement-panel {key}" id="{panel}" aria-label="{escape(title)}">\n{heading}\n'
+                          f'{self.blocks(panel_body)}\n</section>')
+        content = "\n".join(panels)
+        return ('<div class="statement-tabs"><div class="statement-select" role="group" '
+                f'aria-label="Financial statements">{"".join(controls)}</div>\n'
+                f'{content}\n</div>')
 
     def blocks(self, lines):
         result = []
@@ -359,12 +498,8 @@ class Report:
                         if not isinstance(spec, dict):
                             raise ValueError("Table options must be a JSON object.")
                         table_spec = spec
-                    elif (isinstance(spec, list) and len(spec) >= 2
-                          and all(isinstance(step, str) and step.strip() for step in spec)):
-                        steps = "".join(f"<li>{inline(step)}</li>" for step in spec)
-                        result.append(f'<ol class="flow" aria-label="Causal sequence">{steps}</ol>')
                     else:
-                        raise ValueError("A flow needs a list of at least two text steps.")
+                        result.append(render_flow(spec))
                 except ValueError as error:
                     raise ValueError(f"{error} {line}") from error
                 last_table = None
@@ -372,7 +507,12 @@ class Report:
             last_table = None
             if table_spec is not None and not line.startswith("|"):
                 raise ValueError("Place table options before the Markdown table.")
-            if line.startswith("<!--"):
+            if line == STATEMENT_TABS:
+                end = next((j for j in range(i, len(lines))
+                            if lines[j].startswith(("# ", "## "))), len(lines))
+                result.append(self.statement_tabs(lines[i:end]))
+                i = end
+            elif line.startswith("<!--"):
                 comment = COMMENT.match("\n".join([line, *lines[i:]]))
                 if not comment:
                     raise ValueError("Unclosed Markdown comment.")
@@ -384,10 +524,22 @@ class Report:
                 while i < len(lines) and lines[i].startswith(">"):
                     quote.append(lines[i][1:].removeprefix(" "))
                     i += 1
-                if quote[0].startswith("[!LEARN] "):
+                if quote[0].startswith("[!EXPLAIN] "):
+                    self.has_study_blocks = True
+                    title = inline(quote[0].removeprefix("[!EXPLAIN] "))
+                    content = self.blocks(quote[1:])
+                    result.append(f'<details class="study-aid"><summary><span class="block-tag">Study note</span> '
+                                  f'{title}</summary><div class="study-body">{content}</div></details>')
+                elif quote[0].startswith("[!DETAIL] "):
+                    title = inline(quote[0].removeprefix("[!DETAIL] "))
+                    content = self.blocks(quote[1:])
+                    result.append(f'<details class="detail-block"><summary><span class="block-tag">Detail</span> '
+                                  f'{title}</summary><div class="detail-body">{content}</div></details>')
+                elif quote[0].startswith("[!LEARN] "):
+                    self.has_study_blocks = True
                     title = inline(quote[0].removeprefix("[!LEARN] "))
                     content = self.blocks(quote[1:])
-                    result.append(f'<details class="lesson" open><summary>{title}</summary>'
+                    result.append(f'<details class="lesson study-aid" open><summary>{title}</summary>'
                                   f'<div class="lesson-body">{content}</div></details>')
                 else:
                     result.append(f"<blockquote>{self.blocks(quote)}</blockquote>")
@@ -403,7 +555,7 @@ class Report:
                 if len(header) < 2 or any(len(row) != len(header) for row in [rules, *rows]):
                     raise ValueError(f"Table column counts do not match: {line}")
                 last_table = [header, *rows]
-                result.append(render_table(header, rules, rows, table_spec or {}, self.text))
+                result.append(render_table(header, rules, rows, table_spec or {}, self.text, self.new_id))
                 table_spec = None
             elif item := LIST_ITEM.fullmatch(line):
                 tag = "ul" if item[1] == "-" else "ol"
@@ -428,8 +580,14 @@ class Report:
                 if CITATIONS_ONLY.fullmatch(rendered):
                     result.append(f'<p class="table-sources">Sources {rendered}</p>')
                 else:
-                    callout = re.match(r"^\*\*(Takeaway|Assumption|Early signal|Milestone)\.\*\* ", content)
-                    opening = '<p class="reading-note">' if callout else "<p>"
+                    callout = CALLOUT.match(content)
+                    if callout:
+                        kind = callout[1]
+                        extra = (" note-debate" if kind in ("Key debate", "Counter-evidence")
+                                 else " note-core" if kind in ("Takeaway", "Core truth") else "")
+                        opening = f'<p class="reading-note{extra}">'
+                    else:
+                        opening = "<p>"
                     result.append(f"{opening}{rendered}</p>")
         if table_spec is not None:
             raise ValueError("Place table options before the Markdown table.")
@@ -450,22 +608,44 @@ class Report:
                       if HEADING.fullmatch(line)), len(lines))
         introduction = self.blocks(lines[1:start])
         body = self.blocks(lines[start:])
+        glossary_anchor = ""
         if entries:
             heading = self.heading(2, terminology.TITLE)
-            anchor = self.headings[-1][2]
-            introduction += (f'<p class="lookup">Dotted terms have quick definitions. '
-                             f'<a href="#{anchor}">Financial glossary</a></p>')
-            body += "\n" + heading + self.terms.glossary()
+            glossary_anchor = self.headings[-1][2]
+            introduction += (f'<p class="lookup">Dotted terms carry quick definitions · '
+                             f'<a href="#{glossary_anchor}">Financial glossary</a></p>')
+            body += (f'\n<section class="glossary-section" aria-labelledby="{glossary_anchor}">'
+                     f'{heading}{self.terms.glossary()}</section>')
         sources = self.source_index()
         if sources:
             self.headings.append((2, "Source index", "reference-index"))
-        contents = "".join(f'<li class="level-{depth}"><a href="#{anchor}">{inline(label)}</a></li>'
-                           for depth, label, anchor in self.headings)
+        contents = "".join(
+            f'<li class="level-{depth}{" nav-glossary" if anchor == glossary_anchor else ""}">'
+            f'<a href="#{anchor}">{inline(label)}</a></li>'
+            for depth, label, anchor in self.headings
+        )
         nav = (f'<nav aria-label="Contents"><h2>Contents</h2><ul>{contents}</ul></nav>'
                if contents else "")
         active_links = ",\n".join(f'body:has(#{anchor}:target) nav a[href="#{anchor}"]'
                                   for _, _, anchor in self.headings)
         active_style = f"{active_links} {{ background: var(--tint); color: var(--accent); }}" if active_links else ""
+
+        study_control = ""
+        if entries or self.has_study_blocks:
+            study_control = (
+                '<span class="control-item">'
+                '<input type="checkbox" id="toggle-study" class="pref-toggle" checked>'
+                '<label for="toggle-study" class="control-pill">'
+                '<span class="pill-dot" aria-hidden="true"></span>Study aids</label></span>'
+            )
+        theme_control = (
+            '<span class="control-item">'
+            '<input type="checkbox" id="toggle-theme" class="pref-toggle">'
+            '<label for="toggle-theme" class="control-pill">'
+            '<span class="pill-dot" aria-hidden="true"></span>Dark mode</label></span>'
+        )
+        controls = f'<div class="reading-controls" role="group" aria-label="Reading preferences">{study_control}{theme_control}</div>'
+
         return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -479,8 +659,13 @@ class Report:
 <body>
   <a class="skip" href="#report-content">Skip to report</a>
   <header class="masthead">
-    <h1>{inline(title)}</h1>
-    {introduction}
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <h1>{inline(title)}</h1>
+        {controls}
+      </div>
+      {introduction}
+    </div>
   </header>
   <div class="layout{' with-toc' if contents else ''}">
     {nav}

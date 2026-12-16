@@ -1,56 +1,50 @@
 # Financial Analysis Skill
 
-Research a public company's results, compare reporting periods, and explain what changed in the business. The skill starts with official disclosures, uses a Python calculator for derived figures, and can turn a Markdown report into a standalone HTML file.
+An evidence-based company research and financial education skill designed to help an individual long-term investor deeply understand a public company — its business model, industry, competitive position, multi-year financial engine, management capital allocation, future prospects, and implied valuation expectations — so they can write meaningful research notes in their own words and build their own investment thesis.
 
-## Use it in Codex
+The skill never issues buy/hold/sell recommendations or target prices.
 
-Clone this repository and open the checkout as a Codex project. The skill lives in `.agents/skills/financial-analysis/`. For use in another project, copy that entire `financial-analysis` folder into the other project's `.agents/skills/` directory and start a new session.
+## Use it
 
-## Research in Codex
+Clone this repository and open it as an agent project. The distributable skill lives in `.agents/skills/financial-analysis/`. To use it in another workspace, copy that folder into `.agents/skills/` and start a new session.
 
-Beginner is the default. It adds company-specific explanations, quick definitions and a sourced glossary. Normal preserves the financial evidence, completed calculations, reconciliations, business implications and uncertainty. Both modes use the same company research. An investor’s experience with finance does not determine how much company context to include.
+## Workflows
+
+Every report is published as **one unified Markdown + standalone HTML pair** with clear, accessible writing by default and pure-CSS controls in the HTML header for **Study aids (ON by default)** and **Warm Light / Dark theme (Warm Light default)**.
 
 | Example prompt | Result |
 | --- | --- |
-| Research Fabrinet as a company I have never studied. | Initial Beginner review with products, customers, economics, competition, financial position and risks |
-| Analyse the latest Nebius earnings in Normal mode. | Focused update with historical comparisons, investment, cash use and funding |
-| Research Cloudflare in both modes using the same sources and calculations. | Two separate Markdown and standalone HTML pairs |
-| Explain the change in Cloudflare retention in Beginner mode. | Targeted explanation without a full report |
-| Compare Microsoft and Alphabet in Normal mode, include a glossary and save both formats. | Shared comparison with optional terminology and explicit comparability limits |
-| Convert this existing report to Normal mode and preserve the original evidence date. | New revision with the original findings and essential accounting qualifications |
+| Research ServiceNow as a long-term investor. | Cohesive ~8–12 min **Company deep dive** covering business model, industry & competition, 3–5 yr financial engine + latest quarter inflections, management & capital allocation, future scenarios, objective valuation context, and open investor debates |
+| Update my ServiceNow research for Q4 results. | Focused **Periodic update** highlighting structural changes, financial inflections, execution vs. prior commitments, and updated valuation context |
+| Compare ServiceNow and Salesforce on growth durability and SBC dilution. | **Peer comparison** with aligned dates, explicit comparability limits, and verified calculations |
+| Explain why SoFi's operating cash flow is negative while GAAP profit is positive. | Concise **Targeted follow-up** grounded in official disclosures |
 
-Codex handles research, scope selection, verification and writing. Python calculates metrics and publishes the completed draft. Initial reviews and requested updates are saved under `research/<company>/`. Comparisons and ordinary follow-ups are saved on request. Reported financials require usable official disclosures. Yahoo Finance is supplementary. Definitions have their own supporting references.
+- **Tiered source policy:** Official filings and regulatory disclosures (Tier 1) are mandatory for all reported financials; competitor filings, earnings call transcripts, and reputable industry research (Tier 2) plus dated market data and established financial journalism (Tier 3) provide balanced competitive, management, and valuation context.
+- **Deterministic math:** Derived metrics (`sum`, `average`, `difference`, `product`, `ratio`, `percent`, `growth`, `cagr`) run through `scripts/calculate.py` at 34-digit `Decimal` precision.
+- **Offline, zero-JS HTML:** Pure Python 3.10+ stdlib renders self-contained HTML (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`) with warm paper light mode, dark mode toggle, unobtrusive Study Aids toggle (native Popover definitions + collapsed `[!EXPLAIN]` notes + sourced glossary), collapsed `[!DETAIL]` technical reconciliations, inline SVG trend charts, and clean print CSS.
 
-## Offline example
+## CLI usage
 
-Python 3.10+ with the standard library is enough for publishing. These commands use an existing historical Cloudflare analysis of Q4 and FY2024. The example includes quarterly YoY and QoQ columns, a regional breakdown, retention, the balance sheet, cash flow and scenarios. The numbers in the draft were authored from disclosures and the calculator results. Publishing does not fetch data or refresh figures.
+From the repository root (Python 3.10+ stdlib only):
 
-```sh
+```powershell
 python .agents/skills/financial-analysis/scripts/calculate.py examples/saas-calc.json
-python .agents/skills/financial-analysis/scripts/publish.py examples/saas.md --audit --terms examples/saas-terms.json --require "working capital"
-python .agents/skills/financial-analysis/scripts/publish.py examples/saas.md --scope initial --mode both --terms examples/saas-terms.json --out research/cloudflare/fy2024
+python .agents/skills/financial-analysis/scripts/publish.py draft.md --audit --require "working capital"
+python .agents/skills/financial-analysis/scripts/publish.py draft.md --scope deep-dive --terms terms.json --out research/company/YYYY-MM-DD-deep-dive
 ```
 
-Open the resulting fy2024-beginner.html or fy2024-normal.html directly. Dotted terms support touch and keyboard interaction. Markdown, print and browsers without popovers retain the full glossary. Source links require connectivity. Existing files are protected, so choose a fresh output stem on subsequent runs.
+To re-render an existing or archived Markdown report directly:
 
-[Scope and mode guidance](.agents/skills/financial-analysis/references/modes.md) and [publishing instructions](.agents/skills/financial-analysis/references/report-format.md) cover custom terminology, optional glossary settings, safe conversion and rendering from archived Markdown.
+```powershell
+python .agents/skills/financial-analysis/scripts/render.py research/<company>/<report>.md
+```
 
 ## Verification and layout
 
-- Only [the skill directory](.agents/skills/financial-analysis/) is required for distribution. Its scripts, style sheets and references travel together.
-- [Examples](examples/) contains editable drafts and calculation batches. [Tests](tests/) includes smaller historical Fabrinet and Nebius cases. Generated reports stay outside the distribution.
-- [Review](review/) preserves earlier design research, prototype iterations and screenshots. Production does not import the review archive.
-- Run `python -m unittest discover -s tests -v` from the repository root. For optional Chrome checks with Playwright installed, run `node tests/browser.cjs research/cloudflare/fy2024` after generating the example. Neither Chrome nor Playwright is a runtime dependency.
+- [The skill directory](.agents/skills/financial-analysis/) is self-contained for distribution (`SKILL.md`, `references/`, `scripts/`).
+- [Methodology](.agents/skills/financial-analysis/references/methodology.md) documents the 7-chapter analytical framework, tiered source policy, and sector lenses.
+- [Report format](.agents/skills/financial-analysis/references/report-format.md) documents Markdown blocks (`[!DETAIL]`, `[!EXPLAIN]`, tables, inline SVG charts, flows) and publishing options.
+- Run `python -m unittest discover -s tests -v` from the repository root to execute the offline regression suite.
+- Optional Chrome/Playwright verification: `node tests/browser.cjs <published-stem>`.
 
-## Legacy renderer and calculator
-
-From the repository root:
-
-```sh
-python .agents/skills/financial-analysis/scripts/calculate.py examples/calculations.json
-python .agents/skills/financial-analysis/scripts/render.py examples/synthetic-earnings.md
-```
-
-Use `python3` or `py -3` if that is how your system runs Python. The calculator returns 25% year-over-year revenue growth, 4 percentage points of operating margin expansion, and an unavailable result for the missing consensus estimate. Open the generated `examples/synthetic-earnings.html` in your browser.
-
-See the [skill instructions](.agents/skills/financial-analysis/SKILL.md) and the [report format](.agents/skills/financial-analysis/references/report-format.md). The [MIT license](LICENSE) applies to this repository.
+The [MIT license](LICENSE) applies to this repository.
