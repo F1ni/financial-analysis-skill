@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>ServiceNow · Long-Term Company Deep Dive</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #faf8f4;
+  --surface: #ffffff;
+  --masthead: #f2efe8;
+  --ink: #1e2320;
+  --muted: #58615b;
+  --accent: #1f5c48;
+  --gold: #8c5e1a;
+  --debate: #8b3a2b;
+  --negative: #a13a2f;
+  --rule: #ddd8ce;
+  --rule-strong: #bfb8aa;
+  --stripe: #f7f5f0;
+  --tint: #edf4f1;
+  --table-head: #eeebe3;
+  --series-0: #1f5c48;
+  --series-1: #3b6f8c;
+  --series-2: #a6782e;
+  --series-3: #6c7a72;
+  --series-4: #8b3a2b;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --page: 74rem;
+  --gutter: clamp(1rem, 3.5vw, 2.25rem);
+  --bar-columns: minmax(5rem, 13.5rem) minmax(2rem, 1fr) minmax(4.5rem, max-content);
+  font: 100%/1.68 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media screen {
+  @supports selector(body:has(input:checked)) {
+    body:has(#toggle-theme:checked) {
+      color-scheme: dark;
+      --paper: #141716;
+      --surface: #1b201e;
+      --masthead: #182722;
+      --ink: #e8e3d9;
+      --muted: #a4aba6;
+      --accent: #7fc8a3;
+      --gold: #d4b06a;
+      --debate: #df8a78;
+      --negative: #df7d6b;
+      --rule: #303935;
+      --rule-strong: #495751;
+      --stripe: #1f2523;
+      --tint: #1d322b;
+      --table-head: #232d29;
+      --series-0: #7fc8a3;
+      --series-1: #7eb2d6;
+      --series-2: #d4b06a;
+      --series-3: #9ba5a0;
+      --series-4: #df8a78;
+    }
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; padding: .2rem .5rem; background: var(--surface); }
+
+.masthead {
+  background: var(--masthead);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(1.75rem, 4vw, 2.85rem) var(--gutter) 1.65rem;
+}
+.masthead-inner { max-width: calc(var(--page) - var(--gutter) * 2); margin: auto; }
+.masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+}
+.masthead h1 {
+  font: normal clamp(1.9rem, 4.4vw, 3.05rem)/1.12 var(--serif);
+  letter-spacing: -.022em;
+  margin: 0 0 .5rem;
+  max-width: 28ch;
+  color: var(--ink);
+}
+.masthead p { max-width: 72ch; margin: .42rem 0 0; color: var(--muted); font-size: .94rem; }
+.masthead p:first-of-type { max-width: 86ch; }
+.masthead strong { font-weight: 640; color: var(--ink); }
+
+.reading-controls { display: none; }
+@media screen {
+  @supports selector(body:has(input:checked)) {
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+      padding-top: .25rem;
+    }
+    .control-item { position: relative; display: inline-flex; }
+    .pref-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .control-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      padding: .34rem .72rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .81rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.3;
+    }
+    .control-pill:hover { border-color: var(--accent); color: var(--ink); }
+    .pill-dot {
+      width: .52rem;
+      height: .52rem;
+      border-radius: 50%;
+      background: var(--rule-strong);
+      transition: background .15s ease;
+    }
+    .pref-toggle:checked + .control-pill {
+      border-color: var(--accent);
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .pref-toggle:checked + .control-pill .pill-dot { background: var(--accent); }
+    .pref-toggle:focus-visible + .control-pill {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    body:has(#toggle-study:not(:checked)) .study-aid,
+    body:has(#toggle-study:not(:checked)) .glossary-section,
+    body:has(#toggle-study:not(:checked)) .lookup,
+    body:has(#toggle-study:not(:checked)) .nav-glossary {
+      display: none !important;
+    }
+  }
+}
+
+.layout { max-width: var(--page); margin: auto; padding: 2.1rem var(--gutter) 4.5rem; }
+.with-toc { display: grid; grid-template-columns: minmax(11.5rem, 14.5rem) minmax(0, 1fr); gap: 3.2rem; }
+nav {
+  align-self: start;
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  padding: .65rem .35rem .4rem;
+  border-top: 2px solid var(--rule-strong);
+  font-size: .85rem;
+}
+nav h2 { margin: 0 0 .55rem; font: 650 .86rem/1.5 system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+nav ul, .chart ul, .flow { list-style: none; padding: 0; margin: 0; }
+nav .level-2 { margin-top: .42rem; font-weight: 630; }
+nav .level-3 { padding-left: .75rem; font-size: .82rem; }
+nav a { display: block; padding: .2rem .38rem; border-radius: .22rem; text-decoration: none; color: var(--muted); line-height: 1.34; }
+nav .level-2 a { color: var(--ink); }
+nav a:hover { color: var(--accent); text-decoration: underline; }
+
+main { min-width: 0; }
+main h2 {
+  border-top: 1px solid var(--rule);
+  margin: 2.75rem 0 .95rem;
+  padding-top: 1.05rem;
+  font: normal clamp(1.5rem, 2.7vw, 2.05rem)/1.18 var(--serif);
+  color: var(--ink);
+  letter-spacing: -.015em;
+}
+main > h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+h3 { margin: 1.65rem 0 .45rem; font-size: 1.08rem; font-weight: 680; line-height: 1.35; color: var(--accent); }
+h4 { margin: 1.25rem 0 .35rem; font-size: .96rem; font-weight: 670; color: var(--ink); }
+h2, h3, h4, h5, h6, [id^="reference-"] { scroll-margin-top: 1.25rem; }
+h2:target, h3:target { color: var(--accent); }
+main p, main > ul, main > ol:not(.flow) { max-width: 68ch; }
+p { margin: .48rem 0 .95rem; }
+strong { font-weight: 650; }
+main ul, main ol { padding-left: 1.35rem; }
+main li { margin-bottom: .52rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule-strong); color: var(--muted); }
+
+.reading-note {
+  max-width: 68ch;
+  padding: .68rem .95rem;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  border-radius: 0 .28rem .28rem 0;
+}
+.reading-note.note-core {
+  border-left-color: var(--accent);
+  background: var(--tint);
+}
+.reading-note.note-debate {
+  border-left-color: var(--debate);
+  background: color-mix(in srgb, var(--debate) 6%, var(--surface));
+}
+.reading-note.note-debate strong:first-child { color: var(--debate); }
+
+.overview { margin: .95rem 0 1.45rem; }
+.overview > p { color: var(--muted); font-size: .82rem; margin: 0 0 .44rem; }
+.overview dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  margin: 0;
+  background: var(--surface);
+  overflow: hidden;
+}
+.overview dl > div { border-left: 1px solid var(--rule); padding: .72rem .88rem; }
+.overview dl > div:first-child { border-left: 0; }
+.overview dt { font-size: .8rem; font-weight: 620; color: var(--muted); }
+.overview dd { margin: .14rem 0 0; color: var(--accent); font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 680; line-height: 1.15; letter-spacing: -.025em; }
+
+/* Legacy statement-tabs compatibility for archived reports */
+.statement-select { display: none; }
+@media screen {
+  @supports selector(div:has(input:checked)) {
+    .statement-select { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .statement-select input, .statement-panel > h3 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .statement-select label {
+      padding: .48rem .85rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: .4rem;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .88rem;
+      font-weight: 640;
+      cursor: pointer;
+    }
+    .statement-select label:hover { border-color: var(--accent); }
+    .statement-select input:checked + label {
+      border-color: var(--accent);
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .statement-select input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .statement-tabs:has(> .statement-select [value="income"]:checked) > .statement-panel:not(.income),
+    .statement-tabs:has(> .statement-select [value="balance"]:checked) > .statement-panel:not(.balance),
+    .statement-tabs:has(> .statement-select [value="cash"]:checked) > .statement-panel:not(.cash) {
+      display: none;
+    }
+  }
+}
+
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9rem; background: var(--surface); border: 1px solid var(--rule); border-radius: .3rem; overflow: hidden; }
+table, .overview dd, .chart { font-variant-numeric: tabular-nums; }
+caption { padding: 0 0 .4rem; text-align: left; color: var(--muted); font-size: .79rem; font-weight: 640; }
+th, td { padding: .56rem .72rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+thead th { background: var(--table-head); border-bottom: 1px solid var(--rule-strong); font-weight: 660; line-height: 1.3; font-size: .86rem; }
+tbody th { font-weight: 600; min-width: 8rem; }
+tbody tr:nth-child(even of :not(.metric-definition)) { background: var(--stripe); }
+.right { text-align: right; }
+.center { text-align: center; }
+td.right, td.center { white-space: nowrap; }
+td.latest, th.latest { background: var(--tint); font-weight: 680; }
+thead .latest { border-top: 2px solid var(--accent); }
+thead small { display: block; margin-top: .12rem; font-size: .68rem; color: var(--accent); }
+.table-group th {
+  background: var(--stripe);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .77rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding-block: .32rem;
+}
+.metric-toggle { display: none; }
+.metric-definition td { background: var(--tint); }
+.metric-definition p {
+  max-width: min(64ch, calc(100vw - 4rem));
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+@media screen {
+  @supports selector(tr:has(details[open])) {
+    .defined-metric .metric-name, .metric-definition { display: none; }
+    .metric-toggle { display: block; }
+    .metric-toggle summary {
+      min-height: 1.5rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .metric-toggle summary:hover { text-decoration: underline; }
+    .defined-metric:has(.metric-toggle[open]) + .metric-definition { display: table-row; }
+  }
+}
+.forecast thead th { border-top: 2px dashed var(--rule-strong); }
+.forecast td.right { white-space: normal; }
+
+/* Study notes ([!EXPLAIN]) — concise, unobtrusive, collapsed by default */
+.study-aid:not(.lesson) {
+  max-width: 68ch;
+  margin: .72rem 0 1rem;
+  padding: .42rem .85rem;
+  border: 1px solid var(--rule);
+  border-left: 2.5px solid var(--gold);
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.study-aid:not(.lesson) summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: .87rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.study-aid:not(.lesson) summary:hover { color: var(--ink); }
+.study-aid[open]:not(.lesson) summary { color: var(--gold); }
+.study-body { padding-top: .5rem; font-size: .92rem; }
+.study-body > :last-child { margin-bottom: 0; }
+
+/* Secondary technical detail ([!DETAIL]) — collapsed by default, always available */
+.detail-block {
+  margin: .85rem 0 1.25rem;
+  padding: .5rem .95rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--surface);
+}
+.detail-block summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 630;
+  line-height: 1.4;
+}
+.detail-block summary:hover { color: var(--accent); }
+.detail-body { padding-top: .65rem; }
+.detail-body > :last-child { margin-bottom: 0; }
+
+.block-tag {
+  display: inline-block;
+  margin-right: .45rem;
+  padding: .05rem .42rem;
+  border-radius: .2rem;
+  font-size: .72rem;
+  font-weight: 680;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  vertical-align: .05em;
+}
+.study-aid .block-tag {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
+.detail-block .block-tag {
+  background: var(--table-head);
+  color: var(--muted);
+}
+
+/* Legacy [!LEARN] lesson styling */
+.lesson {
+  margin: 1rem 0;
+  padding: .8rem clamp(.8rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+.lesson summary { cursor: pointer; color: var(--gold); font-size: 1.02rem; font-weight: 660; }
+.lesson summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.lesson-body { padding-top: .6rem; }
+.lesson-body > :last-child { margin-bottom: 0; }
+
+.chart {
+  margin: 1rem 0 1.35rem;
+  padding: .9rem 1.05rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: .32rem;
+  background: var(--surface);
+}
+.chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-bottom: .7rem; line-height: 1.35; }
+.chart figcaption span, .chart-note { color: var(--muted); font-size: .81rem; }
+.chart-note { margin: .62rem 0 0; }
+.bar-chart li, .chart-scale { display: grid; grid-template-columns: var(--bar-columns); align-items: center; gap: .65rem; }
+.bar-chart li { margin: .34rem 0; font-size: .85rem; }
+.chart-scale { color: var(--muted); font-size: .72rem; }
+.chart-scale > span { grid-area: 1 / 2; justify-self: start; }
+.chart-scale > :last-child { justify-self: end; }
+.bar-track { position: relative; height: .72rem; background: var(--table-head); border-radius: .14rem; }
+.bar-track::before { content: ""; position: absolute; left: var(--zero); height: 100%; border-left: 1px solid var(--rule-strong); }
+.bar { position: absolute; height: 100%; background: var(--series-0); border-radius: .12rem; }
+.bar.change { background: var(--series-1); }
+.bar.change.positive { background: var(--series-0); }
+.bar.change.negative, .bar.total.negative { background: var(--negative); }
+.bar.zero { min-width: 2px; }
+.bar-value { text-align: right; font-weight: 650; }
+.stacked-track { display: flex; height: 1.05rem; overflow: hidden; border-radius: .18rem; }
+.swatch { background: var(--swatch); }
+.chart .chart-legend { display: grid; gap: 0 .9rem; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); margin-top: .55rem; }
+.chart-legend li { display: flex; align-items: baseline; gap: .38rem; font-size: .83rem; margin: 0; padding: .24rem 0; }
+.chart-legend li strong { margin-left: auto; white-space: nowrap; }
+.chart-legend .swatch { display: inline-block; width: .58rem; height: .58rem; flex-shrink: 0; border-radius: .1rem; }
+.donut { display: flex; align-items: center; gap: .8rem 1.25rem; flex-wrap: wrap; }
+.donut-track {
+  flex: 0 0 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 0 47%, transparent 48%), conic-gradient(var(--segments));
+}
+.donut .chart-legend { flex: 1 1 15rem; }
+
+/* Inline SVG line chart */
+.line-chart { width: 100%; }
+.line-svg { display: block; width: 100%; height: auto; max-height: 14rem; overflow: visible; }
+.svg-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.svg-zero { stroke: var(--rule-strong); stroke-width: 1.2; }
+.svg-axis { fill: var(--muted); font-size: 11px; }
+.svg-period { fill: var(--muted); font-size: 11.5px; font-weight: 500; }
+.svg-area { fill: color-mix(in srgb, var(--series-0) 11%, transparent); }
+.svg-line { fill: none; stroke: var(--series-0); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.svg-dot { fill: var(--surface); stroke: var(--series-0); stroke-width: 2.5; }
+.svg-val { fill: var(--ink); font-size: 11.5px; font-weight: 660; }
+
+.flow-figure { margin: .9rem 0 1.15rem; }
+.flow-figure figcaption { font-size: .81rem; font-weight: 640; color: var(--muted); margin-bottom: .35rem; }
+.flow {
+  display: flex;
+  gap: .55rem 1.55rem;
+  margin: .6rem 0 1rem;
+}
+.flow-figure .flow { margin-top: 0; }
+.flow li { position: relative; min-width: 0; flex: 1 1 0; margin: 0; padding: .48rem .68rem; border: 1px solid var(--rule); border-top: 2px solid var(--accent); border-radius: .24rem; background: var(--surface); font-size: .84rem; font-weight: 600; line-height: 1.38; overflow-wrap: anywhere; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -1.18rem; top: .48rem; color: var(--muted); font-weight: 400; }
+
+.citation { font-size: .72em; line-height: 0; white-space: nowrap; }
+.citation a { display: inline-block; min-width: 1.1em; padding: 0 .14em; color: var(--accent); text-align: center; text-decoration: none; font-weight: 680; line-height: 1.35; }
+.citation a:hover { text-decoration: underline; }
+.table-sources { margin-top: -.45rem; color: var(--muted); font-size: .8rem; }
+.references ol { margin: 0; padding-left: 1.7rem; }
+.references li { padding: .24rem .4rem; margin: .1rem 0; font-size: .86rem; }
+.references li:target { background: var(--tint); outline: 1px solid var(--rule-strong); }
+.references li p { color: var(--muted); margin: .1rem 0 0; font-size: .78rem; }
+.source-domain { color: var(--muted); margin-left: .6rem; font-size: .76rem; overflow-wrap: anywhere; }
+
+@media (max-width: 54rem) {
+  .with-toc { display: block; }
+  nav { position: static; max-height: none; margin-bottom: 1.6rem; }
+  nav ul { columns: 2 10rem; }
+  nav li { break-inside: avoid; }
+  .flow { display: grid; }
+  .flow li + li::before { content: "\2193"; left: .52rem; top: -.92rem; }
+  .flow li { padding-left: 1.65rem; }
+}
+@media screen and (max-width: 45rem) {
+  .reported tr > th:first-child:not([scope="rowgroup"]) {
+    position: sticky;
+    left: 0;
+    border-right: 1px solid var(--rule);
+  }
+  .reported tbody th[scope="row"] { background: var(--surface); }
+  .reported .table-group span, .reported caption span { position: sticky; left: .65rem; }
+}
+@media (max-width: 33rem) {
+  :root { --bar-columns: minmax(4.5rem, 8rem) minmax(1.25rem, 1fr) minmax(3.5rem, auto); }
+  .overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview dl > div:nth-child(odd) { border-left: 0; }
+  .overview dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .chart { padding-inline: .72rem; }
+  .bar-chart li, .chart-scale { gap: .35rem; }
+}
+
+@page { margin: 16mm; }
+@media print {
+  :root, body:has(#toggle-theme:checked) {
+    color-scheme: light;
+    --paper: #fff;
+    --surface: #fff;
+    --masthead: #fff;
+    --ink: #1e2320;
+    --muted: #4d554e;
+    --accent: #1f5c48;
+    --gold: #735018;
+    --debate: #7a3124;
+    --negative: #8c3228;
+    --rule: #d4d9d5;
+    --rule-strong: #adb5af;
+    --stripe: #f7f8f7;
+    --tint: #f1f5f3;
+    --table-head: #eff2f0;
+    font-size: 10pt;
+  }
+  .masthead { padding: 0 0 .75rem; border-top: 0; }
+  .masthead h1 { font-size: 22pt; max-width: none; }
+  nav, .skip, .reading-controls { display: none !important; }
+  .layout, .with-toc { display: block; padding: .85rem 0 0; }
+  main p, main ul, main ol, .reading-note, .study-aid { max-width: none; }
+  main h2 { margin-top: 1.7rem; }
+  h2, h3, h4, summary, caption, .table-group { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: .35rem; }
+  td.right, td.center { white-space: normal; }
+  thead { display: table-header-group; }
+  tr, .chart, .overview, .flow, .flow-figure, .references li, .study-aid, .detail-block { break-inside: avoid; }
+  .chart, .overview, .latest, .reading-note { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  details::details-content { content-visibility: visible !important; }
+}
+
+.word,.word-link{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;text-decoration:underline dotted color-mix(in srgb,var(--accent) 48%,transparent);text-underline-offset:.24em;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.word,.meaning,.word-plain{display:none}
+.lookup{color:var(--muted);font-size:.84rem}
+.word:hover,.word-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.word:focus-visible,.meaning button:focus-visible,.entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.entry{border-top:1px solid var(--rule);padding:.62rem 0;scroll-margin-top:1rem;break-inside:avoid}
+.entry dt{font-weight:650;color:var(--accent)}
+.entry dd{margin:.22rem 0 0;max-width:68ch}
+.entry:target{background:var(--tint)}
+.letters{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.letters a{min-width:2rem;text-align:center;padding:.28rem;text-decoration:none;border-bottom:1px solid var(--rule)}
+.letters a:hover{background:var(--surface)}
+@supports selector(:popover-open){
+ .word-link{display:none}
+ .word{display:inline-block}
+ .meaning:popover-open{display:block;position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom));margin:auto;width:min(32rem,calc(100% - 2rem));max-height:45vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-left:3px solid var(--gold);border-radius:.3rem;padding:1rem 1.15rem;box-shadow:0 8px 30px #0003;font:.95rem/1.55 system-ui;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .meaning strong{display:block;color:var(--gold);margin-bottom:.28rem}
+ .meaning button{float:right;border:1px solid var(--rule);border-radius:.25rem;padding:.35rem .65rem;background:transparent;color:var(--accent);font:600 .86rem system-ui;min-height:40px;margin-left:.75rem;cursor:pointer}
+}
+@media screen{
+ @supports selector(body:has(input:checked)){
+  body:has(#toggle-study:not(:checked)) .word,
+  body:has(#toggle-study:not(:checked)) .word-link,
+  body:has(#toggle-study:not(:checked)) .meaning{display:none!important}
+  body:has(#toggle-study:not(:checked)) .word-plain{display:inline!important}
+ }
+}
+@media print{
+ .meaning,.meaning:popover-open,.lookup,.word,.word-plain{display:none!important}
+ .word-link{display:inline!important;text-decoration:none}
+ .letters{display:none}
+ .lesson,.study-aid{break-inside:avoid}
+ .entry{padding:.33rem 0}
+ .entry dt,.entry dd{display:inline}
+ .entry dt::after{content:". "}
+}
+
+body:has(#1-the-business-model:target) nav a[href="#1-the-business-model"],
+body:has(#one-workflow-platform-monetised-through-multi-year-enterprise-subscriptions:target) nav a[href="#one-workflow-platform-monetised-through-multi-year-enterprise-subscriptions"],
+body:has(#three-operating-drivers-govern-the-business-engine:target) nav a[href="#three-operating-drivers-govern-the-business-engine"],
+body:has(#2-industry-competitive-position:target) nav a[href="#2-industry-competitive-position"],
+body:has(#enterprise-workflow-software-is-converging-into-an-ai-control-layer-battle:target) nav a[href="#enterprise-workflow-software-is-converging-into-an-ai-control-layer-battle"],
+body:has(#switching-costs-remain-formidable-but-the-moat-is-being-tested-on-two-fronts:target) nav a[href="#switching-costs-remain-formidable-but-the-moat-is-being-tested-on-two-fronts"],
+body:has(#3-multi-year-financial-engine-recent-trajectory:target) nav a[href="#3-multi-year-financial-engine-recent-trajectory"],
+body:has(#five-years-of-disciplined-20-compounding-and-operating-leverage:target) nav a[href="#five-years-of-disciplined-20-compounding-and-operating-leverage"],
+body:has(#2026-marks-a-sharp-structural-inflection-in-margins-cash-quality-and-debt:target) nav a[href="#2026-marks-a-sharp-structural-inflection-in-margins-cash-quality-and-debt"],
+body:has(#4-management-capital-allocation:target) nav a[href="#4-management-capital-allocation"],
+body:has(#strong-operational-execution-meets-an-untested-large-m-a-pivot:target) nav a[href="#strong-operational-execution-meets-an-untested-large-m-a-pivot"],
+body:has(#5-future-prospects-scenarios-key-uncertainties:target) nav a[href="#5-future-prospects-scenarios-key-uncertainties"],
+body:has(#a-huge-enterprise-automation-runway-paired-with-real-business-model-risk:target) nav a[href="#a-huge-enterprise-automation-runway-paired-with-real-business-model-risk"],
+body:has(#plausible-bull-path-the-neutral-enterprise-ai-control-tower:target) nav a[href="#plausible-bull-path-the-neutral-enterprise-ai-control-tower"],
+body:has(#plausible-bear-path-seat-compression-meets-expensive-integration:target) nav a[href="#plausible-bear-path-seat-compression-meets-expensive-integration"],
+body:has(#6-valuation-context-what-the-market-is-pricing-in:target) nav a[href="#6-valuation-context-what-the-market-is-pricing-in"],
+body:has(#7-open-questions-signals-to-watch:target) nav a[href="#7-open-questions-signals-to-watch"],
+body:has(#financial-glossary:target) nav a[href="#financial-glossary"],
+body:has(#reference-index:target) nav a[href="#reference-index"] { background: var(--tint); color: var(--accent); }</style>
+</head>
+<body>
+  <a class="skip" href="#report-content">Skip to report</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <h1>ServiceNow · Long-Term Company Deep Dive</h1>
+        <div class="reading-controls" role="group" aria-label="Reading preferences"><span class="control-item"><input type="checkbox" id="toggle-study" class="pref-toggle" checked><label for="toggle-study" class="control-pill"><span class="pill-dot" aria-hidden="true"></span>Study aids</label></span><span class="control-item"><input type="checkbox" id="toggle-theme" class="pref-toggle"><label for="toggle-theme" class="control-pill"><span class="pill-dot" aria-hidden="true"></span>Dark mode</label></span></div>
+      </div>
+      <p><strong>Company deep dive</strong></p>
+<p>Research date 16 December 2026 · NYSE: NOW · Financials through Q3 2026 (ended 30 September 2026) · Share price $74.52 as of 16 December 2026</p>
+<p>ServiceNow sells cloud software that coordinates mission-critical work across large enterprises — routing IT outages, employee onboarding, customer support escalations, and security incidents across existing corporate systems. Rather than replacing core databases like SAP or Workday, it acts as the workflow layer sitting on top of them. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K, Item 1" title="Source 1. FY2025 Form 10-K, Item 1">1</a></sup></p>
+<p class="reading-note note-core"><strong>Core truth.</strong> For five years ServiceNow behaved like an elite organic software compounder — compounding revenue at 22.5% annually while expanding <span class="word-plain">GAAP</span><a class="word-link" href="#term-17">GAAP</a><button type="button" class="word" popovertarget="meaning-17" aria-label="GAAP — definition">GAAP</button><span class="meaning" popover="auto" id="meaning-17" role="dialog" aria-labelledby="meaning-17-name" aria-describedby="meaning-17-text"><button type="button" autofocus popovertarget="meaning-17" popovertargetaction="hide">Close</button><strong id="meaning-17-name">Generally accepted accounting principles (GAAP)</strong><span id="meaning-17-text">The accounting rules used to prepare financial statements. US GAAP is the US framework.</span></span> <span class="word-plain">operating margins</span><a class="word-link" href="#term-27">operating margins</a><button type="button" class="word" popovertarget="meaning-27" aria-label="operating margins — definition">operating margins</button><span class="meaning" popover="auto" id="meaning-27" role="dialog" aria-labelledby="meaning-27-name" aria-describedby="meaning-27-text"><button type="button" autofocus popovertarget="meaning-27" popovertargetaction="hide">Close</button><strong id="meaning-27-name">Operating margin</strong><span id="meaning-27-text">The share of revenue left as operating profit.</span></span> from 4.4% to 13.7% and holding 98% renewals. In 2026, two forces collided to cut the stock more than 50% from its 52-week high: management pivoted into an aggressive $10bn+ cash-and-debt acquisition spree (Moveworks, Veza, Armis) that flipped the balance sheet to <span class="word-plain">net debt</span><a class="word-link" href="#term-22">net debt</a><button type="button" class="word" popovertarget="meaning-22" aria-label="net debt — definition">net debt</button><span class="meaning" popover="auto" id="meaning-22" role="dialog" aria-labelledby="meaning-22-name" aria-describedby="meaning-22-text"><button type="button" autofocus popovertarget="meaning-22" popovertargetaction="hide">Close</button><strong id="meaning-22-name">Net debt</strong><span id="meaning-22-text">Total borrowings minus unrestricted cash and marketable securities. A negative figure means net cash.</span></span> and compressed GAAP margins, just as investors began questioning whether autonomous AI agents will shrink seat-based enterprise software licensing. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K" title="Source 1. FY2025 Form 10-K">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. Yahoo Finance NOW quote, 16 Dec 2026" title="Source 3. Yahoo Finance NOW quote, 16 Dec 2026">3</a></sup></p>
+<div class="overview"><p>Current / TTM · USD millions except percentages and multiples</p><dl aria-label="Financial overview"><div><dt>TTM revenue</dt><dd>$15,431m</dd></div><div><dt>4Y revenue CAGR (FY21–25)</dt><dd>22.5%</dd></div><div><dt>TTM conventional FCF</dt><dd>$4,750m</dd></div><div><dt>Net cash (debt)</dt><dd>−$563m</dd></div><div><dt>EV / TTM FCF</dt><dd>16.4x</dd></div><div><dt>EV / TTM FCF ex-SBC</dt><dd>32.1x</dd></div></dl></div><div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">Snapshot metric</th><th scope="col" class="right latest">Current / <span class="word-plain">TTM</span><a class="word-link" href="#term-37">TTM</a><button type="button" class="word" popovertarget="meaning-37" aria-label="TTM — definition">TTM</button><span class="meaning" popover="auto" id="meaning-37" role="dialog" aria-labelledby="meaning-37-name" aria-describedby="meaning-37-text"><button type="button" autofocus popovertarget="meaning-37" popovertargetaction="hide">Close</button><strong id="meaning-37-name">Trailing twelve months (TTM)</strong><span id="meaning-37-text">Financial results summed across the most recent four consecutive quarters.</span></span><small>Latest</small></th><th scope="col" class="left">Context</th></tr></thead><tbody><tr><th scope="row">TTM revenue</th><td class="right latest">$15,431m</td><td class="left">+22.2% YoY in 9M2026</td></tr><tr><th scope="row">4Y revenue <span class="word-plain">CAGR</span><a class="word-link" href="#term-6">CAGR</a><button type="button" class="word" popovertarget="meaning-6" aria-label="CAGR — definition">CAGR</button><span class="meaning" popover="auto" id="meaning-6" role="dialog" aria-labelledby="meaning-6-name" aria-describedby="meaning-6-text"><button type="button" autofocus popovertarget="meaning-6" popovertargetaction="hide">Close</button><strong id="meaning-6-name">Compound annual growth rate (CAGR)</strong><span id="meaning-6-text">The steady yearly rate that takes a starting value to an ending value over a multi-year period.</span></span> (FY21–25)</th><td class="right latest">22.5%</td><td class="left">$5.90bn to $13.28bn</td></tr><tr><th scope="row">TTM GAAP operating margin</th><td class="right latest">9.7%</td><td class="left">Down from 13.7% in FY2025</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">TTM conventional FCF</span><details class="metric-toggle"><summary aria-controls="metric-definition">TTM conventional FCF</summary></details></th><td class="right latest">$4,750m</td><td class="left">30.8% <span class="word-plain">FCF</span><a class="word-link" href="#term-15">FCF</a><button type="button" class="word" popovertarget="meaning-15" aria-label="FCF — definition">FCF</button><span class="meaning" popover="auto" id="meaning-15" role="dialog" aria-labelledby="meaning-15-name" aria-describedby="meaning-15-text"><button type="button" autofocus popovertarget="meaning-15" popovertargetaction="hide">Close</button><strong id="meaning-15-name">Free cash flow (FCF)</strong><span id="meaning-15-text">Cash from operations left after specified investments, often purchases of property and equipment.</span></span> margin</td></tr><tr class="metric-definition" id="metric-definition"><td colspan="3"><p>Trailing 12-month operating cash flow ($5,334m) minus cash capital expenditure ($584m) through Q3 2026.</p></td></tr><tr><th scope="row">Net cash (debt)</th><td class="right latest">−$563m</td><td class="left">Down from +$8,564m at Dec 2025</td></tr><tr><th scope="row"><span class="word-plain">EV</span><a class="word-link" href="#term-14">EV</a><button type="button" class="word" popovertarget="meaning-14" aria-label="EV — definition">EV</button><span class="meaning" popover="auto" id="meaning-14" role="dialog" aria-labelledby="meaning-14-name" aria-describedby="meaning-14-text"><button type="button" autofocus popovertarget="meaning-14" popovertargetaction="hide">Close</button><strong id="meaning-14-name">Enterprise value (EV)</strong><span id="meaning-14-text">Total value of a business across equity and net debt, approximated as market value plus debt minus unrestricted cash.</span></span> / TTM FCF</th><td class="right latest">16.4x</td><td class="left">6.1% <span class="word-plain">FCF yield</span><a class="word-link" href="#term-16">FCF yield</a><button type="button" class="word" popovertarget="meaning-16" aria-label="FCF yield — definition">FCF yield</button><span class="meaning" popover="auto" id="meaning-16" role="dialog" aria-labelledby="meaning-16-name" aria-describedby="meaning-16-text"><button type="button" autofocus popovertarget="meaning-16" popovertargetaction="hide">Close</button><strong id="meaning-16-name">Free cash flow yield</strong><span id="meaning-16-text">Annual free cash flow divided by market capitalisation or enterprise value, expressed as a percentage.</span></span> at $74.52/sh</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">EV / TTM FCF ex-SBC</span><details class="metric-toggle"><summary aria-controls="metric-definition-2">EV / TTM FCF ex-SBC</summary></details></th><td class="right latest">32.1x</td><td class="left">3.1% yield after $2.32bn TTM <span class="word-plain">SBC</span><a class="word-link" href="#term-34">SBC</a><button type="button" class="word" popovertarget="meaning-34" aria-label="SBC — definition">SBC</button><span class="meaning" popover="auto" id="meaning-34" role="dialog" aria-labelledby="meaning-34-name" aria-describedby="meaning-34-text"><button type="button" autofocus popovertarget="meaning-34" popovertargetaction="hide">Close</button><strong id="meaning-34-name">Stock-based compensation (SBC)</strong><span id="meaning-34-text">Pay linked to company shares, such as share awards or options.</span></span></td></tr><tr class="metric-definition" id="metric-definition-2"><td colspan="3"><p>Enterprise value ($77.9bn) divided by trailing conventional FCF minus trailing stock-based compensation ($2,427m).</p></td></tr></tbody></table></div>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K" title="Source 1. FY2025 Form 10-K">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup> <sup class="citation"><a href="#reference-3" aria-label="Source 3. Yahoo Finance NOW quote, 16 Dec 2026" title="Source 3. Yahoo Finance NOW quote, 16 Dec 2026">3</a></sup></p><p class="lookup">Dotted terms carry quick definitions · <a href="#financial-glossary">Financial glossary</a></p>
+    </div>
+  </header>
+  <div class="layout with-toc">
+    <nav aria-label="Contents"><h2>Contents</h2><ul><li class="level-2"><a href="#1-the-business-model">1. The Business Model</a></li><li class="level-3"><a href="#one-workflow-platform-monetised-through-multi-year-enterprise-subscriptions">One workflow platform monetised through multi-year enterprise subscriptions</a></li><li class="level-3"><a href="#three-operating-drivers-govern-the-business-engine">Three operating drivers govern the business engine</a></li><li class="level-2"><a href="#2-industry-competitive-position">2. Industry &amp; Competitive Position</a></li><li class="level-3"><a href="#enterprise-workflow-software-is-converging-into-an-ai-control-layer-battle">Enterprise workflow software is converging into an &quot;AI control layer&quot; battle</a></li><li class="level-3"><a href="#switching-costs-remain-formidable-but-the-moat-is-being-tested-on-two-fronts">Switching costs remain formidable, but the moat is being tested on two fronts</a></li><li class="level-2"><a href="#3-multi-year-financial-engine-recent-trajectory">3. Multi-Year Financial Engine &amp; Recent Trajectory</a></li><li class="level-3"><a href="#five-years-of-disciplined-20-compounding-and-operating-leverage">Five years of disciplined 20%+ compounding and operating leverage</a></li><li class="level-3"><a href="#2026-marks-a-sharp-structural-inflection-in-margins-cash-quality-and-debt">2026 marks a sharp structural inflection in margins, cash quality, and debt</a></li><li class="level-2"><a href="#4-management-capital-allocation">4. Management &amp; Capital Allocation</a></li><li class="level-3"><a href="#strong-operational-execution-meets-an-untested-large-m-a-pivot">Strong operational execution meets an untested large-M&amp;A pivot</a></li><li class="level-2"><a href="#5-future-prospects-scenarios-key-uncertainties">5. Future Prospects, Scenarios &amp; Key Uncertainties</a></li><li class="level-3"><a href="#a-huge-enterprise-automation-runway-paired-with-real-business-model-risk">A huge enterprise automation runway paired with real business-model risk</a></li><li class="level-3"><a href="#plausible-bull-path-the-neutral-enterprise-ai-control-tower">Plausible Bull Path: The neutral enterprise AI control tower</a></li><li class="level-3"><a href="#plausible-bear-path-seat-compression-meets-expensive-integration">Plausible Bear Path: Seat compression meets expensive integration</a></li><li class="level-2"><a href="#6-valuation-context-what-the-market-is-pricing-in">6. Valuation Context (What the Market Is Pricing In)</a></li><li class="level-2"><a href="#7-open-questions-signals-to-watch">7. Open Questions &amp; Signals to Watch</a></li><li class="level-2 nav-glossary"><a href="#financial-glossary">Financial glossary</a></li><li class="level-2"><a href="#reference-index">Source index</a></li></ul></nav>
+    <main id="report-content">
+      <h2 id="1-the-business-model">1. The Business Model</h2>
+<h3 id="one-workflow-platform-monetised-through-multi-year-enterprise-subscriptions">One workflow platform monetised through multi-year enterprise subscriptions</h3>
+<p>Large organisations run dozens of disconnected systems — ERP for finance, HR databases for staff, cloud consoles for servers, CRM for customers. Whenever a real-world event crosses departments (onboarding an employee, resolving a security breach, fixing an IT outage), someone must route approvals, enforce compliance, and track completion. ServiceNow sells a single cloud platform (built on a shared data model and <span class="word-plain">configuration database</span><a class="word-link" href="#term-7">configuration database</a><button type="button" class="word" popovertarget="meaning-7" aria-label="configuration database — definition">configuration database</button><span class="meaning" popover="auto" id="meaning-7" role="dialog" aria-labelledby="meaning-7-name" aria-describedby="meaning-7-text"><button type="button" autofocus popovertarget="meaning-7" popovertargetaction="hide">Close</button><strong id="meaning-7-name">Configuration management database (CMDB)</strong><span id="meaning-7-text">A central directory mapping a company’s IT hardware, software, cloud assets and how they depend on one another.</span></span>) that automates those cross-departmental workflows. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K, Item 1" title="Source 1. FY2025 Form 10-K, Item 1">1</a></sup></p>
+<figure class="flow-figure"><figcaption>How an enterprise workflow becomes cash</figcaption><ol class="flow" aria-label="How an enterprise workflow becomes cash"><li>CIO / department signs 12–36 month subscription</li><li>ServiceNow invoices annually in advance</li><li>Cash enters bank; deferred revenue recorded</li><li>Revenue recognised evenly over contract term</li><li>Renewals + new modules (AI, security, HR) expand account</li></ol></figure>
+<p>Subscriptions supply 97% of revenue, while professional services represent the remaining 3% and operate at a modest gross loss to support deployments. Chief Information Officers and operational leaders buy the platform primarily for internal staff and service agents, typically on 12-to-36-month contracts invoiced annually upfront. Management sells 78% through its direct sales force (including partner-assisted deals) and relies heavily on global systems integrators like Accenture and Deloitte to implement complex rollouts. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K, Items 1 &amp; 7" title="Source 1. FY2025 Form 10-K, Items 1 &amp; 7">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, revenue discussion" title="Source 2. Q3 2026 Form 10-Q, revenue discussion">2</a></sup></p>
+<details class="study-aid"><summary><span class="block-tag">Study note</span> Why upfront annual billing creates a cash-flow tailwind</summary><div class="study-body"><p>Because customers typically pay a full year&#x27;s subscription upfront while accounting rules recognise revenue month by month, cash arrives before profit. That creates <span class="word-plain">deferred revenue</span><a class="word-link" href="#term-9">deferred revenue</a><button type="button" class="word" popovertarget="meaning-9" aria-label="deferred revenue — definition">deferred revenue</button><span class="meaning" popover="auto" id="meaning-9" role="dialog" aria-labelledby="meaning-9-name" aria-describedby="meaning-9-text"><button type="button" autofocus popovertarget="meaning-9" popovertargetaction="hide">Close</button><strong id="meaning-9-name">Deferred revenue</strong><span id="meaning-9-text">Amounts billed or received for goods or services that the company still owes its customers.</span></span> on the balance sheet and explains why growing software companies routinely generate far more <span class="word-plain">operating cash flow</span><a class="word-link" href="#term-4">operating cash flow</a><button type="button" class="word" popovertarget="meaning-4" aria-label="operating cash flow — definition">operating cash flow</button><span class="meaning" popover="auto" id="meaning-4" role="dialog" aria-labelledby="meaning-4-name" aria-describedby="meaning-4-text"><button type="button" autofocus popovertarget="meaning-4" popovertargetaction="hide">Close</button><strong id="meaning-4-name">Cash flow from operations (CFO)</strong><span id="meaning-4-text">Cash received through operations less cash paid out for them over a period.</span></span> than GAAP net income.</p></div></details>
+<h3 id="three-operating-drivers-govern-the-business-engine">Three operating drivers govern the business engine</h3>
+<p>ServiceNow reports a single <span class="word-plain">operating segment</span><a class="word-link" href="#term-28">operating segment</a><button type="button" class="word" popovertarget="meaning-28" aria-label="operating segment — definition">operating segment</button><span class="meaning" popover="auto" id="meaning-28" role="dialog" aria-labelledby="meaning-28-name" aria-describedby="meaning-28-text"><button type="button" autofocus popovertarget="meaning-28" popovertargetaction="hide">Close</button><strong id="meaning-28-name">Operating segment</strong><span id="meaning-28-text">A part of a business whose results management reviews separately when deciding how to allocate resources.</span></span> and does not break out separate profit margins for IT, HR, customer service, security, or AI workflows. Because product-level profitability is opaque, long-term investors track three primary operating levers:</p>
+<ul><li><strong>Land-and-expand inside giant enterprises.</strong> By September 2026, 680 customers paid over $5m in <span class="word-plain">annual contract value</span><a class="word-link" href="#term-23">annual contract value</a><button type="button" class="word" popovertarget="meaning-23" aria-label="annual contract value — definition">annual contract value</button><span class="meaning" popover="auto" id="meaning-23" role="dialog" aria-labelledby="meaning-23-name" aria-describedby="meaning-23-text"><button type="button" autofocus popovertarget="meaning-23" popovertargetaction="hide">Close</button><strong id="meaning-23-name">Net new annual contract value (NNACV)</strong><span id="meaning-23-text">Annualised value of newly signed or expanded customer contracts, net of churn or contractions.</span></span> (up 23% from 553 a year earlier), demonstrating deep multi-module adoption across IT, HR, customer service, and now security. <sup class="citation"><a href="#reference-4" aria-label="Source 4. Q3 2026 earnings release" title="Source 4. Q3 2026 earnings release">4</a></sup></li><li><strong>Contracted visibility (<span class="word-plain">cRPO</span><a class="word-link" href="#term-8">cRPO</a><button type="button" class="word" popovertarget="meaning-8" aria-label="cRPO — definition">cRPO</button><span class="meaning" popover="auto" id="meaning-8" role="dialog" aria-labelledby="meaning-8-name" aria-describedby="meaning-8-text"><button type="button" autofocus popovertarget="meaning-8" popovertargetaction="hide">Close</button><strong id="meaning-8-name">Current remaining performance obligations (cRPO)</strong><span id="meaning-8-text">Contracted revenue the company expects to recognise over the next 12 months.</span></span> and renewals).</strong> Current remaining performance obligations (cRPO) reached $13.65bn (+20.5% YoY), representing nearly a full year of pre-contracted revenue, backed by a 98% <span class="word-plain">renewal rate</span><a class="word-link" href="#term-33">renewal rate</a><button type="button" class="word" popovertarget="meaning-33" aria-label="renewal rate — definition">renewal rate</button><span class="meaning" popover="auto" id="meaning-33" role="dialog" aria-labelledby="meaning-33-name" aria-describedby="meaning-33-text"><button type="button" autofocus popovertarget="meaning-33" popovertargetaction="hide">Close</button><strong id="meaning-33-name">ServiceNow renewal rate</strong><span id="meaning-33-text">Share of expiring annual contract value retained at renewal under ServiceNow’s definition.</span></span>. Note that ServiceNow&#x27;s renewal rate excludes spending changes among renewing clients, so cRPO growth is the better gauge of true expansion. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, key metrics" title="Source 2. Q3 2026 Form 10-Q, key metrics">2</a></sup></li><li><strong>Hybrid pricing transition.</strong> Historically priced per human &quot;fulfiller&quot; seat, ServiceNow is shifting toward hybrid seat-plus-consumption pricing for its AI agents (Now Assist and Flow). Whether consumption fees outgrow any future reduction in human support seats is the central business-model test of the next five years. <sup class="citation"><a href="#reference-5" aria-label="Source 5. Q3 2026 earnings call transcript" title="Source 5. Q3 2026 earnings call transcript">5</a></sup></li></ul>
+<p>One structural vulnerability sits inside distribution: a single U.S. federal channel partner accounted for 12% of Q3 2026 revenue and 20% of <span class="word-plain">receivables</span><a class="word-link" href="#term-0">receivables</a><button type="button" class="word" popovertarget="meaning-0" aria-label="receivables — definition">receivables</button><span class="meaning" popover="auto" id="meaning-0" role="dialog" aria-labelledby="meaning-0-name" aria-describedby="meaning-0-text"><button type="button" autofocus popovertarget="meaning-0" popovertargetaction="hide">Close</button><strong id="meaning-0-name">Accounts receivable</strong><span id="meaning-0-text">Amounts customers owe for goods or services already provided.</span></span>, reflecting meaningful public-sector procurement exposure. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, Note 2" title="Source 2. Q3 2026 Form 10-Q, Note 2">2</a></sup></p>
+<h2 id="2-industry-competitive-position">2. Industry &amp; Competitive Position</h2>
+<h3 id="enterprise-workflow-software-is-converging-into-an-ai-control-layer-battle">Enterprise workflow software is converging into an &quot;AI control layer&quot; battle</h3>
+<p><span class="word-plain">IT Service Management (ITSM)</span><a class="word-link" href="#term-20">IT Service Management (ITSM)</a><button type="button" class="word" popovertarget="meaning-20" aria-label="IT Service Management (ITSM) — definition">IT Service Management (ITSM)</button><span class="meaning" popover="auto" id="meaning-20" role="dialog" aria-labelledby="meaning-20-name" aria-describedby="meaning-20-text"><button type="button" autofocus popovertarget="meaning-20" popovertargetaction="hide">Close</button><strong id="meaning-20-name">IT Service Management (ITSM)</strong><span id="meaning-20-text">Software and processes organisations use to log, route and resolve IT incidents, changes and service requests.</span></span> and Enterprise Service Management are structurally attractive markets: once software runs an enterprise&#x27;s incident response, asset inventory, and audit trails, IT budgets rarely rip it out during downturns. Historically, ServiceNow expanded outward from IT ticketing into adjacent departments (HR, customer operations, security) with little head-on overlap from CRM or productivity giants.</p>
+<p>That boundary is now collapsing. Autonomous AI agents promise to execute cross-system tasks directly, turning workflow orchestration into a four-way strategic clash among <strong>ServiceNow</strong>, <strong>Salesforce</strong> (pushing Agentforce from the front office backward), <strong>Microsoft</strong> (bundling Copilot agents across Microsoft 365 and Azure), and <strong>Atlassian</strong> (attacking from developer-centric teams with lower-cost Jira Service Management). Through its 2026 Armis and Veza acquisitions, ServiceNow has also stepped directly into cybersecurity and identity territory alongside CrowdStrike, Palo Alto Networks, and Okta. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K, competition" title="Source 1. FY2025 Form 10-K, competition">1</a></sup> <sup class="citation"><a href="#reference-6" aria-label="Source 6. Industry workflow analysis, 2026" title="Source 6. Industry workflow analysis, 2026">6</a></sup></p>
+<div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">Peer snapshot (latest completed FY)</th><th scope="col" class="right">ServiceNow (FY25)</th><th scope="col" class="right">Salesforce (FY26)</th><th scope="col" class="right">Atlassian (FY26)</th></tr></thead><tbody><tr><th scope="row">Fiscal year end</th><td class="right">Dec 2025</td><td class="right">Jan 2026</td><td class="right">Jun 2026</td></tr><tr><th scope="row">Revenue (USD millions)</th><td class="right">13,278</td><td class="right">41,525</td><td class="right">6,572</td></tr><tr><th scope="row">YoY revenue growth</th><td class="right">+20.9%</td><td class="right">+9.6%</td><td class="right">+26.0%</td></tr><tr><th scope="row">GAAP <span class="word-plain">gross margin</span><a class="word-link" href="#term-19">gross margin</a><button type="button" class="word" popovertarget="meaning-19" aria-label="gross margin — definition">gross margin</button><span class="meaning" popover="auto" id="meaning-19" role="dialog" aria-labelledby="meaning-19-name" aria-describedby="meaning-19-text"><button type="button" autofocus popovertarget="meaning-19" popovertargetaction="hide">Close</button><strong id="meaning-19-name">Gross margin</strong><span id="meaning-19-text">The percentage of sales left after the costs directly assigned to goods or services sold.</span></span></th><td class="right">77.5%</td><td class="right">77.7%</td><td class="right">84.8%</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">GAAP operating margin</span><details class="metric-toggle"><summary aria-controls="metric-definition-3">GAAP operating margin</summary></details></th><td class="right">13.7%</td><td class="right">20.1%</td><td class="right">0.2%</td></tr><tr class="metric-definition" id="metric-definition-3"><td colspan="4"><p>Operating income divided by total revenue under US GAAP, including stock-based compensation and acquisition amortisation.</p></td></tr><tr><th scope="row">Conventional FCF margin</th><td class="right">34.5%</td><td class="right">34.7%</td><td class="right">20.1%</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">SBC % of revenue</span><details class="metric-toggle"><summary aria-controls="metric-definition-4">SBC % of revenue</summary></details></th><td class="right">14.7%</td><td class="right">8.5%</td><td class="right">24.4%</td></tr><tr class="metric-definition" id="metric-definition-4"><td colspan="4"><p>Annual stock-based compensation from the cash flow statement divided by total revenue.</p></td></tr></tbody></table></div>
+<p>Microsoft is omitted because its productivity and Dynamics workflows sit inside broader cloud segments. Fiscal calendars differ across peers, so treat this as a structural scale and profitability snapshot rather than an identical-quarter comparison. <sup class="citation"><a href="#reference-1" aria-label="Source 1. ServiceNow FY2025 10-K" title="Source 1. ServiceNow FY2025 10-K">1</a></sup> <sup class="citation"><a href="#reference-7" aria-label="Source 7. Salesforce FY2026 10-K" title="Source 7. Salesforce FY2026 10-K">7</a></sup> <sup class="citation"><a href="#reference-8" aria-label="Source 8. Atlassian FY2026 10-K" title="Source 8. Atlassian FY2026 10-K">8</a></sup></p>
+<p>ServiceNow occupies the middle sweet spot: growing more than twice as fast as Salesforce at roughly one-third the revenue scale while matching Salesforce&#x27;s 34.5% conventional FCF margin, yet carrying meaningfully heavier GAAP profitability than Atlassian — though Salesforce has already compressed stock-based compensation down to 8.5% of revenue versus ServiceNow&#x27;s 14.7%.</p>
+<h3 id="switching-costs-remain-formidable-but-the-moat-is-being-tested-on-two-fronts">Switching costs remain formidable, but the moat is being tested on two fronts</h3>
+<p>ServiceNow&#x27;s primary structural moat is <strong>deep operational <span class="word-plain">switching costs</span><a class="word-link" href="#term-36">switching costs</a><button type="button" class="word" popovertarget="meaning-36" aria-label="switching costs — definition">switching costs</button><span class="meaning" popover="auto" id="meaning-36" role="dialog" aria-labelledby="meaning-36-name" aria-describedby="meaning-36-text"><button type="button" autofocus popovertarget="meaning-36" popovertargetaction="hide">Close</button><strong id="meaning-36-name">Switching costs</strong><span id="meaning-36-text">Time, money or disruption a customer faces when changing suppliers.</span></span></strong>, reinforced by a <strong>partner ecosystem</strong> (systems integrators trained on ServiceNow workflows). Once a Fortune 500 company wires its configuration database (CMDB), audit rules, compliance permissions, and cross-departmental approvals into ServiceNow, ripping it out takes years and risks operational failure. The 98% renewal rate is hard quantitative evidence of that lock-in.</p>
+<p class="reading-note note-debate"><strong>Counter-evidence.</strong> Two real forces are testing whether this moat is widening or narrowing. First, mid-market and engineering-led buyers frequently complain about ServiceNow&#x27;s long implementation timelines, consulting costs, and pricing complexity — creating an opening for Atlassian&#x27;s Jira Service Management and lighter tools. Second, if enterprises let Microsoft Copilot or Salesforce Agentforce sit as the user-facing AI orchestration layer, ServiceNow risks being pushed down into a slower-growing back-end ticketing utility rather than capturing the new AI value layer. <sup class="citation"><a href="#reference-9" aria-label="Source 9. Competitive analysis, 2026" title="Source 9. Competitive analysis, 2026">9</a></sup></p>
+<h2 id="3-multi-year-financial-engine-recent-trajectory">3. Multi-Year Financial Engine &amp; Recent Trajectory</h2>
+<h3 id="five-years-of-disciplined-20-compounding-and-operating-leverage">Five years of disciplined 20%+ compounding and operating leverage</h3>
+<p>From FY2021 through FY2025, ServiceNow delivered rare consistency at scale: revenue more than doubled from $5.90bn to $13.28bn (22.5% 4-year CAGR), never slipping below 20% annual growth. Crucially, that growth came with genuine <span class="word-plain">operating leverage</span><a class="word-link" href="#term-26">operating leverage</a><button type="button" class="word" popovertarget="meaning-26" aria-label="operating leverage — definition">operating leverage</button><span class="meaning" popover="auto" id="meaning-26" role="dialog" aria-labelledby="meaning-26-name" aria-describedby="meaning-26-text"><button type="button" autofocus popovertarget="meaning-26" popovertargetaction="hide">Close</button><strong id="meaning-26-name">Operating leverage</strong><span id="meaning-26-text">The effect of fixed operating costs on how strongly profit responds to changes in sales.</span></span>: GAAP operating margin expanded by 9.4 <span class="word-plain">percentage points</span><a class="word-link" href="#term-29">percentage points</a><button type="button" class="word" popovertarget="meaning-29" aria-label="percentage points — definition">percentage points</button><span class="meaning" popover="auto" id="meaning-29" role="dialog" aria-labelledby="meaning-29-name" aria-describedby="meaning-29-text"><button type="button" autofocus popovertarget="meaning-29" popovertargetaction="hide">Close</button><strong id="meaning-29-name">Percentage point (pp)</strong><span id="meaning-29-text">The arithmetic difference between percentages, expressed in points.</span></span> (from 4.4% to 13.7%) as sales, marketing, and stock-based compensation declined as shares of revenue, while conventional free cash flow compounded even faster at 26.3% per year. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K" title="Source 1. FY2025 Form 10-K">1</a></sup> <sup class="citation"><a href="#reference-10" aria-label="Source 10. FY2023 Form 10-K" title="Source 10. FY2023 Form 10-K">10</a></sup></p>
+<div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">USD millions except margins</th><th scope="col" class="right">FY2021</th><th scope="col" class="right">FY2022</th><th scope="col" class="right">FY2023</th><th scope="col" class="right">FY2024</th><th scope="col" class="right latest">FY2025<small>Latest</small></th><th scope="col" class="right">4Y CAGR / chg</th></tr></thead><tbody><tr><th scope="row">Revenue</th><td class="right">5,896</td><td class="right">7,245</td><td class="right">8,971</td><td class="right">10,984</td><td class="right latest">13,278</td><td class="right">+22.5%</td></tr><tr><th scope="row">GAAP gross margin</th><td class="right">77.1%</td><td class="right">78.3%</td><td class="right">78.6%</td><td class="right">79.2%</td><td class="right latest">77.5%</td><td class="right">+0.5 pp</td></tr><tr><th scope="row">GAAP <span class="word-plain">operating income</span><a class="word-link" href="#term-25">operating income</a><button type="button" class="word" popovertarget="meaning-25" aria-label="operating income — definition">operating income</button><span class="meaning" popover="auto" id="meaning-25" role="dialog" aria-labelledby="meaning-25-name" aria-describedby="meaning-25-text"><button type="button" autofocus popovertarget="meaning-25" popovertargetaction="hide">Close</button><strong id="meaning-25-name">Operating income</strong><span id="meaning-25-text">Profit or loss from running the business, before income tax and items outside operations.</span></span></th><td class="right">257</td><td class="right">355</td><td class="right">762</td><td class="right">1,364</td><td class="right latest">1,824</td><td class="right">+63.2%</td></tr><tr><th scope="row">GAAP operating margin</th><td class="right">4.4%</td><td class="right">4.9%</td><td class="right">8.5%</td><td class="right">12.4%</td><td class="right latest">13.7%</td><td class="right">+9.4 pp</td></tr><tr><th scope="row">Operating cash flow</th><td class="right">2,191</td><td class="right">2,723</td><td class="right">3,398</td><td class="right">4,267</td><td class="right latest">5,444</td><td class="right">+25.6%</td></tr><tr><th scope="row">Cash <span class="word-plain">capex</span><a class="word-link" href="#term-3">capex</a><button type="button" class="word" popovertarget="meaning-3" aria-label="capex — definition">capex</button><span class="meaning" popover="auto" id="meaning-3" role="dialog" aria-labelledby="meaning-3-name" aria-describedby="meaning-3-text"><button type="button" autofocus popovertarget="meaning-3" popovertargetaction="hide">Close</button><strong id="meaning-3-name">Capital expenditure (CapEx)</strong><span id="meaning-3-text">Spending on long-lived assets such as buildings and equipment.</span></span></th><td class="right">392</td><td class="right">550</td><td class="right">694</td><td class="right">852</td><td class="right latest">868</td><td class="right">+22.0%</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">Conventional FCF</span><details class="metric-toggle"><summary aria-controls="metric-definition-5">Conventional FCF</summary></details></th><td class="right">1,799</td><td class="right">2,173</td><td class="right">2,704</td><td class="right">3,415</td><td class="right latest">4,576</td><td class="right">+26.3%</td></tr><tr class="metric-definition" id="metric-definition-5"><td colspan="7"><p>Operating cash flow minus cash purchases of property and equipment.</p></td></tr><tr><th scope="row">Stock-based compensation</th><td class="right">1,131</td><td class="right">1,401</td><td class="right">1,604</td><td class="right">1,746</td><td class="right latest">1,955</td><td class="right">+14.7%</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">FCF less SBC</span><details class="metric-toggle"><summary aria-controls="metric-definition-6">FCF less SBC</summary></details></th><td class="right">668</td><td class="right">772</td><td class="right">1,100</td><td class="right">1,669</td><td class="right latest">2,621</td><td class="right">+40.7%</td></tr><tr class="metric-definition" id="metric-definition-6"><td colspan="7"><p>Conventional free cash flow minus cash-flow stock-based compensation, approximating owner cash flow before buybacks.</p></td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>Five-year revenue trajectory</strong><span>USD millions</span></figcaption><div class="line-chart"><svg class="line-svg" viewBox="0 0 600 185" aria-hidden="true"><line class="svg-grid" x1="52.0" y1="39.4" x2="568.0" y2="39.4"/><text class="svg-axis" x="44.0" y="42.9" text-anchor="end">13,278</text><line class="svg-grid" x1="52.0" y1="95.2" x2="568.0" y2="95.2"/><text class="svg-axis" x="44.0" y="98.7" text-anchor="end">6,639</text><line class="svg-zero" x1="52.0" y1="151.0" x2="568.0" y2="151.0"/><text class="svg-axis" x="44.0" y="154.5" text-anchor="end">0</text><polygon class="svg-area" points="52.0,101.4 181.0,90.1 310.0,75.6 439.0,58.7 568.0,39.4 568.0,151.0 52.0,151.0"/><polyline class="svg-line" points="52.0,101.4 181.0,90.1 310.0,75.6 439.0,58.7 568.0,39.4"/><text class="svg-period" x="52.0" y="175.0" text-anchor="middle">FY2021</text><circle class="svg-dot" cx="52.0" cy="101.4" r="4.2"/><text class="svg-val" x="52.0" y="91.9" text-anchor="middle">5,896</text><text class="svg-period" x="181.0" y="175.0" text-anchor="middle">FY2022</text><circle class="svg-dot" cx="181.0" cy="90.1" r="4.2"/><text class="svg-val" x="181.0" y="80.6" text-anchor="middle">7,245</text><text class="svg-period" x="310.0" y="175.0" text-anchor="middle">FY2023</text><circle class="svg-dot" cx="310.0" cy="75.6" r="4.2"/><text class="svg-val" x="310.0" y="66.1" text-anchor="middle">8,971</text><text class="svg-period" x="439.0" y="175.0" text-anchor="middle">FY2024</text><circle class="svg-dot" cx="439.0" cy="58.7" r="4.2"/><text class="svg-val" x="439.0" y="49.2" text-anchor="middle">10,984</text><text class="svg-period" x="568.0" y="175.0" text-anchor="middle">FY2025</text><circle class="svg-dot" cx="568.0" cy="39.4" r="4.2"/><text class="svg-val" x="568.0" y="29.9" text-anchor="middle">13,278</text></svg></div><ul class="chart-legend"><li><span>FY2021</span><strong>5,896</strong></li><li><span>FY2022</span><strong>7,245</strong></li><li><span>FY2023</span><strong>8,971</strong></li><li><span>FY2024</span><strong>10,984</strong></li><li><span>FY2025</span><strong>13,278</strong></li></ul></figure>
+<figure class="chart"><figcaption><strong>Five-year GAAP operating margin expansion (pre-2026 M&amp;A wave)</strong><span>Percent of revenue</span></figcaption><div class="line-chart"><svg class="line-svg" viewBox="0 0 600 185" aria-hidden="true"><line class="svg-grid" x1="52.0" y1="39.4" x2="568.0" y2="39.4"/><text class="svg-axis" x="44.0" y="42.9" text-anchor="end">13.7</text><line class="svg-grid" x1="52.0" y1="95.2" x2="568.0" y2="95.2"/><text class="svg-axis" x="44.0" y="98.7" text-anchor="end">6.8</text><line class="svg-zero" x1="52.0" y1="151.0" x2="568.0" y2="151.0"/><text class="svg-axis" x="44.0" y="154.5" text-anchor="end">0</text><polygon class="svg-area" points="52.0,115.2 181.0,111.1 310.0,81.8 439.0,50.0 568.0,39.4 568.0,151.0 52.0,151.0"/><polyline class="svg-line" points="52.0,115.2 181.0,111.1 310.0,81.8 439.0,50.0 568.0,39.4"/><text class="svg-period" x="52.0" y="175.0" text-anchor="middle">FY2021</text><circle class="svg-dot" cx="52.0" cy="115.2" r="4.2"/><text class="svg-val" x="52.0" y="105.7" text-anchor="middle">4.4%</text><text class="svg-period" x="181.0" y="175.0" text-anchor="middle">FY2022</text><circle class="svg-dot" cx="181.0" cy="111.1" r="4.2"/><text class="svg-val" x="181.0" y="101.6" text-anchor="middle">4.9%</text><text class="svg-period" x="310.0" y="175.0" text-anchor="middle">FY2023</text><circle class="svg-dot" cx="310.0" cy="81.8" r="4.2"/><text class="svg-val" x="310.0" y="72.3" text-anchor="middle">8.5%</text><text class="svg-period" x="439.0" y="175.0" text-anchor="middle">FY2024</text><circle class="svg-dot" cx="439.0" cy="50.0" r="4.2"/><text class="svg-val" x="439.0" y="40.5" text-anchor="middle">12.4%</text><text class="svg-period" x="568.0" y="175.0" text-anchor="middle">FY2025</text><circle class="svg-dot" cx="568.0" cy="39.4" r="4.2"/><text class="svg-val" x="568.0" y="29.9" text-anchor="middle">13.7%</text></svg></div><ul class="chart-legend"><li><span>FY2021</span><strong>4.4%</strong></li><li><span>FY2022</span><strong>4.9%</strong></li><li><span>FY2023</span><strong>8.5%</strong></li><li><span>FY2024</span><strong>12.4%</strong></li><li><span>FY2025</span><strong>13.7%</strong></li></ul></figure>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K, consolidated financial statements" title="Source 1. FY2025 Form 10-K, consolidated financial statements">1</a></sup></p>
+<p>Notice the cash-conversion reality underneath the headline numbers. In FY2025, ServiceNow generated $4.58bn of conventional FCF (34.5% margin), nearly 2.5x its $1.82bn GAAP operating profit. Upfront customer billings and $1.96bn of noncash stock-based compensation explain most of that gap. Even after deducting 100% of SBC as a real economic cost, &quot;owner FCF&quot; quadrupled from $668m in FY2021 to $2.62bn in FY2025 (19.7% margin).</p>
+<h3 id="2026-marks-a-sharp-structural-inflection-in-margins-cash-quality-and-debt">2026 marks a sharp structural inflection in margins, cash quality, and debt</h3>
+<p>The first nine months of 2026 broke the smooth five-year pattern. While top-line growth remained brisk (+22.2% YoY in 9M2026 to $11.86bn; +20.5% in Q3 to $4.11bn), <strong>GAAP operating profit fell 24.0% YoY in 9M2026</strong> (margin down from 14.2% to 8.9%; Q3 down from 16.8% to 9.4%). Three concrete drivers squeezed profitability:</p>
+<ol><li><strong>Acquisition amortisation and integration drag.</strong> Buying Moveworks ($2.4bn in late 2025), Veza ($1.2bn in March 2026), and Armis ($7.6bn in April 2026) lifted quarterly <span class="word-plain">amortisation of acquired intangibles</span><a class="word-link" href="#term-1">amortisation of acquired intangibles</a><button type="button" class="word" popovertarget="meaning-1" aria-label="amortisation of acquired intangibles — definition">amortisation of acquired intangibles</button><span class="meaning" popover="auto" id="meaning-1" role="dialog" aria-labelledby="meaning-1-name" aria-describedby="meaning-1-text"><button type="button" autofocus popovertarget="meaning-1" popovertargetaction="hide">Close</button><strong id="meaning-1-name">Amortisation of intangible assets</strong><span id="meaning-1-text">Spreading the recorded cost of a nonphysical asset, such as purchased technology, over its estimated useful life.</span></span> by $165m YoY and added severance and deal costs. Because filings do not disclose full pro forma organic growth, reported 20.5% constant-currency growth now includes an unquantified acquired boost. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, Note 5 &amp; cost discussion" title="Source 2. Q3 2026 Form 10-Q, Note 5 &amp; cost discussion">2</a></sup></li><li><strong>Rising cloud and delivery costs.</strong> Q3 GAAP gross margin slid 6.8 percentage points YoY to 70.5% as third-party cloud hosting (+$79m), personnel (+$112m), and data-centre costs (+$56m) grew faster than subscriptions. Separate contracted cloud commitments now total <strong>$4.84bn through 2030</strong>, plus <strong>$1.6bn</strong> in equipment agreements — a reminder that AI workloads carry heavier ongoing compute costs than traditional SaaS. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, Item 2 &amp; Note 18" title="Source 2. Q3 2026 Form 10-Q, Item 2 &amp; Note 18">2</a></sup></li><li><strong>Diverging cash flow and a newly leveraged balance sheet.</strong> Nine-month operating cash flow slipped 3.4% YoY to $3.10bn due to acquisition costs and softer receivables/deferred revenue timing; conventional FCF only rose 6.8% ($2.75bn) because cash capex dropped 45% to $346m. Meanwhile, spending $9.17bn net cash on acquisitions flipped ServiceNow from <strong>$8.56bn net cash</strong> (Dec 2025) to <strong>$563m net debt</strong> (Sep 2026), with $7.52bn total debt — including <strong>$2.09bn of <span class="word-plain">commercial paper</span><a class="word-link" href="#term-5">commercial paper</a><button type="button" class="word" popovertarget="meaning-5" aria-label="commercial paper — definition">commercial paper</button><span class="meaning" popover="auto" id="meaning-5" role="dialog" aria-labelledby="meaning-5-name" aria-describedby="meaning-5-text"><button type="button" autofocus popovertarget="meaning-5" popovertargetaction="hide">Close</button><strong id="meaning-5-name">Commercial paper</strong><span id="meaning-5-text">Short-term unsecured corporate debt, typically maturing within weeks or months.</span></span> averaging 62 days to maturity</strong> (backed by $4.61bn cash/short-term securities and an undrawn $3.0bn credit facility) and $5.50bn of senior notes maturing from May 2028 onward. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q, Notes 11 &amp; 18" title="Source 2. Q3 2026 Form 10-Q, Notes 11 &amp; 18">2</a></sup></li></ol>
+<details class="study-aid"><summary><span class="block-tag">Study note</span> Why management&#x27;s adjusted FCF rose 20% while operating cash fell</summary><div class="study-body"><p>ServiceNow&#x27;s adjusted free cash flow adds back cash costs tied to acquisitions ($371m in 9M2026 vs. $28m a year earlier). Combined with a $284m cut in capital spending, adjusted FCF rose $517m even though actual cash coming from operations declined by $110m. Reading both conventional and adjusted figures prevents mistaking one-time capex dips or deal exclusions for stronger underlying cash generation.</p></div></details>
+<details class="detail-block"><summary><span class="block-tag">Detail</span> Q3 2026 snapshot, GAAP-to-adjusted bridge, and 9M2026 profit-to-cash waterfall</summary><div class="detail-body"><p><strong>Quarterly inflection (USD millions except margins and <span class="word-plain">EPS</span><a class="word-link" href="#term-13">EPS</a><button type="button" class="word" popovertarget="meaning-13" aria-label="EPS — definition">EPS</button><span class="meaning" popover="auto" id="meaning-13" role="dialog" aria-labelledby="meaning-13-name" aria-describedby="meaning-13-text"><button type="button" autofocus popovertarget="meaning-13" popovertargetaction="hide">Close</button><strong id="meaning-13-name">Earnings per share (EPS)</strong><span id="meaning-13-text">Profit attributable to common shareholders for each common share.</span></span>, split-adjusted):</strong></p>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Metric</th><th scope="col" class="right">Q3 2025</th><th scope="col" class="right">Q2 2026</th><th scope="col" class="right">Q3 2026</th><th scope="col" class="right">YoY</th></tr></thead><tbody><tr><th scope="row">Total revenue</th><td class="right">3,407</td><td class="right">3,987</td><td class="right">4,106</td><td class="right">+20.5%</td></tr><tr><th scope="row">GAAP gross margin</th><td class="right">77.3%</td><td class="right">70.7%</td><td class="right">70.5%</td><td class="right">−6.8 pp</td></tr><tr><th scope="row">GAAP operating income</th><td class="right">572</td><td class="right">162</td><td class="right">385</td><td class="right">−32.7%</td></tr><tr><th scope="row"><span class="word-plain">Adjusted operating income</span><a class="word-link" href="#term-24">Adjusted operating income</a><button type="button" class="word" popovertarget="meaning-24" aria-label="Adjusted operating income — definition">Adjusted operating income</button><span class="meaning" popover="auto" id="meaning-24" role="dialog" aria-labelledby="meaning-24-name" aria-describedby="meaning-24-text"><button type="button" autofocus popovertarget="meaning-24" popovertargetaction="hide">Close</button><strong id="meaning-24-name">Non-GAAP measures</strong><span id="meaning-24-text">Figures a company calculates by changing what a standard accounting measure includes.</span></span></th><td class="right">1,140</td><td class="right">1,176</td><td class="right">1,338</td><td class="right">+17.4%</td></tr><tr><th scope="row">GAAP <span class="word-plain">diluted EPS</span><a class="word-link" href="#term-11">diluted EPS</a><button type="button" class="word" popovertarget="meaning-11" aria-label="diluted EPS — definition">diluted EPS</button><span class="meaning" popover="auto" id="meaning-11" role="dialog" aria-labelledby="meaning-11-name" aria-describedby="meaning-11-text"><button type="button" autofocus popovertarget="meaning-11" popovertargetaction="hide">Close</button><strong id="meaning-11-name">Diluted earnings per share (EPS)</strong><span id="meaning-11-text">Profit per common share after allowing for potential extra shares that would reduce earnings per share.</span></span></th><td class="right">$0.48</td><td class="right">$0.29</td><td class="right">$0.27</td><td class="right">−43.8%</td></tr><tr><th scope="row">Adjusted diluted EPS</th><td class="right">$0.95</td><td class="right">$0.90</td><td class="right">$1.00</td><td class="right">+5.3%</td></tr></tbody></table></div>
+<p>In Q3 2026, the $953m gap between GAAP ($385m) and adjusted ($1,338m) operating income comprised $633m stock-based compensation, $198m acquired intangible amortisation, $87m severance, and $35m deal costs. Even adjusted operating profit (+17.4%) grew more slowly than revenue (+20.5%).</p>
+<p><strong>9M2026 profit-to-cash bridge (USD millions):</strong></p>
+<div class="table-wrap " role="region" aria-label="Report table" tabindex="0"><table><thead><tr><th scope="col" class="left">Line item</th><th scope="col" class="right">9M2025</th><th scope="col" class="right">9M2026</th></tr></thead><tbody><tr><th scope="row">GAAP net income</th><td class="right">1,347</td><td class="right">1,044</td></tr><tr><th scope="row"><span class="word-plain">Depreciation</span><a class="word-link" href="#term-10">Depreciation</a><button type="button" class="word" popovertarget="meaning-10" aria-label="Depreciation — definition">Depreciation</button><span class="meaning" popover="auto" id="meaning-10" role="dialog" aria-labelledby="meaning-10-name" aria-describedby="meaning-10-text"><button type="button" autofocus popovertarget="meaning-10" popovertargetaction="hide">Close</button><strong id="meaning-10-name">Depreciation</strong><span id="meaning-10-text">Spreading the cost of physical assets over the time they are expected to be useful.</span></span> &amp; amortisation</th><td class="right">+526</td><td class="right">+1,055</td></tr><tr><th scope="row">Stock-based compensation</th><td class="right">+1,461</td><td class="right">+1,829</td></tr><tr><th scope="row">Unrealised investment gains</th><td class="right">−27</td><td class="right">−367</td></tr><tr><th scope="row">Receivables &amp; deferred revenue net</th><td class="right">+27</td><td class="right">−403</td></tr><tr><th scope="row">Other operating adjustments</th><td class="right">−128</td><td class="right">−62</td></tr><tr><th scope="row">Operating cash flow</th><td class="right">3,206</td><td class="right">3,096</td></tr><tr><th scope="row">Cash capex</th><td class="right">−630</td><td class="right">−346</td></tr><tr><th scope="row">Conventional free cash flow</th><td class="right">2,576</td><td class="right">2,750</td></tr></tbody></table></div>
+<figure class="chart"><figcaption><strong>9M2026 bridge from GAAP net income to operating cash flow</strong><span>USD millions</span></figcaption><div class="bar-chart" style="--zero:0.00000%"><ul><li><span>GAAP net income</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:26.57841%"></span></span><span class="bar-value">1,044</span></li><li><span>Depreciation &amp; amortisation</span><span class="bar-track" aria-hidden="true"><span class="bar change positive" style="left:26.57841%;width:26.85845%"></span></span><span class="bar-value">+1,055</span></li><li><span>Stock-based compensation</span><span class="bar-track" aria-hidden="true"><span class="bar change positive" style="left:53.43686%;width:46.56314%"></span></span><span class="bar-value">+1,829</span></li><li><span>Unrealised investment gains</span><span class="bar-track" aria-hidden="true"><span class="bar change negative" style="left:90.65682%;width:9.34318%"></span></span><span class="bar-value">−367</span></li><li><span>Receivables &amp; deferred revenue net</span><span class="bar-track" aria-hidden="true"><span class="bar change negative" style="left:80.39715%;width:10.25967%"></span></span><span class="bar-value">−403</span></li><li><span>Other operating adjustments</span><span class="bar-track" aria-hidden="true"><span class="bar change negative" style="left:78.81874%;width:1.57841%"></span></span><span class="bar-value">−62</span></li><li><span>Operating cash flow</span><span class="bar-track" aria-hidden="true"><span class="bar total" style="left:0.00000%;width:78.81874%"></span></span><span class="bar-value">3,096</span></li></ul></div></figure>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup> <sup class="citation"><a href="#reference-4" aria-label="Source 4. Q3 2026 earnings release" title="Source 4. Q3 2026 earnings release">4</a></sup></p></div></details>
+<h2 id="4-management-capital-allocation">4. Management &amp; Capital Allocation</h2>
+<h3 id="strong-operational-execution-meets-an-untested-large-m-a-pivot">Strong operational execution meets an untested large-M&amp;A pivot</h3>
+<p>CEO and Chairman <strong>Bill McDermott</strong> (extended in late 2025 through at least 2030) has built a credible multi-year operational record. At ServiceNow&#x27;s 2022 Analyst Day, management laid out an ambitious target to surpass <strong>$15bn in <span class="word-plain">subscription revenue</span><a class="word-link" href="#term-35">subscription revenue</a><button type="button" class="word" popovertarget="meaning-35" aria-label="subscription revenue — definition">subscription revenue</button><span class="meaning" popover="auto" id="meaning-35" role="dialog" aria-labelledby="meaning-35-name" aria-describedby="meaning-35-text"><button type="button" autofocus popovertarget="meaning-35" popovertargetaction="hide">Close</button><strong id="meaning-35-name">Subscription revenue</strong><span id="meaning-35-text">Sales earned by providing ongoing access to a service for a fee.</span></span> by 2026</strong>; October 2026 full-year <span class="word-plain">guidance</span><a class="word-link" href="#term-21">guidance</a><button type="button" class="word" popovertarget="meaning-21" aria-label="guidance — definition">guidance</button><span class="meaning" popover="auto" id="meaning-21" role="dialog" aria-labelledby="meaning-21-name" aria-describedby="meaning-21-text"><button type="button" autofocus popovertarget="meaning-21" popovertargetaction="hide">Close</button><strong id="meaning-21-name">Management guidance</strong><span id="meaning-21-text">Management’s own estimate of future results, often given as a range.</span></span> of <strong>$15.78bn–$15.79bn</strong> comfortably clears that mark, even acknowledging the 2026 acquisition boost. <sup class="citation"><a href="#reference-11" aria-label="Source 11. CRN 2022 Analyst Day report" title="Source 11. CRN 2022 Analyst Day report">11</a></sup> <sup class="citation"><a href="#reference-4" aria-label="Source 4. Q3 2026 earnings release" title="Source 4. Q3 2026 earnings release">4</a></sup></p>
+<p>However, <span class="word-plain">capital allocation</span><a class="word-link" href="#term-2">capital allocation</a><button type="button" class="word" popovertarget="meaning-2" aria-label="capital allocation — definition">capital allocation</button><span class="meaning" popover="auto" id="meaning-2" role="dialog" aria-labelledby="meaning-2-name" aria-describedby="meaning-2-text"><button type="button" autofocus popovertarget="meaning-2" popovertargetaction="hide">Close</button><strong id="meaning-2-name">Capital allocation</strong><span id="meaning-2-text">How management deploys cash across reinvestment, acquisitions, debt reduction, buybacks and dividends.</span></span> has undergone a dramatic regime change:</p>
+<div class="table-wrap reported" role="region" aria-label="Reported results" tabindex="0"><table><caption><span>Reported results</span></caption><thead><tr><th scope="col" class="left">Capital deployment (USD millions)</th><th scope="col" class="right">FY2021–FY2025 (5Y total)</th><th scope="col" class="right">9M2026 alone</th><th scope="col" class="left">Strategic shift</th></tr></thead><tbody><tr><th scope="row">Operating cash flow generated</th><td class="right">18,023</td><td class="right">3,096</td><td class="left">Consistent cash engine</td></tr><tr><th scope="row">Organic cash CapEx</th><td class="right">3,356</td><td class="right">346</td><td class="left">Shifting toward cloud commitments</td></tr><tr><th scope="row">Cash acquisitions (net)</th><td class="right">2,352</td><td class="right">9,167</td><td class="left">Nearly 4x prior 5 years combined</td></tr><tr><th scope="row">Share repurchases</th><td class="right">3,074</td><td class="right">2,225</td><td class="left">Paused to $0 in Q3 2026</td></tr><tr><th scope="row">Stock-based compensation (noncash)</th><td class="right">7,837</td><td class="right">1,829</td><td class="left">Buybacks mostly offset <span class="word-plain">dilution</span><a class="word-link" href="#term-12">dilution</a><button type="button" class="word" popovertarget="meaning-12" aria-label="dilution — definition">dilution</button><span class="meaning" popover="auto" id="meaning-12" role="dialog" aria-labelledby="meaning-12-name" aria-describedby="meaning-12-text"><button type="button" autofocus popovertarget="meaning-12" popovertargetaction="hide">Close</button><strong id="meaning-12-name">Dilution</strong><span id="meaning-12-text">A fall in an investor’s percentage ownership when more shares are issued and the investor’s holding stays the same.</span></span></td></tr></tbody></table></div>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K" title="Source 1. FY2025 Form 10-K">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup></p>
+<p>Two governance and capital-allocation facts stand out for long-term owners:</p>
+<ul><li><strong>Buybacks have merely neutralised dilution, not shrunk the pie.</strong> Between FY2021 and FY2025, split-adjusted common shares still grew <strong>+4.9%</strong> (998m to 1,047m) despite $3.07bn of repurchases. Spending $2.23bn in the first half of 2026 trimmed shares 0.9% to 1,038m, but the moment repurchases paused in Q3 to preserve cash post-Armis, share count ticked back up from 1,034m to 1,038m. <sup class="citation"><a href="#reference-1" aria-label="Source 1. FY2025 Form 10-K" title="Source 1. FY2025 Form 10-K">1</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup></li><li><strong>Incentives reward top-line scale and adjusted margins, not <span class="word-plain">ROIC</span><a class="word-link" href="#term-32">ROIC</a><button type="button" class="word" popovertarget="meaning-32" aria-label="ROIC — definition">ROIC</button><span class="meaning" popover="auto" id="meaning-32" role="dialog" aria-labelledby="meaning-32-name" aria-describedby="meaning-32-text"><button type="button" autofocus popovertarget="meaning-32" popovertargetaction="hide">Close</button><strong id="meaning-32-name">Return on invested capital (ROIC)</strong><span id="meaning-32-text">After-tax operating profit divided by the debt and equity capital invested in the business.</span></span>.</strong> According to the April 2026 proxy statement, Bill McDermott&#x27;s FY2025 total pay rose 37% to <strong>$51.55m</strong> ($43.48m in equity). Annual cash bonuses depend 70% on <strong>NNACV</strong> and 30% on <strong>non-GAAP operating margin</strong>, while 3-year performance shares (60% of long-term equity) vest 100% on <strong>non-GAAP subscription revenue</strong> with a ±20% <span class="word-plain">relative TSR</span><a class="word-link" href="#term-31">relative TSR</a><button type="button" class="word" popovertarget="meaning-31" aria-label="relative TSR — definition">relative TSR</button><span class="meaning" popover="auto" id="meaning-31" role="dialog" aria-labelledby="meaning-31-name" aria-describedby="meaning-31-text"><button type="button" autofocus popovertarget="meaning-31" popovertargetaction="hide">Close</button><strong id="meaning-31-name">Relative total shareholder return (rTSR)</strong><span id="meaning-31-text">A stock’s share-price gain plus dividends compared against a benchmark index such as the S&amp;P 500.</span></span> modifier vs. the S&amp;P 500. Buying $10bn+ of revenue-generating security and AI assets helps non-GAAP growth targets without directly penalising <span class="word-plain">goodwill</span><a class="word-link" href="#term-18">goodwill</a><button type="button" class="word" popovertarget="meaning-18" aria-label="goodwill — definition">goodwill</button><span class="meaning" popover="auto" id="meaning-18" role="dialog" aria-labelledby="meaning-18-name" aria-describedby="meaning-18-text"><button type="button" autofocus popovertarget="meaning-18" popovertargetaction="hide">Close</button><strong id="meaning-18-name">Goodwill</strong><span id="meaning-18-text">The acquisition price paid above the fair value of identifiable net assets bought.</span></span> ($10.01bn) or return on invested capital — leaving the relative TSR modifier and executive share ownership as the main guardrails. <sup class="citation"><a href="#reference-12" aria-label="Source 12. 2026 DEF 14A Proxy Statement" title="Source 12. 2026 DEF 14A Proxy Statement">12</a></sup></li></ul>
+<h2 id="5-future-prospects-scenarios-key-uncertainties">5. Future Prospects, Scenarios &amp; Key Uncertainties</h2>
+<h3 id="a-huge-enterprise-automation-runway-paired-with-real-business-model-risk">A huge enterprise automation runway paired with real business-model risk</h3>
+<p>ServiceNow&#x27;s long-term thesis rests on becoming the neutral <strong>governance and execution control tower</strong> for enterprise AI agents — connecting models from AWS, OpenAI, and Anthropic to real corporate data, security permissions (Veza), and cyber-physical device visibility (Armis). Management raised its FY2026 AI annual contract value target to <strong>$1.7bn</strong> (up from $1.0bn at the start of the year) and reported a 13x surge in live AI agent deployments. Still, ACV measures bookings commitments, not yet recognised revenue or net gross profit after AI compute costs. <sup class="citation"><a href="#reference-4" aria-label="Source 4. Q3 2026 earnings release" title="Source 4. Q3 2026 earnings release">4</a></sup></p>
+<h3 id="plausible-bull-path-the-neutral-enterprise-ai-control-tower">Plausible Bull Path: The neutral enterprise AI control tower</h3>
+<figure class="flow-figure"><figcaption>Bull causal path</figcaption><ol class="flow" aria-label="Bull causal path"><li>Enterprises standardise on ServiceNow to govern AI agents + Armis/Veza security</li><li>Hybrid consumption + security upsells keep organic growth near 18–20%</li><li>AI gross margin stabilises; $5bn+ FCF retires debt and cuts net share count</li></ol></figure>
+<p>If multi-cloud enterprises refuse to lock all AI agents inside Microsoft or Salesforce alone, ServiceNow&#x27;s cross-system neutrality and CMDB become even more valuable. Cross-selling Armis and Veza into 680+ $5m enterprise accounts lifts contract sizes, consumption pricing offsets any slower seat growth, commercial paper is retired cleanly from operating cash, and GAAP margins rebound as acquisition integration fades.</p>
+<h3 id="plausible-bear-path-seat-compression-meets-expensive-integration">Plausible Bear Path: Seat compression meets expensive integration</h3>
+<figure class="flow-figure"><figcaption>Bear causal path</figcaption><ol class="flow" aria-label="Bear causal path"><li>AI agents reduce human IT/support seat counts faster than usage pricing compensates</li><li>Microsoft/Salesforce bundle competing agents; cRPO decelerates into low teens</li><li>Heavy cloud commitments + SBC + M&amp;A integration cap GAAP margins and cash returns</li></ol></figure>
+<p>Conversely, October&#x27;s Q4 cRPO growth outlook already stepped down two points to <strong>18.5%</strong>. If autonomous agents eliminate 20–30% of routine IT service seats while customers resist unpredictable usage fees — or simply default to bundled Microsoft Copilot agents — core subscription growth could slow meaningfully just as ServiceNow carries $6.4bn in cloud/hardware commitments, $7.5bn in debt, and $10bn of goodwill from three simultaneous integrations. <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup></p>
+<h2 id="6-valuation-context-what-the-market-is-pricing-in">6. Valuation Context (What the Market Is Pricing In)</h2>
+<p>As of <strong>16 December 2026</strong>, ServiceNow trades at <strong>$74.52 per share</strong> — down <strong>54.0%</strong> from its 52-week high of $161.93 — implying a <strong>$77.3bn market capitalisation</strong> and <strong>$77.9bn enterprise value</strong> (including $563m net debt). <sup class="citation"><a href="#reference-3" aria-label="Source 3. Yahoo Finance NOW quote, 16 Dec 2026" title="Source 3. Yahoo Finance NOW quote, 16 Dec 2026">3</a></sup></p>
+<div class="table-wrap forecast" role="region" aria-label="Forecasts and estimates" tabindex="0"><table><caption><span>Forecasts and estimates</span></caption><thead><tr><th scope="col" class="left">Valuation lens</th><th scope="col" class="right latest">16 Dec 2026<small>Latest</small></th><th scope="col" class="left">What it reflects</th></tr></thead><tbody><tr><th scope="row">EV / TTM revenue ($15.43bn)</th><td class="right latest">5.0x</td><td class="left">Steep compression vs. historical 12–18x SaaS range</td></tr><tr><th scope="row">EV / FY26 guided sub. rev ($15.79bn)</th><td class="right latest">4.9x</td><td class="left">Reflects scepticism on 2027+ durability</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">EV / TTM conventional FCF ($4.75bn)</span><details class="metric-toggle"><summary aria-controls="metric-definition-7">EV / TTM conventional FCF ($4.75bn)</summary></details></th><td class="right latest">16.4x</td><td class="left">6.1% FCF yield — priced like a mature ~10% grower</td></tr><tr class="metric-definition" id="metric-definition-7"><td colspan="3"><p>Enterprise value divided by trailing 12-month operating cash flow minus cash CapEx ($4,750m).</p></td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">EV / TTM FCF ex-SBC ($2.43bn)</span><details class="metric-toggle"><summary aria-controls="metric-definition-8">EV / TTM FCF ex-SBC ($2.43bn)</summary></details></th><td class="right latest">32.1x</td><td class="left">3.1% owner-cash yield after real equity dilution</td></tr><tr class="metric-definition" id="metric-definition-8"><td colspan="3"><p>Enterprise value divided by trailing conventional FCF minus trailing stock-based compensation ($2,427m).</p></td></tr><tr><th scope="row">TTM GAAP <span class="word-plain">P/E</span><a class="word-link" href="#term-30">P/E</a><button type="button" class="word" popovertarget="meaning-30" aria-label="P/E — definition">P/E</button><span class="meaning" popover="auto" id="meaning-30" role="dialog" aria-labelledby="meaning-30-name" aria-describedby="meaning-30-text"><button type="button" autofocus popovertarget="meaning-30" popovertargetaction="hide">Close</button><strong id="meaning-30-name">Price-to-earnings ratio (P/E)</strong><span id="meaning-30-text">The share price divided by earnings per share.</span></span> ($1.45bn net income)</th><td class="right latest">53.5x</td><td class="left">Depressed by 2026 M&amp;A amortisation and deal costs</td></tr><tr class="defined-metric"><th scope="row"><span class="metric-name">Forward non-GAAP P/E (consensus)</span><details class="metric-toggle"><summary aria-controls="metric-definition-9">Forward non-GAAP P/E (consensus)</summary></details></th><td class="right latest">~15.5–15.9x</td><td class="left">Excludes SBC and acquisition amortisation</td></tr><tr class="metric-definition" id="metric-definition-9"><td colspan="3"><p>Share price divided by consensus forward 12-month non-GAAP EPS estimates (~$4.70–$4.80).</p></td></tr></tbody></table></div>
+<p class="table-sources">Sources <sup class="citation"><a href="#reference-3" aria-label="Source 3. Yahoo Finance / Finviz consensus data, Dec 2026" title="Source 3. Yahoo Finance / Finviz consensus data, Dec 2026">3</a></sup> <sup class="citation"><a href="#reference-2" aria-label="Source 2. Q3 2026 Form 10-Q" title="Source 2. Q3 2026 Form 10-Q">2</a></sup></p>
+<p class="reading-note"><strong>Valuation lens.</strong> ServiceNow&#x27;s valuation looks dramatically different depending on how you treat stock-based compensation and recent acquisitions. On headline metrics (<strong>5.0x EV/Sales, 16.4x EV/FCF, ~16x forward non-GAAP P/E</strong>), the market is pricing ServiceNow as if its 20% growth era is ending imminently and margins will stay under pressure — roughly equivalent to a mature low-double-digit compounder. However, on <strong>cash flow after SBC (32.1x EV / FCF ex-SBC)</strong> and <strong>GAAP P/E (53.5x)</strong>, the stock is <em>not</em> deeply cheap unless ServiceNow sustains mid-teens organic growth, expands GAAP margins back above 15–20%, and reduces SBC as a share of revenue toward Salesforce&#x27;s ~8–10% level.</p>
+<details class="study-aid"><summary><span class="block-tag">Study note</span> Why EV / FCF ex-SBC is a vital sanity check on software valuations</summary><div class="study-body"><p>Conventional free cash flow adds back stock-based compensation because no cash leaves the bank account today. Yet handing employees $2.3bn of stock each year transfers real ownership away from shareholders unless the company spends $2.3bn of cash buying shares back. Subtracting SBC from FCF shows the cash truly left over for existing owners.</p></div></details>
+<h2 id="7-open-questions-signals-to-watch">7. Open Questions &amp; Signals to Watch</h2>
+<p>Forming an independent long-term thesis on ServiceNow comes down to your judgment on <strong>four unresolved debates</strong> — and watching the concrete evidence that resolves them over the next 4 to 8 quarters:</p>
+<ul><li><strong>1. Organic durability vs. M&amp;A optical growth.</strong> <em>Key debate:</em> Is core ServiceNow still a ~19–20% organic compounder, or did Armis, Veza, and Moveworks mask an underlying slowdown to low-teens growth? <strong>Signal to watch:</strong> Q4 2026 cRPO growth (guided to 18.5%) and any FY2027 disclosure separating organic subscription growth from acquired contributions once deals anniversary in mid-2027.</li><li><strong>2. AI agents — net revenue expander or seat-count cannibaliser?</strong> <em>Key debate:</em> Will usage-based AI agent monetization (Now Assist, Flow) expand total spending per enterprise customer, or will autonomous resolution shrink human IT/service seats faster than consumption fees grow? <strong>Signal to watch:</strong> Disclosure tying the $1.7bn+ AI ACV bookings figure to <em>incremental recognised subscription revenue</em> alongside continued growth in $5m+ ACV enterprise accounts.</li><li><strong>3. True AI &amp; M&amp;A unit economics.</strong> <em>Key debate:</em> Is the 6.8-point GAAP gross margin drop to 70.5% mostly temporary acquisition amortisation, or are third-party cloud and AI inference costs permanently lowering software gross margins? <strong>Signal to watch:</strong> GAAP subscription gross margin trajectory (excluding amortisation vs. reported) and whether operating cash flow rebounds without relying on capex cuts or acquisition addbacks.</li><li><strong>4. Capital allocation discipline after the $10bn deal spree.</strong> <em>Key debate:</em> Will management pause large M&amp;A, pay down the $2.09bn commercial paper quickly from cash flow, and bring SBC below 12% of revenue — or continue using debt and equity to chase adjacent categories? <strong>Signal to watch:</strong> Commercial paper retirement over Q4 2026–H1 2027, net share-count trend when buybacks resume, and whether the Board adds ROIC or GAAP profitability metrics to executive incentives.</li></ul>
+<section class="glossary-section" aria-labelledby="financial-glossary"><h2 id="financial-glossary">Financial glossary</h2><div class="letters" role="group" aria-label="Glossary initials"><a href="#term-0">A</a><a href="#term-2">C</a><a href="#term-9">D</a><a href="#term-13">E</a><a href="#term-15">F</a><a href="#term-17">G</a><a href="#term-20">I</a><a href="#term-21">M</a><a href="#term-22">N</a><a href="#term-25">O</a><a href="#term-29">P</a><a href="#term-31">R</a><a href="#term-33">S</a><a href="#term-37">T</a></div><dl><div class="entry" tabindex="-1" id="term-0"><dt>Accounts receivable</dt><dd>Amounts customers owe for goods or services already provided. Rising balances may reflect higher sales or slower collection. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Accounts receivable">Source</a></dd></div><div class="entry" tabindex="-1" id="term-1"><dt>Amortisation of intangible assets</dt><dd>Spreading the recorded cost of a nonphysical asset, such as purchased technology, over its estimated useful life. The charge can continue for years after the purchase. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/" aria-label="Definition source for Amortisation of intangible assets">Source</a></dd></div><div class="entry" tabindex="-1" id="term-2"><dt>Capital allocation</dt><dd>How management deploys cash across reinvestment, acquisitions, debt reduction, buybacks and dividends. Over long periods, allocation choices can matter as much to per-share value as operating performance. <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/company-analysis-past-and-present" aria-label="Definition source for Capital allocation">Source</a></dd></div><div class="entry" tabindex="-1" id="term-3"><dt>Capital expenditure (CapEx)</dt><dd>Spending on long-lived assets such as buildings and equipment. Some companies include principal payments on equipment leases in this total. <a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm" aria-label="Definition source for Capital expenditure (CapEx)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-4"><dt>Cash flow from operations (CFO)</dt><dd>Cash received through operations less cash paid out for them over a period. Collection and payment dates can make it differ from reported profit. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Cash flow from operations (CFO)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-5"><dt>Commercial paper</dt><dd>Short-term unsecured corporate debt, typically maturing within weeks or months. It provides flexible funding but must be repaid or rolled over frequently as market conditions change. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm" aria-label="Definition source for Commercial paper">Source</a></dd></div><div class="entry" tabindex="-1" id="term-6"><dt>Compound annual growth rate (CAGR)</dt><dd>The steady yearly rate that takes a starting value to an ending value over a multi-year period. It smooths out annual swings, so the individual years still matter. <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques" aria-label="Definition source for Compound annual growth rate (CAGR)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-7"><dt>Configuration management database (CMDB)</dt><dd>A central directory mapping a company’s IT hardware, software, cloud assets and how they depend on one another. Because workflows rely on this map, replacing a deeply populated CMDB is slow and risky for large enterprises. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm" aria-label="Definition source for Configuration management database (CMDB)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-8"><dt>Current remaining performance obligations (cRPO)</dt><dd>Contracted revenue the company expects to recognise over the next 12 months. Contract duration, renewal dates and federal procurement timing can move cRPO between quarters. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm" aria-label="Definition source for Current remaining performance obligations (cRPO)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-9"><dt>Deferred revenue</dt><dd>Amounts billed or received for goods or services that the company still owes its customers. Delivering the goods or services usually reduces this liability and turns the amount into revenue. <a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm" aria-label="Definition source for Deferred revenue">Source</a></dd></div><div class="entry" tabindex="-1" id="term-10"><dt>Depreciation</dt><dd>Spreading the cost of physical assets over the time they are expected to be useful. A longer estimated life can reduce annual expense without changing the purchase price. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Depreciation">Source</a></dd></div><div class="entry" tabindex="-1" id="term-11"><dt>Diluted earnings per share (EPS)</dt><dd>Profit per common share after allowing for potential extra shares that would reduce earnings per share. The calculation uses a time-weighted share count and adjusts profit when required. <a href="https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm" aria-label="Definition source for Diluted earnings per share (EPS)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-12"><dt>Dilution</dt><dd>A fall in an investor’s percentage ownership when more shares are issued and the investor’s holding stays the same. Company profit can grow faster than profit per share. <a href="https://www.sec.gov/Archives/edgar/data/1810055/000149315226046581/formc.htm" aria-label="Definition source for Dilution">Source</a></dd></div><div class="entry" tabindex="-1" id="term-13"><dt>Earnings per share (EPS)</dt><dd>Profit attributable to common shareholders for each common share. Basic EPS uses the weighted average share count over the period. Diluted EPS also accounts for certain potential shares. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/earnings-share" aria-label="Definition source for Earnings per share (EPS)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-14"><dt>Enterprise value (EV)</dt><dd>Total value of a business across equity and net debt, approximated as market value plus debt minus unrestricted cash. Multiples based on enterprise value allow fairer comparisons between companies with different debt levels. <a href="https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf" aria-label="Definition source for Enterprise value (EV)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-15"><dt>Free cash flow (FCF)</dt><dd>Cash from operations left after specified investments, often purchases of property and equipment. Companies differ in how they treat lease payments. Debt repayments may still be due. <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" aria-label="Definition source for Free cash flow (FCF)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-16"><dt>Free cash flow yield</dt><dd>Annual free cash flow divided by market capitalisation or enterprise value, expressed as a percentage. A high yield can signal cash generation or market scepticism about future durability. <a href="https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf" aria-label="Definition source for Free cash flow yield">Source</a></dd></div><div class="entry" tabindex="-1" id="term-17"><dt>Generally accepted accounting principles (GAAP)</dt><dd>The accounting rules used to prepare financial statements. US GAAP is the US framework. <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" aria-label="Definition source for Generally accepted accounting principles (GAAP)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-18"><dt>Goodwill</dt><dd>The acquisition price paid above the fair value of identifiable net assets bought. It is not amortised under US GAAP but can be written down if an acquired business underperforms. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Goodwill">Source</a></dd></div><div class="entry" tabindex="-1" id="term-19"><dt>Gross margin</dt><dd>The percentage of sales left after the costs directly assigned to goods or services sold. Companies can classify similar costs differently, making direct comparisons difficult. <a href="https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf" aria-label="Definition source for Gross margin">Source</a></dd></div><div class="entry" tabindex="-1" id="term-20"><dt>IT Service Management (ITSM)</dt><dd>Software and processes organisations use to log, route and resolve IT incidents, changes and service requests. ITSM is ServiceNow’s founding core category and entry point into broader enterprise workflows. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm" aria-label="Definition source for IT Service Management (ITSM)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-21"><dt>Management guidance</dt><dd>Management’s own estimate of future results, often given as a range. It reflects the assumptions and information available when issued. <a href="https://www.sec.gov/Archives/edgar/data/933738/000119312504053483/dex997.htm" aria-label="Definition source for Management guidance">Source</a></dd></div><div class="entry" tabindex="-1" id="term-22"><dt>Net debt</dt><dd>Total borrowings minus unrestricted cash and marketable securities. A negative figure means net cash. Debt maturities and credit lines determine whether the balance is manageable. <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques" aria-label="Definition source for Net debt">Source</a></dd></div><div class="entry" tabindex="-1" id="term-23"><dt>Net new annual contract value (NNACV)</dt><dd>Annualised value of newly signed or expanded customer contracts, net of churn or contractions. ServiceNow uses NNACV heavily in sales tracking and executive cash incentives, though it is not a GAAP revenue metric. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000039/now-20260406.htm" aria-label="Definition source for Net new annual contract value (NNACV)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-24"><dt>Non-GAAP measures</dt><dd>Figures a company calculates by changing what a standard accounting measure includes. Two companies can use the same label while excluding different costs. <a href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" aria-label="Definition source for Non-GAAP measures">Source</a></dd></div><div class="entry" tabindex="-1" id="term-25"><dt>Operating income</dt><dd>Profit or loss from running the business, before income tax and items outside operations. Interest is central to a lender’s business, so this measure is less useful for comparing lenders with manufacturers. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Operating income">Source</a></dd></div><div class="entry" tabindex="-1" id="term-26"><dt>Operating leverage</dt><dd>The effect of fixed operating costs on how strongly profit responds to changes in sales. When fixed costs stay level, extra sales can lift profit faster than revenue. Falling sales can have the opposite effect. <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/company-analysis-past-and-present" aria-label="Definition source for Operating leverage">Source</a></dd></div><div class="entry" tabindex="-1" id="term-27"><dt>Operating margin</dt><dd>The share of revenue left as operating profit. A higher margin leaves more profit from each dollar of sales, provided the accounting basis is consistent. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" aria-label="Definition source for Operating margin">Source</a></dd></div><div class="entry" tabindex="-1" id="term-28"><dt>Operating segment</dt><dd>A part of a business whose results management reviews separately when deciding how to allocate resources. Companies may group similar activities together in published results. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/" aria-label="Definition source for Operating segment">Source</a></dd></div><div class="entry" tabindex="-1" id="term-29"><dt>Percentage point (pp)</dt><dd>The arithmetic difference between percentages, expressed in points. A move from 4% to 5% is a rise of one percentage point. <a href="https://www.federalreserve.gov/regreform/reform-glossary.htm" aria-label="Definition source for Percentage point (pp)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-30"><dt>Price-to-earnings ratio (P/E)</dt><dd>The share price divided by earnings per share. Forward figures use estimates. Different earnings definitions can distort comparisons. A low multiple alone cannot establish that a stock is cheap. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/price-earnings-pe-ratio" aria-label="Definition source for Price-to-earnings ratio (P/E)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-31"><dt>Relative total shareholder return (rTSR)</dt><dd>A stock’s share-price gain plus dividends compared against a benchmark index such as the S&amp;P 500. Boards use rTSR modifiers to link executive stock payouts to market outperformance rather than absolute growth alone. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000039/now-20260406.htm" aria-label="Definition source for Relative total shareholder return (rTSR)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-32"><dt>Return on invested capital (ROIC)</dt><dd>After-tax operating profit divided by the debt and equity capital invested in the business. Comparing ROIC to the cost of capital helps assess whether growth creates or destroys economic value. <a href="https://www.cfainstitute.org/sites/default/files/-/media/documents/support/programs/cfa/cfa_program_level_ii_financial_ratio_list.pdf" aria-label="Definition source for Return on invested capital (ROIC)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-33"><dt>ServiceNow renewal rate</dt><dd>Share of expiring annual contract value retained at renewal under ServiceNow’s definition. It measures customer retention but mostly excludes spending expansions or contractions among renewing customers. <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm" aria-label="Definition source for ServiceNow renewal rate">Source</a></dd></div><div class="entry" tabindex="-1" id="term-34"><dt>Stock-based compensation (SBC)</dt><dd>Pay linked to company shares, such as share awards or options. It can reduce reported profit without an immediate cash payment. Issuing more shares can reduce existing owners’ percentage stakes. <a href="https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm" aria-label="Definition source for Stock-based compensation (SBC)">Source</a></dd></div><div class="entry" tabindex="-1" id="term-35"><dt>Subscription revenue</dt><dd>Sales earned by providing ongoing access to a service for a fee. A customer may pay in advance. The provider generally earns the fixed fee over the period it provides access. <a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm" aria-label="Definition source for Subscription revenue">Source</a></dd></div><div class="entry" tabindex="-1" id="term-36"><dt>Switching costs</dt><dd>Time, money or disruption a customer faces when changing suppliers. Examples include rewriting software and testing replacement components. <a href="https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm" aria-label="Definition source for Switching costs">Source</a></dd></div><div class="entry" tabindex="-1" id="term-37"><dt>Trailing twelve months (TTM)</dt><dd>Financial results summed across the most recent four consecutive quarters. Combining the last annual report with year-to-date filings keeps valuation multiples current between fiscal year-ends. <a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques" aria-label="Definition source for Trailing twelve months (TTM)">Source</a></dd></div></dl></section>
+      <section class="references" aria-labelledby="reference-index"><h2 id="reference-index">Source index</h2><ol><li id="reference-1" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm">FY2025 Form 10-K, Item 1</a><span class="source-domain">www.sec.gov</span><p>FY2025 Form 10-K · FY2025 Form 10-K, Items 1 &amp; 7 · FY2025 Form 10-K, competition · ServiceNow FY2025 10-K · FY2025 Form 10-K, consolidated financial statements</p></li><li id="reference-2" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm">Q3 2026 Form 10-Q</a><span class="source-domain">www.sec.gov</span><p>Q3 2026 Form 10-Q, revenue discussion · Q3 2026 Form 10-Q, key metrics · Q3 2026 Form 10-Q, Note 2 · Q3 2026 Form 10-Q, Note 5 &amp; cost discussion · Q3 2026 Form 10-Q, Item 2 &amp; Note 18 · Q3 2026 Form 10-Q, Notes 11 &amp; 18</p></li><li id="reference-3" tabindex="-1"><a href="https://finance.yahoo.com/quote/NOW/">Yahoo Finance NOW quote, 16 Dec 2026</a><span class="source-domain">finance.yahoo.com</span><p>Yahoo Finance / Finviz consensus data, Dec 2026</p></li><li id="reference-4" tabindex="-1"><a href="https://investor.servicenow.com/news/news-details/2026/ServiceNow-Reports-Third-Quarter-2026-Financial-Results/default.aspx">Q3 2026 earnings release</a><span class="source-domain">investor.servicenow.com</span></li><li id="reference-5" tabindex="-1"><a href="https://www.fool.com/earnings/call-transcripts/2026/10/28/servicenow-now-q3-2026-earnings-call-transcript/">Q3 2026 earnings call transcript</a><span class="source-domain">www.fool.com</span></li><li id="reference-6" tabindex="-1"><a href="https://www.salesforceben.com/">Industry workflow analysis, 2026</a><span class="source-domain">www.salesforceben.com</span></li><li id="reference-7" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm">Salesforce FY2026 10-K</a><span class="source-domain">www.sec.gov</span></li><li id="reference-8" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm">Atlassian FY2026 10-K</a><span class="source-domain">www.sec.gov</span></li><li id="reference-9" tabindex="-1"><a href="https://www.harmony.io/">Competitive analysis, 2026</a><span class="source-domain">www.harmony.io</span></li><li id="reference-10" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371524000009/now-20231231.htm">FY2023 Form 10-K</a><span class="source-domain">www.sec.gov</span></li><li id="reference-11" tabindex="-1"><a href="https://www.crn.com/">CRN 2022 Analyst Day report</a><span class="source-domain">www.crn.com</span></li><li id="reference-12" tabindex="-1"><a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000039/now-20260406.htm">2026 DEF 14A Proxy Statement</a><span class="source-domain">www.sec.gov</span></li></ol></section>
+    </main>
+  </div>
+</body>
+</html>
