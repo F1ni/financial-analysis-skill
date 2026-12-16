@@ -164,6 +164,10 @@ class Publishing(unittest.TestCase):
         empty_section = "# Firm\n\nMeta\n\n## Only study\n\n> [!EXPLAIN] Concept\n>\n> Plain explanation.\n"
         with self.assertRaises(ValueError):
             publish.prepare(empty_section)
+        homepage_cite = DRAFT.replace("https://example.org/report", "https://example.org/")
+        self.assertEqual(publish.generic_citations(homepage_cite), ["https://example.org/"])
+        with self.assertRaisesRegex(ValueError, "bare homepages"):
+            publish.prepare(homepage_cite)
 
     def test_archive_is_self_contained(self):
         md, html = publish.prepare(DRAFT)

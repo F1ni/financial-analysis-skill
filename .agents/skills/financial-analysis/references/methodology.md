@@ -21,20 +21,21 @@ Never dump raw filing notes straight into a report. Separate **research** from *
 
 **Excluded:** SEO content farms, anonymous or unverified social media commentary, and AI-generated summaries.
 
-**Epistemic labelling:** Clearly distinguish verified historical facts, management explanations/targets, third-party estimates, and analytical interpretations. When sources conflict (for example, company-defined organic growth vs. third-party market share data, or management's adjusted FCF vs. GAAP operating cash flow), explain the discrepancy explicitly.
+**Epistemic labelling and citation precision:** Clearly distinguish verified historical facts, management explanations/targets, third-party estimates, and analytical interpretations. When sources conflict (for example, company-defined organic growth vs. third-party market share data, or management's adjusted FCF vs. GAAP operating cash flow), explain the discrepancy explicitly. Every source link must point to the **exact filing, press release, transcript, or article** supporting the claim — never a root homepage URL.
 
 ## 3. Initial deep-dive chapter standards
 
 ### Snapshot & Executive Synthesis
-- Open immediately with a crisp 2–3 sentence plain-English explanation of **what the company does and who pays it**.
-- Follow with a **`**Core truth.**`** or bulleted synthesis of the **3–4 defining realities** of the business right now (the Minto Pyramid governing thoughts — the reader should grasp the entire shape of the company in 60 seconds).
+- Open immediately with a calm, plain-English 2–3 sentence explanation of **what the company does and who pays it**.
+- Follow with a **`**Core truth.**`** synthesis of the **2–3 defining factual shifts or realities** visible in the filings — keep the introduction neutral and scannable, avoiding loaded or promotional adjectives (such as *elite*, *formidable*, or *aggressive*).
 - Include a compact **vitals strip** (4–6 key figures via a table `overview` directive: scale, multi-year growth, profitability, cash/debt posture, and dated valuation multiple).
 
 ### 1. The Business Model
-Explain the business as an owner before showing full financial statements:
-- **Customer problem & buying decision:** Who uses the product, who approves the budget, why do they buy, and how mission-critical is it?
+Explain the business as an owner before showing full financial statements — prioritizing **concrete intuition before jargon**:
+- **Tangible customer walk-through first:** Start with **one concrete, step-by-step real-world example** showing how a customer actually encounters a problem and uses the company's product (for example, tracing a single new employee's onboarding across departments, a factory order, or a borrower's loan lifecycle). Defer specialized industry acronyms until the reader already pictures what the company does.
 - **How money flows:** Pricing model (subscription, usage, transaction fee, spread, hardware + consumables), billing/collection timing, repeat purchase mechanics, and route to market. Include a concise `<!-- flow: ... -->` value-flow diagram when it clarifies the cycle.
-- **Segment mix & operating drivers:** Show revenue (and profit, where disclosed) by segment or product line. Name the **2–3 operational KPIs** that actually drive financial output (e.g., net retention and cRPO for SaaS; deposits, NIM, and net charge-offs for lenders; volume, ASP, and utilisation for industrials).
+- **Product scope & major acquisitions:** Show segment or product mix where disclosed. Whenever **major recent acquisitions or new product pillars** materially affect strategy or financials, explain in plain language **what each acquired product does for customers** *before* analyzing its purchase price, goodwill, or margin impact.
+- **Operating drivers:** Name the **2–3 operational KPIs** that actually drive financial output (e.g., retention and cRPO for SaaS; deposits, NIM, and net charge-offs for lenders; volume, ASP, and utilisation for industrials), introducing each metric clearly rather than stacking abbreviations in one sentence.
 
 ### 2. Industry & Competitive Position
 Understand the pond before judging the fish:
@@ -55,7 +56,7 @@ Connect business mechanics to financial receipts linearly (do **not** use hidden
 Evaluate stewardship by actions and track record rather than rhetoric:
 - **Where cash went (3–5 year view):** Quantify cumulative operating cash flow and how management deployed it across organic CapEx/R&D, acquisitions, buybacks, dividends, and debt changes.
 - **Reinvestment & M&A discipline:** Assess whether past capital deployment strengthened core returns or diluted them (watch goodwill growth, write-downs, or widening GAAP vs. adjusted gaps).
-- **Buybacks vs. dilution:** Distinguish buybacks that genuinely shrink share count at sensible prices from buybacks that merely offset SBC.
+- **Buybacks vs. dilution:** Distinguish buybacks that genuinely shrink share count from buybacks that only **partially offset** equity issuance (never describe buybacks as having "neutralised" dilution if share count still grew).
 - **Execution against prior commitments:** Use prior filings or transcripts to check whether management hits long-term targets or repeatedly shifts goalposts.
 - **Ownership & incentives:** Summarize insider ownership and executive compensation metrics from the latest proxy (DEF 14A) — are incentives tied to durable per-share value/ROIC or short-term adjusted metrics?
 
@@ -65,11 +66,11 @@ Evaluate stewardship by actions and track record rather than rhetoric:
 - **Structural risks:** Focus on thesis-breaking risks (technological disruption, competitive bundling, funding/credit stress, concentration, regulatory shifts) rather than generic boilerplate 10-K risk lists.
 
 ### 6. Valuation Context (What the Market Is Pricing In)
-Always place valuation **after** establishing understanding of the business and financials:
+Always place valuation **after** establishing understanding of the business and financials, and keep the analysis strictly neutral and mathematically disciplined:
 - **Dated snapshot:** State share price, date, market capitalisation, net debt, and enterprise value (with source).
-- **Business-appropriate multiples:** Select the 2–3 lenses that actually fit the business (e.g., EV/Sales, EV/FCF, and GAAP vs. adjusted P/E for software; P/TBV and P/E for banks; EV/EBIT and FCF yield for mature industrials). Show both GAAP and adjusted bases when they diverge materially.
-- **Implied expectations (Expectations Investing lens):** Explain what growth rate, margin trajectory, or durability the current valuation roughly implies — and compare against the company's historical trend or consensus estimates (dated and attributed).
-- **Limitations of the lens:** Explain what the multiples miss (e.g., temporary acquisition distortions, SBC drag on EV/FCF, cyclical peak/trough earnings). **Never** state a target price, "undervalued/overvalued" verdict, or investment recommendation.
+- **Business-appropriate multiples:** Select the 2–3 lenses that actually fit the business (e.g., EV/Sales, EV/FCF, EV/FCF less SBC, and GAAP vs. adjusted P/E for software; P/TBV and P/E for banks; EV/EBIT and FCF yield for mature industrials). Show both GAAP and cash-flow/adjusted bases when they diverge materially, and keep every component figure explicit and unambiguous in row definitions.
+- **Multiple plausible interpretations (no unsupported implied-growth claims):** Never assert that a single multiple "implies" a specific growth rate (such as "priced like a 10% grower") unless you explicitly calculate a sensitivity or reverse-DCF with stated discount-rate, margin, and duration assumptions. Instead, explain **alternative plausible interpretations** of why the market assigns these multiples (for example, what combination of growth moderation, margin pressure, SBC dilution, or higher perceived risk could explain the current pricing — and which assumptions would make those multiples look either modest or demanding).
+- **Limitations of the lens:** Explain what each multiple misses (e.g., temporary acquisition amortisation in GAAP P/E, stock-based compensation dilution omitted from conventional EV/FCF, or cyclical peak/trough earnings). **Never** state a target price, call a stock "cheap", "expensive", or "not deeply cheap", or offer an investment recommendation.
 
 ### 7. Open Questions & Signals to Watch
 Close with **3–5 genuine unresolved debates** — the exact judgment calls an investor must make in their own notes to build a thesis:
@@ -92,9 +93,11 @@ Adapt metrics and structure to the business rather than forcing one rigid templa
 - **Targeted follow-up (`follow-up`):** Answer the user's specific question directly with verified numbers, clear causal reasoning, and explicit limits. No forced 7-chapter template.
 - **Peer comparison (`comparison`):** Align reporting periods, currencies, and accounting definitions explicitly; explain where metrics are not directly comparable before putting companies side by side; contrast business models, moats, financial engines, capital allocation, and implied valuation expectations.
 
-## 6. Comprehension & study-aid standards
+## 6. Comprehension, tone & precision standards
 
 - **Core prose must stand alone.** Every business driver, financial cause-and-effect, accounting caveat, and citation belongs in the visible main body (or in `[!DETAIL]` for deep supporting tables). A reader who switches **Study aids OFF** must lose zero analytical depth.
-- **Assertion-led headings & micro-hierarchy.** Use descriptive subheadings that convey the takeaway, keep paragraphs short (typically 3–5 sentences covering one clear point), and use bold lead-ins on structured bullets.
-- **Concise, unobtrusive `[!EXPLAIN]` study notes.** Use sparingly (typically 2–5 per deep dive) only where a brief 2–3 sentence conceptual refresher unlocks a financial or industry mechanism (e.g., how deferred revenue creates a gap between GAAP profit and cash flow). Never assign exercises, questions, or manual calculations inside `[!EXPLAIN]`.
+- **Neutral, evidence-led tone.** Replace editorializing adjectives (*elite*, *formidable*, *sweet spot*, *aggressive spree*, *best-in-class*) with observable facts (*22.5% 4-year revenue CAGR*, *98% renewal rate*, *$9.17bn in 9M2026 cash acquisitions*). Let the reader decide what label applies in their own notes.
+- **Assertion-led headings & micro-hierarchy.** Use descriptive subheadings that convey the factual takeaway, keep paragraphs short (typically 3–5 sentences covering one clear point), and use bold lead-ins on structured bullets.
+- **Accurate, unobtrusive `[!EXPLAIN]` study notes.** Use sparingly (typically 2–5 per deep dive) only where a brief 2–3 sentence conceptual refresher unlocks a financial or industry mechanism. Keep financial explanations accurate rather than oversimplified — for example, describe deducting SBC from FCF as a *conservative approximation of economic dilution* (whose true per-share cost depends on share issuance, buybacks, and buyback prices), not literally a second cash outflow. Never assign exercises, questions, or manual calculations inside `[!EXPLAIN]`.
+- **Consistency across prose, tables, definitions, and glossary.** Before publishing, verify that every figure in expandable table `definitions` unambiguously matches the calculated input or output (e.g., state both inputs and result: `conventional FCF ($4,750m) minus SBC ($2,323m), which equals $2,427m`). Keep distinct concepts as separate glossary entries — never alias a stock measure to a flow measure (such as `ACV` vs. `NNACV`).
 - **Curated glossary density.** Let the default curated glossary highlight meaningful financial and industry concepts without cluttering prose with elementary terms like "revenue" or "balance sheet." Add report-local `--terms` definitions for genuinely unfamiliar issuer-specific metrics (e.g., `cRPO`, `net charge-off rate`, `take rate`).

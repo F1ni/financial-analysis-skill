@@ -17,7 +17,7 @@ python .agents/skills/financial-analysis/scripts/publish.py draft.md --scope dee
 - `--terms terms.json` for report-local additions or issuer-specific overrides (same JSON schema as [glossary.json](glossary.json)).
 - `--require "phrase"` (repeatable) to enforce glossary coverage of critical company/industry terms (also overrides `"basic": true` suppression for that term).
 - `--include-basic` to include basic baseline vocabulary (`revenue`, `balance sheet`, etc.) if explicitly desired.
-- `--audit` prints core word count, estimated read time (`est_read_minutes`), matched glossary terms, unresolved required terms, and review candidates without writing files.
+- `--audit` prints core word count, estimated read time (`est_read_minutes`), matched glossary terms, unresolved required terms, any generic homepage citations (`generic_citations`), and review candidates without writing files.
 
 The publisher writes one unified Markdown + standalone HTML pair (`<out>.md` and `<out>.html`) and refuses to overwrite existing files. Choose a fresh dated stem for revisions.
 
@@ -33,7 +33,7 @@ The standalone HTML embeds [report.css](../scripts/report.css) and [glossary.css
 
 - Start with `# Company name · Subtitle` (single H1). Put the research date, ticker/exchange, reporting period, and share-price date on the metadata line before the first `##` heading.
 - Use paragraphs, bold, italic, inline code, single-line lists, pipe tables (`---:` for numeric columns), and inline citations `[Source label](https://...)`. No raw HTML or images.
-- Keep source links inline beside the claims they support. HTML numbers each unique URL and builds the **Source index** automatically.
+- Keep source links inline beside the claims they support. Every citation URL must point to a **specific filing, press release, quote page, or article** (bare root homepages like `https://example.com/` fail validation). HTML numbers each unique URL and builds the **Source index** automatically.
 - **Do not use `<!-- statement-tabs -->` in new reports.** Present the financial engine linearly so key profitability, cash-conversion, and balance-sheet realities remain visible as the reader scrolls. (`render.py` retains statement-tabs parsing strictly for archived reports.)
 
 ### Collapsed blocks

@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from render import Report
 from terminology import MARKER, Terms, load_terms, snapshot
@@ -22,6 +23,18 @@ PROMPT = re.compile(
     r"try|open|reconstruct|work out|compare|look up|start with|add up)\b",
     re.I,
 )
+CITATION_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")
+
+
+def generic_citations(draft):
+    """Return citation URLs that point only to a bare site homepage with no document path."""
+    bad = []
+    for _, url in CITATION_LINK.findall(draft):
+        parsed = urlsplit(url)
+        if not parsed.path.strip("/") and not parsed.query and not parsed.fragment:
+            if url not in bad:
+                bad.append(url)
+    return bad
 
 
 def validate_blocks(draft):
@@ -107,6 +120,9 @@ def prepare(draft, scope="deep-dive", glossary="auto", domains=(), custom=None,
         raise ValueError("Invalid scope or glossary setting.")
     if MARKER in draft or "<!-- research-scope:" in draft or "<!-- research-edition:" in draft:
         raise ValueError("Prepare a clean authoring draft without archived metadata or glossary snapshots.")
+    generic = generic_citations(draft)
+    if generic:
+        raise ValueError("Use specific filing or article URLs instead of bare homepages: " + ", ".join(generic))
     validate_blocks(draft)
     title, _, body = draft.strip().partition("\n")
     if not title.startswith("# ") or not body.strip():
@@ -171,6 +187,7 @@ def main():
                 "matched_count": len(matched),
                 "matched": matched,
                 "unresolved": missing(terms, args.require),
+                "generic_citations": generic_citations(draft),
                 "review_candidates": sorted(terms.candidates, key=str.casefold),
             }, indent=2))
             return

@@ -28,7 +28,7 @@ Use a three-tier source hierarchy and trace every material claim to its primary 
 - **Tier 3 — Supplementary market context and independent perspectives.** Dated market prices and consensus expectations (e.g., Yahoo Finance), established financial and trade journalism, and credible analyst commentary. Never let Tier 3 override Tier 1 financial facts.
 - **Excluded sources.** Do not rely on SEO content mills, unverified social media commentary, or AI-generated summaries as evidence.
 
-Clearly separate **verified facts**, **management claims**, **third-party estimates**, and **analytical interpretations**. When credible sources disagree, investigate and explain the discrepancy rather than silently picking one.
+Clearly separate **verified facts**, **management claims**, **third-party estimates**, and **analytical interpretations**. When credible sources disagree, investigate and explain the discrepancy rather than silently picking one. Link every citation to the **specific filing, press release, or article** — never a bare website homepage.
 
 ## 3. Calculate deterministically in Python
 
@@ -42,19 +42,20 @@ Run all derived numbers through [calculate.py](scripts/calculate.py) (`sum`, `av
 
 Follow the **7-chapter Initial Deep-Dive arc** defined in [methodology.md](references/methodology.md):
 
-1. **Snapshot & Executive Synthesis** — plain-English identity, 3–4 defining truths right now, and a compact vitals strip.
-2. **The Business Model** — customer problem, buyer/user, pricing and cash flow cycle (with a value-flow visual), segment mix, and the 2–3 operating drivers that actually move results.
-3. **Industry & Competitive Position** — industry structure and profit pools, named real competitors (using peer disclosures where available), structural moat sources and trend (widening, stable, or narrowing), and counter-evidence.
+1. **Snapshot & Executive Synthesis** — calm, plain-English identity, 2–3 factual structural realities visible in the filings (no loaded adjectives), and a compact vitals strip.
+2. **The Business Model** — open with a **concrete, step-by-step customer walk-through** showing how a real customer uses the product *before* introducing domain acronyms; explain who buys, how money flows, segment mix, what major acquired products actually do (before discussing their financial impact), and the 2–3 operating drivers that move results.
+3. **Industry & Competitive Position** — industry structure and profit pools, named real competitors (using peer disclosures and specific traceable sources), structural moat sources and trend (widening, stable, or narrowing), and counter-evidence.
 4. **Multi-Year Financial Engine & Recent Trajectory** — lead with **3–5 completed fiscal years** (growth quality, margins/ROIC, profit-to-cash conversion including SBC/dilution, balance sheet strength), then highlight **what changed in the latest quarter/YTD** where it signals an inflection. Present linearly (no hidden statement tabs); place full accounting reconciliations and granular schedules in collapsed `[!DETAIL]` blocks.
-5. **Management & Capital Allocation** — where 3–5 years of cash actually went (reinvestment, M&A, buybacks vs. SBC, debt, dividends), delivery against prior commitments, and ownership/incentive alignment.
+5. **Management & Capital Allocation** — where 3–5 years of cash actually went (reinvestment, M&A, buybacks vs. dilution — accurately distinguishing partial offset from full neutralisation), delivery against prior commitments, and ownership/incentive alignment.
 6. **Future Prospects, Scenarios & Key Uncertainties** — reinvestment runway, plausible bull and bear causal chains, and structural disruption or execution risks.
-7. **Valuation Context (What the Market Is Pricing In)** — placed *after* business and financial understanding. Date the share price and market cap/EV, explain the multiples most relevant to the business, what future growth/margins they roughly imply, and their limitations — strictly without a target price or verdict.
+7. **Valuation Context (What the Market Is Pricing In)** — placed *after* business and financial understanding. Date the share price and market cap/EV, show the multiples most relevant to the business across GAAP and cash-flow lenses, and present **multiple plausible interpretations** of what assumptions could justify or challenge them — never derive an implied growth rate from a bare multiple without explicit calculations, and never declare a stock cheap, expensive, or a buy/hold/sell.
 8. **Open Questions & Signals to Watch** — 3–5 genuine unresolved analytical debates paired with concrete observable evidence to monitor.
 
 Editorial discipline:
 
-- **Top-down clarity.** Open sections with the governing takeaway and use **assertion-led subheadings** (`### Subscriptions grew 21%, but delivery costs and deals compressed GAAP margins`) rather than vague topic labels.
-- **One idea per paragraph, scannable hierarchy.** Write so a reader studying on screen with pen and paper can naturally distill key drivers, financial relationships, and uncertainties into their own words. Never add worksheets, quizzes, or reader exercises.
+- **Top-down clarity and neutral tone.** Open sections with the governing factual takeaway and use **assertion-led subheadings**. Avoid promotional or evaluative labels (such as *elite*, *formidable*, *sweet spot*, *aggressive spree*, or *not deeply cheap*); present the supporting evidence so the investor forms their own view.
+- **Intuition before jargon, precision in explanations.** Ground unfamiliar business models in concrete examples before introducing abbreviations. Keep distinct financial concepts separate in prose and glossaries (e.g., stock vs. flow metrics like ACV vs. NNACV), and never oversimplify approximations (such as treating an SBC deduction from FCF as a literal second cash payment).
+- **Cross-check consistency.** Verify that every figure in prose, tables, expandable row `definitions`, study notes, and glossary entries agrees unambiguously with the Python calculator output.
 - **Unified depth with unobtrusive study aids.** Write every report clearly enough to stand on its own without expanding collapsible blocks. Keep all important business implications and financial reasoning visible in the main prose. Add concise, collapsed `[!EXPLAIN]` study notes only where a brief conceptual refresher genuinely helps; let the HTML **Study aids** toggle (ON by default) control `[!EXPLAIN]` notes and inline glossary lookups without changing analytical depth.
 
 ## 5. Audit, publish, and verify
